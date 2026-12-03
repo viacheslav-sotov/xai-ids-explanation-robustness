@@ -1,0 +1,297 @@
+{
+ "mode": "discretizers",
+ "flows_with_sttl_254_in_sample": 187,
+ "probe_flows": [
+  156675,
+  48709,
+  51431,
+  51711,
+  61459
+ ],
+ "variants": {
+  "quartile": {
+   "build_s": 0.9510256000212394,
+   "sttl_bin_names": [
+    "sttl <= 62.00",
+    "62.00 < sttl <= 254.00",
+    "sttl > 254.00"
+   ],
+   "lime_s_median": 0.22500907500216272,
+   "probe_same_seed_shift_benchmark_seeds_only": [
+    {
+     "flow": 156675,
+     "seed": 9001,
+     "top10_jaccard": 0.6666666666666666,
+     "spearman_rho": 0.8184912081678957
+    },
+    {
+     "flow": 156675,
+     "seed": 9002,
+     "top10_jaccard": 0.8181818181818182,
+     "spearman_rho": 0.7786240985333441
+    },
+    {
+     "flow": 48709,
+     "seed": 9001,
+     "top10_jaccard": 1.0,
+     "spearman_rho": 0.7701969046268538
+    },
+    {
+     "flow": 48709,
+     "seed": 9002,
+     "top10_jaccard": 1.0,
+     "spearman_rho": 0.8069848472571105
+    },
+    {
+     "flow": 51431,
+     "seed": 9001,
+     "top10_jaccard": 0.8181818181818182,
+     "spearman_rho": 0.7695486589417391
+    },
+    {
+     "flow": 51431,
+     "seed": 9002,
+     "top10_jaccard": 0.8181818181818182,
+     "spearman_rho": 0.8773195040920508
+    },
+    {
+     "flow": 51711,
+     "seed": 9001,
+     "top10_jaccard": 0.8181818181818182,
+     "spearman_rho": 0.7896442751802935
+    },
+    {
+     "flow": 51711,
+     "seed": 9002,
+     "top10_jaccard": 0.8181818181818182,
+     "spearman_rho": 0.7293574264646301
+    },
+    {
+     "flow": 61459,
+     "seed": 9001,
+     "top10_jaccard": 0.8181818181818182,
+     "spearman_rho": 0.7565837452394458
+    },
+    {
+     "flow": 61459,
+     "seed": 9002,
+     "top10_jaccard": 0.6666666666666666,
+     "spearman_rho": 0.8351835345595982
+    }
+   ]
+  },
+  "sttl_merged": {
+   "build_s": 1.0045920999837108,
+   "sttl_bin_names": [
+    "sttl <= 62.00",
+    "sttl > 62.00"
+   ],
+   "lime_s_median": 0.2242478000043775,
+   "probe_same_seed_shift_benchmark_seeds_only": [
+    {
+     "flow": 156675,
+     "seed": 9001,
+     "top10_jaccard": 1.0,
+     "spearman_rho": 1.0
+    },
+    {
+     "flow": 156675,
+     "seed": 9002,
+     "top10_jaccard": 1.0,
+     "spearman_rho": 1.0
+    },
+    {
+     "flow": 48709,
+     "seed": 9001,
+     "top10_jaccard": 1.0,
+     "spearman_rho": 1.0
+    },
+    {
+     "flow": 48709,
+     "seed": 9002,
+     "top10_jaccard": 1.0,
+     "spearman_rho": 1.0
+    },
+    {
+     "flow": 51431,
+     "seed": 9001,
+     "top10_jaccard": 1.0,
+     "spearman_rho": 1.0
+    },
+    {
+     "flow": 51431,
+     "seed": 9002,
+     "top10_jaccard": 1.0,
+     "spearman_rho": 1.0
+    },
+    {
+     "flow": 51711,
+     "seed": 9001,
+     "top10_jaccard": 1.0,
+     "spearman_rho": 1.0
+    },
+    {
+     "flow": 51711,
+     "seed": 9002,
+     "top10_jaccard": 1.0,
+     "spearman_rho": 1.0
+    },
+    {
+     "flow": 61459,
+     "seed": 9001,
+     "top10_jaccard": 1.0,
+     "spearman_rho": 1.0
+    },
+    {
+     "flow": 61459,
+     "seed": 9002,
+     "top10_jaccard": 1.0,
+     "spearman_rho": 1.0
+    }
+   ]
+  },
+  "decile": {
+   "build_s": 0.9899215000041295,
+   "sttl_bin_names": [
+    "sttl <= 31.00",
+    "31.00 < sttl <= 62.00",
+    "62.00 < sttl <= 254.00",
+    "sttl > 254.00"
+   ],
+   "lime_s_median": 0.23443294999742648,
+   "probe_same_seed_shift_benchmark_seeds_only": [
+    {
+     "flow": 156675,
+     "seed": 9001,
+     "top10_jaccard": 0.8181818181818182,
+     "spearman_rho": 0.849769062474678
+    },
+    {
+     "flow": 156675,
+     "seed": 9002,
+     "top10_jaccard": 1.0,
+     "spearman_rho": 0.822704805121141
+    },
+    {
+     "flow": 48709,
+     "seed": 9001,
+     "top10_jaccard": 0.8181818181818182,
+     "spearman_rho": 0.8043918645166518
+    },
+    {
+     "flow": 48709,
+     "seed": 9002,
+     "top10_jaccard": 0.6666666666666666,
+     "spearman_rho": 0.8262701563892715
+    },
+    {
+     "flow": 51431,
+     "seed": 9001,
+     "top10_jaccard": 0.8181818181818182,
+     "spearman_rho": 0.7220646625070901
+    },
+    {
+     "flow": 51431,
+     "seed": 9002,
+     "top10_jaccard": 0.6666666666666666,
+     "spearman_rho": 0.7813791426950816
+    },
+    {
+     "flow": 51711,
+     "seed": 9001,
+     "top10_jaccard": 0.8181818181818182,
+     "spearman_rho": 0.6664775950085082
+    },
+    {
+     "flow": 51711,
+     "seed": 9002,
+     "top10_jaccard": 0.8181818181818182,
+     "spearman_rho": 0.8042298030953732
+    },
+    {
+     "flow": 61459,
+     "seed": 9001,
+     "top10_jaccard": 0.6666666666666666,
+     "spearman_rho": 0.717364881290009
+    },
+    {
+     "flow": 61459,
+     "seed": 9002,
+     "top10_jaccard": 0.8181818181818182,
+     "spearman_rho": 0.7958026091888826
+    }
+   ]
+  },
+  "continuous": {
+   "build_s": 0.14102209999691695,
+   "lime_s_median": 0.18806074999884004,
+   "probe_same_seed_shift_benchmark_seeds_only": [
+    {
+     "flow": 156675,
+     "seed": 9001,
+     "top10_jaccard": 1.0,
+     "spearman_rho": 1.0
+    },
+    {
+     "flow": 156675,
+     "seed": 9002,
+     "top10_jaccard": 1.0,
+     "spearman_rho": 1.0
+    },
+    {
+     "flow": 48709,
+     "seed": 9001,
+     "top10_jaccard": 1.0,
+     "spearman_rho": 1.0
+    },
+    {
+     "flow": 48709,
+     "seed": 9002,
+     "top10_jaccard": 1.0,
+     "spearman_rho": 1.0
+    },
+    {
+     "flow": 51431,
+     "seed": 9001,
+     "top10_jaccard": 1.0,
+     "spearman_rho": 1.0
+    },
+    {
+     "flow": 51431,
+     "seed": 9002,
+     "top10_jaccard": 1.0,
+     "spearman_rho": 0.9998379385787213
+    },
+    {
+     "flow": 51711,
+     "seed": 9001,
+     "top10_jaccard": 1.0,
+     "spearman_rho": 1.0
+    },
+    {
+     "flow": 51711,
+     "seed": 9002,
+     "top10_jaccard": 1.0,
+     "spearman_rho": 0.9998379385787213
+    },
+    {
+     "flow": 61459,
+     "seed": 9001,
+     "top10_jaccard": 1.0,
+     "spearman_rho": 1.0
+    },
+    {
+     "flow": 61459,
+     "seed": 9002,
+     "top10_jaccard": 1.0,
+     "spearman_rho": 1.0
+    }
+   ]
+  }
+ },
+ "note": "benchmark seeds 9001-9002 only; the probe shifts are NOT results (no band, no held-out seeds, no confirmation)",
+ "setup_s": 19.24249159998726,
+ "total_s": 40.39578459999757,
+ "rss_mb_end": 261.93359375,
+ "official_test_used": false
+}

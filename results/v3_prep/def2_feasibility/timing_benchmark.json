@@ -1,0 +1,78 @@
+{
+ "flows": [
+  47914,
+  47960,
+  47961,
+  48031,
+  48043,
+  48130,
+  48164,
+  48165,
+  48196,
+  48709,
+  49815,
+  50736,
+  51055,
+  51431,
+  51711,
+  51776,
+  52671,
+  53036,
+  54000,
+  54061,
+  54863,
+  55135,
+  55149,
+  55277,
+  55626,
+  55813,
+  55925,
+  57194,
+  57620,
+  59592
+ ],
+ "lime_num_samples": 5000,
+ "seeds": [
+  501,
+  502,
+  503,
+  504,
+  301
+ ],
+ "models": {
+  "random_forest": {
+   "lime_calls": 150,
+   "lime_s_mean": 0.2331,
+   "lime_s_median": 0.2302,
+   "lime_s_p95": 0.2578,
+   "mean_explanation_5_calls_s": 1.165,
+   "treeshap_s_mean": 0.3996,
+   "treeshap_build_s": 1.073,
+   "screening_s": 1.332
+  },
+  "xgboost": {
+   "lime_calls": 150,
+   "lime_s_mean": 0.1285,
+   "lime_s_median": 0.1272,
+   "lime_s_p95": 0.1374,
+   "mean_explanation_5_calls_s": 0.643,
+   "treeshap_s_mean": 0.0264,
+   "treeshap_build_s": 0.216,
+   "screening_s": 0.54
+  },
+  "mlp": {
+   "lime_calls": 150,
+   "lime_s_mean": 0.0671,
+   "lime_s_median": 0.0667,
+   "lime_s_p95": 0.0701,
+   "mean_explanation_5_calls_s": 0.335,
+   "treeshap_s_mean": null,
+   "treeshap_build_s": null,
+   "screening_s": 0.268
+  }
+ },
+ "peak_rss_mb": 998.4,
+ "explanations_stored": 0,
+ "official_test_used": false,
+ "elapsed_s": 100.2
+}

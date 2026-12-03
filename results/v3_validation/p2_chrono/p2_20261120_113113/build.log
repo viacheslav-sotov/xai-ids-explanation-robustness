@@ -1,0 +1,135 @@
+START 2026-11-20T05:31:11.987719 <repo>\.venv\Scripts\python.exe -u experiments\run_guarded.py experiments\unsw_p2_chrono.py build
+official-test guard active (identity lock: True)
+{
+ "t_c_utc": "2015-02-18T09:57:36.800000+00:00",
+ "eligible": {
+  "E": [
+   905457,
+   238178
+  ],
+  "L": [
+   217524,
+   42158
+  ]
+ },
+ "cross_cut_duplicates_removed_from_L": 47789,
+ "feasibility": {
+  "targets": {
+   "E": [
+    44800,
+    95472
+   ],
+   "L": [
+    11200,
+    23869
+   ]
+  },
+  "available": {
+   "E": [
+    905457,
+    238178
+   ],
+   "L": [
+    217524,
+    42158
+   ]
+  },
+  "reduced": false
+ },
+ "sets": {
+  "T_train": {
+   "rows": 140272,
+   "normal": 44800,
+   "attack": 95472,
+   "categories": {
+    "Analysis": 697,
+    "Backdoor": 568,
+    "DoS": 4966,
+    "Exploits": 12868,
+    "Fuzzers": 5792,
+    "Generic": 66187,
+    "Normal": 44800,
+    "Reconnaissance": 3936,
+    "Shellcode": 409,
+    "Worms": 49
+   },
+   "stime_range": [
+    1424219013.0,
+    1424253456.0
+   ]
+  },
+  "T_test": {
+   "rows": 35069,
+   "normal": 11200,
+   "attack": 23869,
+   "categories": {
+    "Analysis": 213,
+    "Backdoor": 194,
+    "DoS": 1438,
+    "Exploits": 3848,
+    "Fuzzers": 2186,
+    "Generic": 14846,
+    "Normal": 11200,
+    "Reconnaissance": 994,
+    "Shellcode": 135,
+    "Worms": 15
+   },
+   "stime_range": [
+    1424253457.0,
+    1424262068.0
+   ]
+  },
+  "R_train": {
+   "rows": 140272,
+   "normal": 44800,
+   "attack": 95472,
+   "categories": {
+    "Analysis": 759,
+    "Backdoor": 627,
+    "DoS": 5291,
+    "Exploits": 13523,
+    "Fuzzers": 6357,
+    "Generic": 64308,
+    "Normal": 44800,
+    "Reconnaissance": 4123,
+    "Shellcode": 431,
+    "Worms": 53
+   },
+   "stime_range": [
+    1424219013.0,
+    1424262068.0
+   ]
+  },
+  "R_test": {
+   "rows": 35034,
+   "normal": 11200,
+   "attack": 23834,
+   "categories": {
+    "Analysis": 151,
+    "Backdoor": 135,
+    "DoS": 1113,
+    "Exploits": 3193,
+    "Fuzzers": 1621,
+    "Generic": 16690,
+    "Normal": 11200,
+    "Reconnaissance": 807,
+    "Shellcode": 113,
+    "Worms": 11
+   },
+   "stime_range": [
+    1424219067.0,
+    1424262068.0
+   ]
+  }
+ },
+ "R": {
+  "discarded_rows": 35,
+  "test_shortfall_by_label": {
+   "0": 0,
+   "1": 35
+  }
+ }
+}
+{"run": "<repo>\\results\\v3_validation\\p2_chrono\\p2_20261120_113113"}
+
+EXIT=0 END 2026-11-20T05:31:38.598537

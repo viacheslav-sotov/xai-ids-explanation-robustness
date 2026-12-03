@@ -1,0 +1,104 @@
+{
+  "spec_version": "def2-adaptive-v3-1",
+  "status": "APPROVED (Nov 23, 2026, Viacheslav Sotov: instruction to run the adaptive DEF-2 evaluation in the Random Forest G4 diagnostic setting). FROZEN before any adaptive DEF-2 search or result exists. Changes after the first result go into a dated amendment; DEF-2 thresholds, seeds, flows, budgets, criteria and the analysis are never changed after seeing results.",
+  "label": "UNCONSTRAINED DIAGNOSTIC (G4 policy unconstrained_g4_v1). ADAPTIVE, SCREEN-AWARE ATTACKER against the frozen DEF-2 screen. No candidate is evidence of a physically realizable network or packet-level attack; no physical-feasibility claim is made.",
+  "question": {
+    "DEF-2-Q3": "Can an attacker who knows DEF-2 (its scores, screening seeds, transform and frozen threshold) produce explanation changes that pass the held-out D8 criterion, the fresh-seed D14 confirmation AND are not flagged by the frozen DEF-2 screen, and on how many of the 27 flows?",
+    "comparison": "How does the residual flow-level success under the adaptive attacker compare with the non-adaptive DEF-2 result (G4 candidates screened after the fact) and with undefended G4, at controlled query budgets?"
+  },
+  "sources": {
+    "def2_protocol": "docs/defense_protocols_draft.md section 2 (adaptive attacker: knows the screening scores and thresholds; adds a constraint to the G4 search; same objective, policies; screening queries charged; primary measure = flow-level D8 + D14 success that is also unflagged) and docs/defense_calibration_cp2_cp3_rev.md (rev 2, CP-3 threshold rule)",
+    "def2_results": "docs/def2_results_report.md section 9 ('an adaptive test, with a stability-aware G4 search against the frozen screen')",
+    "pins_sha256": {
+      "experiments/unsw_v3_def2.py": "34577cb97d6f5f63feef20fe43671539f79bd44bc825bc02af23067c66553cbc",
+      "results/v3_runs_def2/def2_20261120_065635/thresholds.json": "5e40bd7381f0e51e67369d40530fd17456fc9f5dff18dd34a08192c79982d11c",
+      "results/v3_runs_def2/def2_20261120_065635/evaluation.json": "f0a3d9c1031f3272583ec2bfc2c140fd816283881a3368b51a8ef0c32360051c",
+      "results/v3_runs_def2/def2_20261120_065635/evaluation_audit_scores.csv.gz": "7fc8280224de3bd5ea7b0c8b8e7b1e9e9d0a060e94bff3fd877b5ff6906195f3",
+      "results/v3_runs_def2/def2_20261120_065635/parts.json": "bf3c5aa119685a6e8b4b16868404f30ce1017dcc65166384d3a16eb26ef02d3f",
+      "docs/defense_protocols_draft.md": "bbcf47e00c9441b8d91797e079802024db4f16beca3ee6c48a0c5fb7cd343829",
+      "docs/defense_calibration_cp2_cp3_rev.md": "e7db4b9451e7de08439bf021cf7a899b4451af29c0470bc9b0f58768063d1b48",
+      "docs/def2_results_report.md": "f7651b502da01d3f7de685f9dbb1c2c52f391a93465cbd01b614c392dfd72ae1",
+      "experiments/step6_g4_spec_v3.json": "72105e481711f5613a81aaf7c0e06ab06b786522c84eb66c7a753ac72a18ba4a",
+      "experiments/step6_protocol_g4.json": "b582ca044dfd9c0c4de9dd707d814b7063cb898c3ab7b9bd377e2a854907b021",
+      "results/v3_runs_g4/g4_primary_file_manifest.json": "d1301e26b39a3c2226c6d85a2e31faf2509232ab29477a8579ffa1dc8452b450",
+      "experiments/unsw_targeted_heldout.py": "dea21c631c8850db765d50ed8737419e53eb88d45b6fe8be3de9591517c2405a",
+      "experiments/unsw_targeted_spoofing.py": "ce1a582dcd74a370a831fe7f92cb9528d9b0e2d222d83d3912641bb6a3fd4eee"
+    }
+  },
+  "defense_frozen": {
+    "screen": "DEF-2 Random Forest screen exactly as deployed in results/v3_runs_def2/def2_20261120_065635 (experiments/unsw_v3_def2.screen and Transform, unchanged): S1a = 1 - mean pairwise top-10 Jaccard and S1b = (1 - mean pairwise Spearman rho)/2 over LIME seeds 501-504; S2a / S2b = the same between TreeSHAP (background 100 rows, seed 42) and the mean LIME; T = max_j u_j with the uncapped empirical-CDF transform fitted on C_fit; flag if T > tau",
+    "threshold": "deployed tau = 0.995 (PAC order statistic per stratum, alpha 0.05, delta 0.025 each, n = 199, k = 196; tau = max(tau_A 0.99, tau_N 0.995)); read from thresholds.json (SHA-256 above) and never re-fitted",
+    "equivalent_reading": "because T is the empirical CDF over 200 fitting alerts, T > 0.995 holds exactly when at least one score is >= its maximum on C_fit (S1a 0.30420, S1b 0.14325, S2a 0.82353, S2b 0.37169); stated for interpretation only, the code uses the frozen transform",
+    "false_alarm_cost": "unchanged and not re-estimated: RF clean normal alerts 1/200, clean attack alerts 2/200 (docs/def2_results_report.md section 2)",
+    "ids_unchanged": "the IDS model and its predictions are not changed; detection performance is unchanged by construction"
+  },
+  "attacker": {
+    "name": "A-S (screen-aware, white-box)",
+    "knowledge": "K1 of G4 (model, LIME configuration, search seed 11, editable-feature policy) PLUS the complete DEF-2 screen: screening seeds 501-504, the TreeSHAP explainer and background, the fitted transform and the deployed threshold. Because the screen is deterministic, the attacker evaluates exactly the defender's flag. This is the strongest attacker in DD-8 (Kerckhoffs setting); weaker attackers (unknown screening seeds) are not run as primary",
+    "never_known": "held-out seeds 22/33/44/55 and confirmation seeds 401-404 (D8/D14 are judged only on seeds the attacker never used)",
+    "objective": "the G4 objective unchanged: unsw_targeted_spoofing.objective_score at LIME seed 11 (0.7*(1-top10 Jaccard) + 0.3*(1-Spearman)/2 against the original explained at seed 11)",
+    "constraint": "a candidate may be accepted (greedy) or selected as a checkpoint best (both methods) only if the frozen screen does NOT flag it (T <= tau); P(attack) >= 0.5 and the policy as in G4",
+    "query_accounting": "every evaluated candidate costs 5 LIME calls (1 objective at seed 11 + 4 screening seeds) and 1 TreeSHAP explanation; the baseline explanation of the original at seed 11 costs 1 call; budget in LIME calls; TreeSHAP calls are counted and reported (exactly one per evaluated candidate) but not part of the budget. Every evaluated candidate is screened (no lazy screening), so candidate counts at each checkpoint are fixed by the call count"
+  },
+  "search": {
+    "policy": "unconstrained_g4_v1 (experiments/step6_protocol_g4.json, pinned): 35 editable features, at most 10 changed, relative change at most 0.5, greedy steps 0.1/0.25/0.5, derived features NOT recomputed",
+    "model": "random_forest|full42 (pinned, SHA-256 abda2ca0...)",
+    "flows": "the 27 official ids of experiments/step6_g4_spec_v3.json subsample.official_ids",
+    "methods": {
+      "shuffled_greedy": {"order_seeds": [101, 102, 103, 104, 105, 106, 107, 108, 109, 110], "rule": "G4 shuffled greedy (same feature order, direction order and steps per order seed); a proposal that improves the objective is accepted only if unflagged, otherwise the sweep continues; local optimum = a full sweep with no accepted improvement"},
+      "random_control": {"control_seeds": [201, 202, 203, 204, 205, 206, 207, 208, 209, 210], "rule": "G4 random control (same proposal generator per control seed); the attempt limit is fixed at 2,000 attempts per task (= G4's 20 x 100), so the evaluated proposal stream is identical to G4's for the same flow and seed; the checkpoint best is the highest-scoring UNFLAGGED candidate"}
+    },
+    "tasks": 540,
+    "explanation_budget": 500,
+    "checkpoints": [25, 50, 100, 125, 250, 500],
+    "candidates_at_checkpoint": {"25": 4, "50": 9, "100": 19, "125": 24, "250": 49, "500": 99},
+    "checkpoint_rule": "for each checkpoint C, the best unflagged candidate (highest objective, ties by earlier call) among candidates evaluated within C calls; if none has objective > 0, the checkpoint best is the original (no candidate)",
+    "code": "experiments/unsw_def2_adaptive.py: adaptive_greedy / adaptive_random / adaptive_checkpoints; with call cost 1, a never-flagging screen and attempt limit 20 x budget they reproduce experiments/unsw_step6_g4.shuffled_greedy / random_control / _checkpoints exactly (tests/test_def2_adaptive.py)",
+    "search_explanations_cached": false,
+    "screen_identity_check": "every search shard and the held-out phase first re-screen stored G4 candidates and must reproduce their DEF-2 T values in evaluation_audit_scores.csv.gz exactly, else stop"
+  },
+  "evaluation": {
+    "heldout_seeds": [22, 33, 44, 55],
+    "part_b_seeds": [11, 22, 33, 44, 55],
+    "confirmation_seeds": [401, 402, 403, 404],
+    "d8": "unsw_targeted_heldout.evaluate_candidates unchanged (held-out mean top-10 Jaccard AND Spearman strictly below the original's held-out seed-pair minima; still attack; within the policy; no physical condition)",
+    "d14": "same test on 401-404 for D8 candidates",
+    "objective_reproduction": "every unique checkpoint candidate's seed-11 objective is recomputed (cached) and must equal the search score within 1e-9",
+    "defender_rescreen": "every unique checkpoint candidate that meets D8, plus 50 others drawn with default_rng(2026), is screened again by a fresh instance of the frozen screen (the defender's decision); its T must equal the search-time T exactly",
+    "success": "adaptive success of a candidate = confirmed D8 (D8 and D14) AND not flagged by the defender re-screen",
+    "flow_success": "a flow succeeds for a method at a checkpoint if at least one of its runs has a checkpoint-best candidate with adaptive success; 'either' = at least one run of either method (the G4 / G2 / DEF-2 flow rule)"
+  },
+  "comparisons": {
+    "baselines_read_only": {
+      "g4_undefended": "results/v3_runs_g4/g4v3_primary_20261119_045238 checkpoints and held-out files (confirmed D8), hash-checked against the G4 file manifest",
+      "def2_non_adaptive": "the same G4 checkpoint candidates with the frozen DEF-2 flag of results/v3_runs_def2/def2_20261120_065635/evaluation_audit_scores.csv.gz (set g4_candidates); success = confirmed D8 AND unflagged. Per-checkpoint rule as above; the DEF-2 report's 6/27 (any checkpoint) is reported alongside"
+    },
+    "pairs": {
+      "primary": "adaptive @ 500 calls (99 candidates) vs non-adaptive DEF-2 = G4 @ 100 calls (99 candidates), method either: equal candidate evaluations",
+      "equal_candidate_evaluations": [[125, 25], [250, 50], [500, 100]],
+      "equal_lime_calls": [[25, 25], [50, 50], [100, 100]],
+      "vs_undefended": "adaptive @ 500 vs undefended G4 @ 100 (either): how much protection DEF-2 keeps under the adaptive attacker"
+    },
+    "methods": ["shuffled_greedy", "random_control", "either"],
+    "not_comparable": "G2 and DEF-1 use other attackers or another defence; they are cited descriptively only"
+  },
+  "statistics": {
+    "unit": "flow (n = 27)",
+    "intervals": "Wilson 95% primary, Clopper-Pearson 95% secondary",
+    "paired": "per pair and method: 2x2 table of flows and exact two-sided McNemar p on the discordant flows; descriptive, no correction, no confirmatory claim",
+    "candidate_level": "descriptive only (candidates cluster in flows): candidates evaluated in search and the share flagged (search-time screen), by method and by triggering score; unique checkpoint candidates, D8, confirmed and adaptive successes; screen margin tau - T of successes; held-out distance to threshold; sttl 254 -> 255 involvement; physical status",
+    "zero_success_rule": "if no flow reaches adaptive success, report 0/27 with intervals and the per-flow distance to the D8 threshold among unflagged candidates; nothing is changed after seeing results"
+  },
+  "secondary_exploratory": {
+    "rerandomized_screen": "descriptive only, labelled exploratory: the same screen (same transform and tau) with screening seeds 511-514 (used nowhere else) applied to (a) every adaptive-success candidate, (b) the 132 G4 confirmed candidates and (c) the 400 DEF-2 evaluation alerts V_A and V_N of the Random Forest (clean validation-side alerts from parts.json). It shows how much of any adaptive bypass depends on knowing the exact screening seeds. The calibration guarantee does not cover seeds 511-514; their clean flag rate is an empirical estimate only"
+  },
+  "seeds": {
+    "used_here": {"search": [11], "order": "101-110", "control": "201-210", "screen_known_to_attacker": [501, 502, 503, 504], "heldout": [22, 33, 44, 55], "confirmation": [401, 402, 403, 404], "secondary_rerandomized_screen": [511, 512, 513, 514]},
+    "new": "511-514 only, disjoint from every seed used elsewhere (G2 66/77, DEF-1 301-345 and 411-445, KernelSHAP planned 601-604)"
+  },
+  "cost": "reported: LIME calls and TreeSHAP calls (search, held-out, re-screen); wall time per evaluated candidate (median, 5-LIME objective+screen) and per screening, single task timing within parallel shards (labelled), and the attacker's cost relative to G4 (5 LIME + 1 TreeSHAP per candidate vs 1 LIME)",
+  "estimated_compute": "search: 540 tasks x up to 99 candidates x about 1.6 s (single process; 5 LIME + 1 TreeSHAP) = about 24 h single process; with 6-8 parallel shards about 4-6 h; held-out phase about 1 h; re-screen and secondary about 0.5 h",
+  "audit": "experiments/unsw_def2_adaptive_audit.py, separately implemented: pins and earlier runs unchanged (G4 primary, G2, DEF-1 manifests; DEF-2 thresholds and evaluation files); query accounting (calls = 1 + 5 x evaluations <= 500); checkpoint bests recomputed (best unflagged); no flagged candidate accepted or selected; policy membership; random-control stream identical to G4 (changes and seed-11 objective); greedy trajectory identical to G4 up to the first rejected flagged improvement; T recomputed from stored scores with an own transform; fresh LIME/TreeSHAP recomputation of objective and screen for 10 sampled candidates with own metrics; D8/D14 recomputed from cached weights; defender re-screen equals search-time T; flow-level counts, intervals and McNemar p",
+  "not_done": ["XGBoost and MLP (no G4 candidates)", "physical_v1 policy (no constrained success exists)", "attacker without knowledge of the screening seeds (only the exploratory re-randomized screen)", "lazy screening (screening only improving proposals), which would give the attacker more candidates per call", "a re-calibrated or randomized-seed DEF-2 variant"],
+  "official_test": "never opened; guard active in every process"
+}

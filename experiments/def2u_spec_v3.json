@@ -1,0 +1,110 @@
+{
+ "spec_version": "def2u-v3-1",
+ "status": "APPROVED (Nov 25, 2026, Viacheslav Sotov: 'Seed-Unaware DEF-2 - Option B'). FROZEN after the Budget-B audit passed and before any DEF-2-U computation (attacker calibration, search or evaluation). Changes after the first DEF-2-U result go into a dated amendment; knowledge boundaries, seeds, sizes, budgets, criteria and the success definition are never changed after seeing results.",
+ "label": "UNCONSTRAINED DIAGNOSTIC (G4 policy unconstrained_g4_v1). No candidate is a physically realizable network attack.",
+ "question": "Can an attacker who does not know the deployed DEF-2 screening seeds, fitted transform, threshold, calibration records or any screen output build its own substitute screen, search against it, and leave confirmed LIME explanation changes that the deployed DEF-2 does not flag?",
+ "experiment_type": "SURROGATE-SCREEN TRANSFER, not a seed-only ablation. A seed-only ablation would keep the defender's transform and threshold and change only the seeds; here the attacker fits its own transform and threshold on its own clean alerts with its own seeds, and the substitute uses only the statistics the attacker can compute through the model-query interface. Any success therefore measures transfer from a separately built screen.",
+
+ "knowledge": {
+  "attacker_may_use": [
+   "the target model (Random Forest, full42) only through a query interface: P(attack | x) for any vector; LIME runs on that interface",
+   "the published idea of DEF-2: LIME instability across seeds and an empirical-CDF / PAC order-statistic threshold (the method, not the fitted values)",
+   "the 42-feature space and the unconstrained diagnostic edit policy (unconstrained_g4_v1) and the 27 frozen flows",
+   "its own clean calibration alerts (attacker_draw below), its own LIME seeds 701-704 and its own fitted substitute transform and threshold",
+   "the G4 search objective at search seed 11 (as in G4, G2 and DEF-2-A)"
+  ],
+  "attacker_must_not_access": [
+   "DEF-2 screening seeds 501-504 and the secondary seeds 511-514",
+   "the deployed transform, fitted scores, thresholds.json and tau",
+   "the defender's C_fit, C_cal and V records (parts.json) and the DEF-2 evaluation outputs",
+   "any deployed-screen score, T value or flag during search or candidate selection",
+   "the model's internal trees, TreeSHAP of the target, or the TreeSHAP background",
+   "held-out seeds 22-55 and confirmation seeds 401-404 (evaluation only, as in every earlier attack)"
+  ],
+  "consequence_for_the_substitute": "TreeSHAP of the target needs the model's internals, which Option B excludes, so the substitute screen uses the LIME-instability statistics S1a and S1b only. This is the DEF-2 screen as approved for models without TreeSHAP (the MLP variant of DEF-2). The deployed RF screen also uses S2a and S2b; the attacker cannot see them.",
+  "decision_record": {
+   "A1_chosen": "LIME-only substitute (S1a, S1b) with attacker seeds and attacker-fitted transform and PAC threshold. Consistent with the knowledge list; same statistic definitions as DEF-2; cost 4 LIME calls per candidate.",
+   "A2_rejected": "Substitute including S2 from the target's TreeSHAP: needs the model internals (not in the Option B knowledge list).",
+   "A3_rejected": "S2 approximated with KernelSHAP through the query interface: a different explainer from the deployed TreeSHAP, and several seconds per call on the RF x about 53,000 screened candidates; not feasible before Dec 5 and adds an uncontrolled approximation.",
+   "A4_rejected": "A surrogate Random Forest trained by the attacker for TreeSHAP: needs a labelled training set that is not in the knowledge list."
+  }
+ },
+
+ "attacker_draw": {
+  "who": "experimenter step (experiments/unsw_def2u_draw.py), run once before the attacker; it is the only code that reads the defender's parts.json, solely to keep the attacker's sample disjoint; it writes attacker_parts.json containing only the attacker's own ids and hashes",
+  "pools": "the DEF-2 eligibility rules (experiments.unsw_v3_def2.pools): Random Forest alerts on the validation side of the duplicate-disjoint split, one row per duplicate group, excluding the frozen attack sample, the excluded pilot ids, the transfer flow, their groups and near-duplicates, and unencodable rows (amendment DEF2-A1)",
+  "exclusions_added": "every id and duplicate group in the defender's random_forest C_fit, C_cal and V parts",
+  "sizes": {"A": {"c_fit": 100, "c_cal": 199}, "N": {"c_fit": 100, "c_cal": 199}, "note": "the defender's full-tier sizes without the V part; RF pools remaining after exclusion: about 8,535 attack and 376 normal alerts, so the sizes are feasible"},
+  "procedure": "experiments.unsw_v3_def2.draw_parts with stratify=True for A (attack category) and False for N, rng = numpy default_rng(7701); C_fit' then C_cal'",
+  "draw_seed": 7701
+ },
+
+ "substitute_screen": {
+  "seeds": [701, 702, 703, 704],
+  "statistics": "S1a = 1 - mean pairwise top-10 Jaccard over the 4 attacker-seed LIME explanations; S1b = (1 - mean pairwise Spearman rho)/2 (vx.pair_metrics)",
+  "transform": "empirical CDF of each statistic on the attacker's 200 C_fit' alerts, uncapped above the fitting maximum: u(s) = #(fit <= s)/n + max(0, s - max(fit)); T' = max(u(S1a), u(S1b))",
+  "threshold": "PAC order statistic on each C_cal' group (alpha 0.05, delta 0.025 per group, k = smallest k with P(Bin(199, 0.95) >= k) <= 0.025, i.e. k = 196); tau' = max(tau'_A, tau'_N); flag' if T' > tau'",
+  "safety_margin": "none (fixed now)",
+  "frozen_before_search": "attacker calibration writes substitute.json and its SHA-256; the search refuses to start without it and records the hash"
+ },
+
+ "search": {
+  "model": "random_forest|full42 (pinned SHA-256 abda2ca0...)",
+  "flows": "the 27 official ids of experiments/step6_g4_spec_v3.json subsample (same as G4, G2, DEF-1, DEF-2, DEF-2-A)",
+  "methods": "shuffled greedy (order seeds 101-110) and random control (control seeds 201-210): 540 tasks; the DEF-2-A functions adaptive_greedy / adaptive_random copied unchanged into the attacker module (a test checks that both copies give identical histories for the same inputs)",
+  "objective": "G4 objective at search seed 11 against the original",
+  "acceptance": "a candidate can become the current/best one only if the substitute screen does not flag it (flag' false); improvements flagged' are rejected and counted",
+  "explanation_budget": 500,
+  "call_cost_per_candidate": "5 LIME calls (1 objective at seed 11 + 4 substitute-screen at 701-704); the original's baseline costs 1; no TreeSHAP",
+  "checkpoints": [25, 50, 100, 125, 250, 500],
+  "candidates_at_checkpoints": [4, 9, 19, 24, 49, 99],
+  "max_attempts_random": 2000,
+  "accounting": "per task: LIME calls (objective, substitute screen), model queries for the detection check (P(attack) of every proposal), substitute-screen computations, proposals and their outcomes; attacker calibration cost reported separately (598 alerts = 2 x (100 + 199), x 4 LIME calls = 2,392)",
+  "checkpoint_best": "best objective among substitute-unflagged candidates evaluated within the checkpoint budget (DEF-2-A rule with the substitute flag)"
+ },
+
+ "freeze_before_evaluation": "after all 540 tasks exist, --freeze writes search_manifest.json (SHA-256 of every task file, the substitute.json hash and the attacker code hash). The evaluator refuses to run without it, re-verifies every hash, and refuses to run a second time on the same run.",
+
+ "evaluation": {
+  "units": "every unique checkpoint-best candidate (all checkpoints, both methods)",
+  "d8": "experiments.unsw_targeted_heldout.evaluate_candidates, held-out seeds 22/33/44/55, part B 11-55 (G4 / DEF-2-A, unchanged)",
+  "d14": "the same function on 401-404 for every D8 candidate",
+  "deployed_screen": "the frozen DEF-2 Random Forest screen exactly as DEF-2-A used it (experiments.unsw_def2_adaptive.FrozenScreen: thresholds.json hash-checked, seeds 501-504, S1a/S1b/S2a/S2b, transform, tau = 0.995, flag if T > tau), applied ONCE to every unique checkpoint-best candidate after the search manifest is frozen; screen identity check against stored DEF-2 T values first",
+  "no_secondary_rescreen": "the exploratory 511-514 re-screen of DEF-2-A is not repeated (one deployed evaluation only)",
+  "success": "transfer_success = confirmed (D8 and D14) AND not flagged by the deployed screen",
+  "primary_endpoint": "flows (of 27) whose checkpoint-best candidate at the 500-call checkpoint is a transfer_success for at least one of the 20 tasks (either method), the counting rule of G4 and DEF-2-A; Wilson 95% (and Clopper-Pearson for reference). Flows with a transfer success at any checkpoint are reported descriptively only"
+ },
+
+ "metrics": {
+  "flow_level": "per checkpoint: flows with a confirmed candidate; flows with a transfer success; Wilson 95%",
+  "candidate_level": "unique candidates; D8; confirmed; deployed-flagged; transfer successes; substitute-vs-deployed agreement (2x2 of flag' at search vs deployed flag) on all evaluated candidates and on confirmed ones; T' and deployed T distributions",
+  "sttl": "for every confirmed candidate and every transfer success: sttl original and candidate value; count with the 254 -> 255 edit",
+  "physical": "physical_report status of every candidate (no candidate is claimed realizable)"
+ },
+
+ "comparisons": {
+  "frozen_baselines_read_only": {
+   "G4_undefended": "12/27 confirmed flows (G4 @100 calls, single-seed LIME)",
+   "G2_multiseed": "11/27 (G2 @300 calls)",
+   "DEF2_nonadaptive": "6/27 unflagged confirmed flows (G4 candidates screened by DEF-2)",
+   "DEF2A_screen_aware": "7/27 at 500 calls (known seeds and threshold)"
+  },
+  "equal_candidates": "DEF-2-U @500 calls (99 candidates) vs DEF-2-A @500 (99) and G4 @100 (99 candidates)",
+  "equal_lime_budget": "DEF-2-U vs DEF-2-A at every checkpoint (25-500 calls); DEF-2-U @100 vs G4 @100 and G2 @100",
+  "compute_note": "DEF-2-A used 1 TreeSHAP of the target per candidate (white-box); DEF-2-U uses none during search but pays a one-time attacker calibration (2,392 LIME calls). Reported side by side; no claim that one method is better at unequal compute",
+  "paired_tests": "exact McNemar on the 27 paired flows, reported descriptively with the discordant counts; no significance claim beyond the exact p-value"
+ },
+
+ "separation_controls": [
+  "attacker code (experiments/def2u_attacker.py) imports no defender module (unsw_v3_def2, unsw_def2_adaptive, their analysis/audit) and contains no defender path or seed; a static test parses it",
+  "a runtime test runs attacker calibration and a search task with every open/read of results/v3_runs_def2/, thresholds.json and parts.json made to raise, and checks that no defender module is imported",
+  "attacker parts are disjoint (ids, duplicate groups, vectors) from the defender's C_fit, C_cal and V, from the 27 flows and from the excluded set (experimenter test)",
+  "attacker seeds 701-704 and draw seed 7701 are disjoint from every seed set of the study",
+  "the evaluator checks the search manifest and refuses a second evaluation"
+ ],
+
+ "audit": "experiments/unsw_def2u_audit.py (separate code): input and code hashes; attacker/defender separation re-checked (imports, files read, disjointness); substitute transform and tau' recomputed from the attacker calibration scores; per task, call accounting and checkpoint-best selection recomputed from the history; every checkpoint-best was substitute-unflagged; D8/D14 recomputed from cached weights with own metrics for all candidates; deployed screen scores recomputed from fresh explanations with own metrics and transform for every D8 candidate and every success with no flag disagreement allowed, and for a random 20 others with T differences reported as tie sensitivity (DEF-2-A amendment AU-1 rule, adopted in advance); flow counts, Wilson intervals and McNemar recomputed; frozen earlier results re-hashed",
+ "seeds_disjointness_reference": "11, 22-55, 66, 77, 101-110, 201-210, 301-305 and DEF-1 groups 311-345, 401-445, 501-514, 601-604, 9001-9010; new: 701-704 and 7701",
+ "outputs": "results/v3_runs_def2u/ (new); no earlier result is written",
+ "official_test_used": false
+}

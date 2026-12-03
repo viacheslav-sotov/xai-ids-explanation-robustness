@@ -1,0 +1,72 @@
+{
+  "spec_version": "def1-v3-1",
+  "status": "APPROVED (Nov 23, 2026, Viacheslav Sotov: instruction to complete DEF-1 on the frozen G2 and G4 candidates). FROZEN before any DEF-1 explanation or result exists. Changes after the first result go into a dated amendment; seeds, groups, criteria and analysis are not changed after seeing results.",
+  "label": "NON-ADAPTIVE TRANSFER EVALUATION of DEF-1 on UNCONSTRAINED DIAGNOSTIC candidates. No candidate is a physically realizable attack; DEF-1 is not tested against an attacker who optimizes the averaged explanation.",
+  "definition": {
+    "source": "protocol v3 experiments.DEF1: 'LIME averaged over seeds 301-305; evaluated against the G2 adaptive attacker'; seeds.defense = [301, 302, 303, 304, 305]",
+    "defended_explanation": "E_D(x) = element-wise mean of the five LIME weight vectors of x at seeds 301-305 (v3 LIME, the model's own features, unchanged settings); this is what the analyst would see",
+    "ranking": "features ranked by |mean weight| descending, ties by feature name (src.unsw.v3_explain.ranked, the D8 ranking rule)",
+    "ids_unchanged": "DEF-1 does not change the model or its predictions, so detection performance (F1, recall, FPR) is unchanged by construction and is not re-estimated"
+  },
+  "measurement_rule": {
+    "source": "decision DD-1 (docs/defense_protocols_draft.md section 1 and docs/defense_calibration_protocol_draft.md section 1; seed groups and call accounting approved as CP-1 on Nov 19, 2026, before any defense result)",
+    "source_sha256": {"docs/defense_protocols_draft.md": "bbcf47e00c9441b8d91797e079802024db4f16beca3ee6c48a0c5fb7cd343829",
+                      "docs/defense_calibration_protocol_draft.md": "bda87ba85af9c2f789229cc7ee614601d4e2a53aaded5149125223655120f421"},
+    "band_groups": {"B1": [311, 312, 313, 314, 315], "B2": [321, 322, 323, 324, 325], "B3": [331, 332, 333, 334, 335], "B4": [341, 342, 343, 344, 345]},
+    "confirmation_groups": {"C1": [411, 412, 413, 414, 415], "C2": [421, 422, 423, 424, 425], "C3": [431, 432, 433, 434, 435], "C4": [441, 442, 443, 444, 445]},
+    "group_explanation": "E_G(x) = mean of the 5 LIME weight vectors of x over the seeds of group G",
+    "band": "minimum top-10 Jaccard and minimum Spearman rho over the 6 pairs of {E_B1(x), ..., E_B4(x)} of the ORIGINAL flow (mirrors D8: the averaged explanation's own noise)",
+    "shift": "mean over k = 1..4 of top-10 Jaccard and Spearman rho between E_Bk(x) and E_Bk(x') (same group for original and candidate, mirrors D8's same-seed comparison)",
+    "defended_d8": "both means strictly below the band minima (same comparison as unsw_targeted_heldout.noise_flags)",
+    "defended_d14": "defended_d8 AND the same test with C1-C4 and its own band from the original",
+    "defended_success": "defended_d8 AND defended_d14 (the averaged-explanation analogue of a confirmed D8 success)",
+    "metrics": "src.unsw.v3_explain.pair_metrics (identical to the D8 metric code); top-10 Jaccard and Spearman of rankings with ties by name"
+  },
+  "seed_independence": {
+    "used_elsewhere": {"search_and_heldout": [11, 22, 33, 44, 55], "g2_attacker": [66, 77], "d14": [401, 402, 403, 404], "def2": [501, 502, 503, 504], "kernelshap_planned": [601, 602, 603, 604]},
+    "def1_seeds": "301-305, 311-315, 321-325, 331-335, 341-345, 411-415, 421-425, 431-435, 441-445: disjoint from every seed above and from each other (checked by tests/test_def1.py)"
+  },
+  "inputs": {
+    "model": "random_forest|full42 (pinned, SHA-256 abda2ca0...)",
+    "flows": "the 27 flows of the frozen G1/G4/G2 subsample",
+    "candidate_sets": {
+      "G4": {"run": "results/v3_runs_g4/g4v3_primary_20261119_045238", "file": "heldout_random_forest_full42.csv.gz", "manifest": "results/v3_runs_g4/g4_primary_file_manifest.json", "unique_candidates": 1317},
+      "G2": {"run": "results/v3_runs_g2/g2_20261123_160123", "file": "heldout_random_forest_full42.csv.gz", "manifest": "results/v3_runs_g2/g2_file_manifest.json", "unique_candidates": 2130}
+    },
+    "candidate_rows": "original = the flow's official-training row (v3 loader, guard active); candidate = original with changes_json applied (unsw_step6_g4.apply_changes); identical vectors across G2 and G4 are explained once",
+    "frozen": "no new attack search; G2 and G4 files are read only and hash-checked before use"
+  },
+  "explanations": {
+    "originals": "27 flows x (E_D 5 + B 20 + C 20) = 1,215 LIME calls",
+    "candidates": "every unique candidate vector: E_D 5 + B 20 = 25 LIME calls; C 20 more only if defended_d8 is met",
+    "cache": "identity-keyed explanation cache (src.unsw.v3_explain.ExplanationCache key: explainer, model SHA-256, feature set, settings hash, seed, vector hash)",
+    "execution": "phase 1 (D and B for all vectors, C for originals) in parallel shards over a deterministic job list; phase 2 (bands, defended D8, C for defended-D8 candidates, analysis) single process; all under experiments/run_guarded.py"
+  },
+  "analysis": {
+    "primary": {
+      "question": "DEF-1-Q1 (transfer): on the same flows and candidate sets, how many flows keep a successful explanation change when the analyst sees the 5-seed average instead of a single-seed explanation?",
+      "flow_success_rule": "as in G4/G2: a flow succeeds for an attack set, method and checkpoint if at least one of its checkpoint-best candidates succeeds; undefended success = confirmed D8 (frozen G2/G4 value), defended success = defended_success above",
+      "cells": ["G4 @ 100 calls (shuffled, random, either)", "G2 @ 300 calls (shuffled, random, either)", "G2 @ 100 calls (either)", "union G4@100 or G2@300 (either)"],
+      "intervals": "Wilson 95% primary, Clopper-Pearson 95% secondary; n = 27 flows",
+      "paired": "per cell, 2x2 of flows: undefended-and-defended / undefended only / defended only / neither; exact two-sided McNemar p, descriptive (no confirmatory test predeclared)"
+    },
+    "secondary_descriptive": [
+      "candidate level: of the single-seed confirmed candidates (G4 132, G2 148), how many meet defended_d8 and defended_success; defended successes among candidates that were not single-seed successes",
+      "band magnitudes: per flow, single-seed held-out band minima (frozen) vs averaged band minima (B1-B4): averaging shrinks LIME noise, so the averaged band is narrower",
+      "shown-explanation change: E_D(x) vs E_D(x') top-10 Jaccard, Spearman and top-1 change for every candidate (what the analyst sees), summarized by flow (median) for single-seed confirmed candidates and for all candidates",
+      "sttl 254 -> 255 involvement of defended successes",
+      "fidelity drift on clean flows: E_D(x) vs the single-seed explanations at 11, 22, 33, 44, 55 of the 27 unmodified originals (top-10 Jaccard, Spearman, top-1 agreement)"
+    ],
+    "cost": "LIME calls per displayed explanation (5 vs 1); wall time per E_D measured in phase 2 single process (median over all E_D computations made there) and in phase 1 shards (labelled: 5 parallel processes); comparison with DEF-2's measured 1.39 s per RF screening (different design, reference only)",
+    "comparisons": {
+      "with_g4_g2": "same candidates and flows; only the explanation shown and its criterion differ, so the paired flow table is legitimate",
+      "with_def2": "descriptive only: DEF-2 flags alerts (manipulated flows unflagged 6/27 for G4 RF), DEF-1 replaces the displayed explanation; both non-adaptive; different mechanisms and criteria, no head-to-head test",
+      "not_comparable": "D8 vs defended_d8 thresholds are different references (single-seed band vs averaged band); rates are compared only as flow outcomes under each display, not as threshold-equivalent measures"
+    },
+    "zero_or_all_rule": "results are reported as observed with intervals; no threshold, seed group or cell is changed after seeing results"
+  },
+  "not_done": ["adaptive DEF-1 attacker (A-K1 optimizing E_D, DEF-1-Q2)", "XGBoost/MLP (no G4/G2 candidates)", "physical_v1 candidates (no constrained successes exist)", "clean-flow fidelity beyond the 27 originals"],
+  "audit": "experiments/unsw_def1_audit.py, separately implemented: input hashes (G2/G4 files, manifests, model, spec), cache-key reconstruction, own averaging, ranking, Jaccard, Spearman, band, defended D8/D14 recomputed for every candidate from cached weights, a fresh-LIME recomputation of 10 sampled averaged explanations, flow-level counts, intervals and McNemar p, and earlier runs unchanged",
+  "estimated_compute": "about 3,000-3,450 unique candidate vectors x 25 + 1,215 + 20 per defended-D8 candidate, roughly 80,000-90,000 LIME calls at 0.23 s: about 5.5 h single process, about 1.2-1.5 h with 5 shards",
+  "official_test": "never opened; guard active in every process"
+}

@@ -1,0 +1,5 @@
+# These three files were pinned by SHA-256 with Windows (CRLF) line endings when experiment protocols were frozen.
+# They are checked out with CRLF on every platform so that the frozen pin checks pass. Git stores them unchanged.
+docs/defense_calibration_cp2_cp3_rev.md text eol=crlf
+experiments/unsw_spoofing_explanations.py text eol=crlf
+src/unsw/constraints.py text eol=crlf

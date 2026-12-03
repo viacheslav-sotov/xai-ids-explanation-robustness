@@ -1,0 +1,92 @@
+{
+  "attacker_parts_sha256": "d5c1792e314d125fd94d56a506311a78f7395b790676c9bdf14f9f298cf94d8a",
+  "code_sha256": {
+    "experiments/def2u_attacker.py": "667bc94d11d156f623f0e02eaf6e3682fe4cee15d088b6ddcc610da7e3390b5b",
+    "experiments/unsw_def2u_draw.py": "c816a45e9baa21a74687c1636ebfdd31841a23b8a695c1045edf2ec8dc86a485",
+    "experiments/unsw_step6_g4.py": "05430bf475858f679d02544dcac67d75a6c1cc62192fb1d927165f2dde4652d7",
+    "experiments/unsw_targeted_spoofing.py": "ce1a582dcd74a370a831fe7f92cb9528d9b0e2d222d83d3912641bb6a3fd4eee",
+    "experiments/unsw_v3_g4.py": "75e36665f669a86717c668ee983ba5bdafa3702bf7784135c4b64e4142f6dab2",
+    "src/unsw/v3_explain.py": "c13351f35b33af797107ad3d9d99a306cf23ce45fbb37da06c759aaed15b4fe9"
+  },
+  "created_utc": "2026-11-25T15:40:45.326730+00:00",
+  "label": "UNCONSTRAINED DIAGNOSTIC (G4 policy unconstrained_g4_v1). No candidate is a physically realizable network attack.",
+  "model_sha256": "abda2ca069cc6c9e1d6ce90f9bf5d2ee8e2e8f9374a7840c7c7c6bbf4d4ed757",
+  "official_test_used": false,
+  "selection": {
+    "alpha": 0.05,
+    "attacker_seeds": [
+      701,
+      702,
+      703,
+      704
+    ],
+    "budget": 500,
+    "call_cost": 5,
+    "checkpoints": [
+      25,
+      50,
+      100,
+      125,
+      250,
+      500
+    ],
+    "control_seeds": [
+      201,
+      202,
+      203,
+      204,
+      205,
+      206,
+      207,
+      208,
+      209,
+      210
+    ],
+    "draw_seed": 7701,
+    "flows": [
+      57194,
+      64353,
+      126194,
+      51431,
+      80195,
+      48130,
+      79907,
+      113117,
+      169358,
+      64096,
+      114574,
+      139470,
+      62476,
+      72371,
+      108593,
+      128544,
+      157122,
+      143573,
+      63180,
+      105074,
+      126127,
+      94726,
+      110617,
+      78054,
+      55149,
+      72893,
+      168944
+    ],
+    "max_attempts": 2000,
+    "order_seeds": [
+      101,
+      102,
+      103,
+      104,
+      105,
+      106,
+      107,
+      108,
+      109,
+      110
+    ],
+    "search_seed": 11,
+    "smoke": false
+  },
+  "spec_sha256": "19f7d798d88cb5c3e8289dde8d24b85a7d94ec2c237123764ebf40c6e4fd936e"
+}

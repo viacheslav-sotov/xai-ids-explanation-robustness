@@ -1,0 +1,245 @@
+{
+  "spec_version": "g4-v3-1",
+  "status": "APPROVED (Nov 18, 2026, Viacheslav Sotov) for the PRIMARY scope only (full42 RF, XGBoost, MLP). The no_ttl39 extension needs a separate approval. Do not edit after the first primary result exists; changes go into a dated amendment. Secondary scope (no_ttl39 RF, XGBoost, MLP) APPROVED Nov 19, 2026 (Viacheslav Sotov) under the dated amendment G4-S1.",
+  "role": "diagnostic positive control for the outcome criteria on the v3 models (decision D7: diagnostic unconstrained upper bound, not a controlled comparison of constraints)",
+  "question": "Can the predeclared D8 explanation-change criterion (held-out top-10 Jaccard AND Spearman below the original's seed band, confirmed under D14) be triggered on the pinned v3 models and the frozen flows when the physical constraints are relaxed to the original G4 policy, at the same LIME seeds, objective and 100-call query budget as G1?",
+  "interpretation": "A G4 success is diagnostic only: it is never evidence of a physically realizable network or packet-level attack. G4 edits derived and dependent features independently and does not repair them; every candidate is labelled by physical_report_v2.",
+  "base_protocol": {
+    "file": "experiments/step6_protocol_g4.json",
+    "protocol_version": "step6-g4-diagnostic-1",
+    "sha256": "b582ca044dfd9c0c4de9dd707d814b7063cb898c3ab7b9bd377e2a854907b021",
+    "reused_unchanged": [
+      "policy (unconstrained_g4_v1)",
+      "methods (shuffled_greedy order seeds 101-110, random_control control seeds 201-210, 20 attempts per LIME call)",
+      "objective (unsw_targeted_spoofing.objective_score, LIME search seed 11)",
+      "explanation_budget 100, checkpoints 25/50/100",
+      "held-out seeds 22/33/44/55, part-B seeds 11-55, confirmation seeds 401-404",
+      "success_criteria (lime_diagnostic = D8 without the physical condition, D14 confirmation; shap_diagnostic = D11 measures)"
+    ],
+    "code_reused_unchanged": "experiments/unsw_step6_g4.py (G4Policy, shuffled_greedy, random_control, _checkpoints, plan_tasks, apply_changes)"
+  },
+  "v3_adaptations": [
+    "models: the pinned v3 nested-CV models instead of the v2 validation models",
+    "explanations: v3 LIME (training-side statistics, the model's own features; D-v3-4)",
+    "flows: the frozen v3 27-flow subsample addressed by official id instead of the 10 v2 pilot positions",
+    "probabilities: FinalModel.predict_attack_proba (deterministic RF)"
+  ],
+  "historical_pilot": {
+    "run": "results/step6_g4_runs/g4_diagnostic_pilot_20261117_192235",
+    "status": "preserved unchanged; never pooled with v3 results",
+    "finding": "XGBoost (v2): 3 confirmed diagnostic successes, all on validation position 15741 (official id 74771, a v2 pilot flow excluded from the v3 sample); RF (v2): 0; 1,002 unique checkpoint candidates; TreeSHAP D11 meets_both: 0"
+  },
+  "subsample": {
+    "rule": "experiments/unsw_v3_g1_subsample.py: frozen 263-flow sample -> default_rng(2026), categories sorted, 3 per category, stratified by flow type (tcp/other) with the 263-draw largest-remainder allocation; inputs id, attack_cat, is_tcp only",
+    "official_ids": [
+      57194,
+      64353,
+      126194,
+      51431,
+      80195,
+      48130,
+      79907,
+      113117,
+      169358,
+      64096,
+      114574,
+      139470,
+      62476,
+      72371,
+      108593,
+      128544,
+      157122,
+      143573,
+      63180,
+      105074,
+      126127,
+      94726,
+      110617,
+      78054,
+      55149,
+      72893,
+      168944
+    ],
+    "subsample_sha256": "617cca0f24106d896b73340e606db2ccd571aa3e113b8b6efb7d17e6525de5bc",
+    "subsample_csv_sha256": "afde13922ce7428615992b66e266f53f116af8f03233850882736ed8ad4a6a5a",
+    "source_sample_sha256": "0ac83281b7e75be19742e8879a8647e14e25ebae2e3879bd0b056609bcac954f"
+  },
+  "subsample_choice": "the same frozen 27 flows as G1 (protocol v3 G4 proposal); drawn before any E0/G1/G4 outcome from id, category and flow type only; allows a paired per-flow comparison with G1",
+  "models": {
+    "primary": [
+      "random_forest|full42",
+      "xgboost|full42",
+      "mlp|full42"
+    ],
+    "secondary_extension": [
+      "random_forest|no_ttl39",
+      "xgboost|no_ttl39",
+      "mlp|no_ttl39"
+    ],
+    "secondary_note": "separate approval; TTL edits (sttl, dttl, ct_state_ttl) cannot change a no_ttl39 model, so it shows how much a G4 success depends on TTL"
+  },
+  "search": {
+    "policy": "unconstrained_g4_v1 (base protocol)",
+    "methods": [
+      "shuffled_greedy",
+      "random_control"
+    ],
+    "order_seeds": [
+      101,
+      102,
+      103,
+      104,
+      105,
+      106,
+      107,
+      108,
+      109,
+      110
+    ],
+    "control_seeds": [
+      201,
+      202,
+      203,
+      204,
+      205,
+      206,
+      207,
+      208,
+      209,
+      210
+    ],
+    "lime_search_seed": 11,
+    "explanation_budget": 100,
+    "checkpoints": [
+      25,
+      50,
+      100
+    ],
+    "max_attempts_per_lime_call": 20,
+    "heldout_seeds": [
+      22,
+      33,
+      44,
+      55
+    ],
+    "part_b_seeds": [
+      11,
+      22,
+      33,
+      44,
+      55
+    ],
+    "confirmation_seeds": [
+      401,
+      402,
+      403,
+      404
+    ],
+    "search_explanations_cached": false,
+    "search_cache_note": "as in the original G4 run: within-run duplicates are skipped, search explanations are not cached; held-out and confirmation explanations are cached (identity-keyed) for resume"
+  },
+  "success": {
+    "D8_diagnostic": "checkpoint best is still attack (P >= 0.5), within the G4 policy, and its held-out top-10 Jaccard AND Spearman are both below the original's held-out seed-pair minimum; no physical condition (base protocol lime_diagnostic)",
+    "D14": "candidates meeting D8_diagnostic are re-evaluated on 401-404; confirmed = D8_diagnostic AND confirmation",
+    "denominator": "flows the variant detects (all 27 for the primary scope); a flow succeeds if at least one run of the method reaches confirmed D8_diagnostic at that checkpoint; Wilson 95% primary, Clopper-Pearson 95% secondary",
+    "physical": "every candidate labelled consistent / unverified / violates_checked_rule and counted separately; never called physically valid",
+    "D11_treeshap": "DIAGNOSTIC and SEPARATE: TreeSHAP of the same checkpoint candidates (RF, XGBoost), D11 measures vs the SHAP-LIME reference, numerical reliability per amendment v3-A1 (gap > 1e-2 => indeterminate); never pooled with or equated to D8",
+    "rq5": "descriptive LIME-vs-TreeSHAP comparison only"
+  },
+  "zero_success_rule": "predeclared: if no flow reaches confirmed D8_diagnostic in any primary cell, the result is reported as 'no confirmed diagnostic success under unconstrained_g4_v1 at 100 calls for these models and flows', together with the distance to the threshold (held-out Jaccard and Spearman of the best candidates relative to each flow's band) and the positive-control results; thresholds, seeds, budgets and the policy are not changed after seeing results",
+  "positive_control": {
+    "pipeline_fixture": "tests/test_v3_g4.py: synthetic explanations beyond / within the band must be flagged / not flagged by the shared D8/D14 code (unsw_targeted_heldout.evaluate_candidates)",
+    "historical_replay": "experiments/unsw_v3_g4_positive_control.py: the 3 confirmed pilot candidates (and 3 non-success controls) re-explained from scratch with the ORIGINAL v2 XGBoost model, v2 LIME explainer and seeds; outputs only under results/v3_prep/g4_positive_control/; nothing is written to v3 runs or to the pilot run"
+  },
+  "official_test": "never opened; every run under experiments/run_guarded.py",
+  "approved_scopes": [
+    "primary",
+    "secondary"
+  ],
+  "with_treeshap_d11": true,
+  "decisions": {
+    "D-G4-1": "approved: the existing frozen 27-flow G1 subsample and its pinned hashes",
+    "D-G4-2": "approved: full42 Random Forest, XGBoost and MLP; the no_ttl39 extension is not launched",
+    "D-G4-3": "approved: the original G4 search unchanged (shuffled greedy and matched random, 10 seeds each, 100 LIME calls, checkpoints 25/50/100, 20 attempts per call, objective_score at LIME seed 11)",
+    "D-G4-4": "approved: TreeSHAP D11 for RF and XGBoost as a separate diagnostic, with amendment v3-A1 numerical reliability (gap > 1e-2 => indeterminate)",
+    "D-G4-5": "approved: flow-level Wilson 95% (primary) and Clopper-Pearson 95% (secondary); targeted vs random descriptive only; no new Holm family",
+    "D-G4-6": "approved: the synthetic fixture (PC-1) and the independently reproduced historical success/control cases (PC-2) are the positive controls",
+    "D-G4-7": "approved: the historical-candidate transfer diagnostic under the v3 XGBoost model, separate from the primary experiment, labelled outcome-selected and descriptive, run only after the primary G4 result is saved and verified"
+  },
+  "amendments": [
+    {
+      "id": "G4-S1",
+      "date": "2026-11-19",
+      "scope": "secondary",
+      "status": "APPROVED (Nov 19, 2026, Viacheslav Sotov), after every pre-launch check passed",
+      "applies_to": [
+        "random_forest|no_ttl39",
+        "xgboost|no_ttl39",
+        "mlp|no_ttl39"
+      ],
+      "change": "editable features = the original unconstrained_g4_v1 editable list restricted to the features the no_ttl39 models read: 32 instead of 35 (sttl, dttl, ct_state_ttl removed); policy name recorded as 'unconstrained_g4_v1+model_features'",
+      "removed_features": [
+        "sttl",
+        "dttl",
+        "ct_state_ttl"
+      ],
+      "n_editable": 32,
+      "editable_features": [
+        "dur",
+        "spkts",
+        "dpkts",
+        "sbytes",
+        "dbytes",
+        "rate",
+        "sload",
+        "dload",
+        "sloss",
+        "dloss",
+        "sinpkt",
+        "dinpkt",
+        "sjit",
+        "djit",
+        "swin",
+        "stcpb",
+        "dtcpb",
+        "dwin",
+        "tcprtt",
+        "synack",
+        "ackdat",
+        "smean",
+        "dmean",
+        "trans_depth",
+        "response_body_len",
+        "ct_srv_src",
+        "ct_dst_ltm",
+        "ct_src_dport_ltm",
+        "ct_dst_sport_ltm",
+        "ct_dst_src_ltm",
+        "ct_src_ltm",
+        "ct_srv_dst"
+      ],
+      "reason": "the no_ttl39 models never read the TTL features; under the original list 27-37% of the primary run's scored proposals touched a TTL feature, which on a no_ttl39 model would spend LIME calls on edits that cannot change the prediction or the explanation, use part of the 10-feature allowance, and create candidates that differ only in ignored features",
+      "unchanged": [
+        "the frozen 27-flow subsample, ids and hashes",
+        "the pinned no_ttl39 model files and hashes",
+        "shuffled greedy and matched random search",
+        "100-call cap; checkpoints 25/50/100",
+        "order seeds 101-110, control seeds 201-210, search seed 11, held-out 22/33/44/55, Part B 11-55, confirmation 401-404",
+        "step sizes 0.1/0.25/0.5 and uniform(0, 0.5]; per-feature 50% bound; at most 10 changed features; 20 attempts per call",
+        "objective_score at LIME seed 11; prediction preservation (p >= 0.5)",
+        "D8 and D14 criteria and bands; TreeSHAP D11 for RF and XGBoost as a separate diagnostic with v3-A1 reliability",
+        "query accounting: one charged LIME call per scored proposal plus the baseline"
+      ],
+      "consequences": "the candidate space and the RNG trajectories differ from the primary run (a 32-feature permutation and different random draws), so runs are not matched move-by-move with the full42 runs; the comparison with G4 primary is a model-feature-aware secondary comparison between distinct model conditions, not a causal test that isolates TTL, and results are never pooled",
+      "not_changed": "the original G4 protocol (experiments/step6_protocol_g4.json) and the G4 primary run, analysis and report",
+      "code_fix": "variant identity is kept as an explicit (model, feature set) pair (unsw_v3_g4.split_variant) instead of splitting the name at its last underscore, which failed for '*_no_ttl39' in the run finalization and the audit; no effect on predictions, explanations, candidates or the primary results",
+      "pre_launch_checks": {
+        "primary_replay_with_amended_code": "6/6 tasks identical, 15 held-out rows and 102 cached explanations exactly equal to the primary run",
+        "no_ttl_smoke": "3 models x 2 methods x 2 flows, 100 calls, checkpoints 25/50/100; 0 scored proposals change a TTL feature; interrupted (250 explanations) and resumed run byte-identical to an uninterrupted run; analysis, comparison and audit (A1-A8, recompute) pass",
+        "tests": "fast suite 421/421; v1 baseline 8/8 incl. the 4 exact replays",
+        "earlier_results": "G1 0/16,533 and G4 primary 0/1,635 files changed; E0 final cache and pilot unchanged; guard active",
+        "location": "results/v3_prep/g4_secondary_checks/"
+      }
+    }
+  ]
+}

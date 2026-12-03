@@ -1,0 +1,60 @@
+START 2026-11-24T02:28:46.974125 .venv\Scripts\python.exe experiments/run_guarded.py experiments/unsw_def2_adaptive.py --heldout results\v3_runs_def2_adaptive\d2a_20261124_000207
+official-test guard active (identity lock: True)
+{
+ "state": "complete",
+ "tasks": 540,
+ "unique_candidates": 2031,
+ "d8_candidates": 55,
+ "confirmed_candidates": 33,
+ "adaptive_success_candidates": 33,
+ "objective_not_reproduced": 0,
+ "rescreened": 105,
+ "rescreen_T_not_reproduced": 0,
+ "rescreen_flagged": 0,
+ "screen_identity_max_diff": 0.0,
+ "heldout_cache_entries": 10550,
+ "heldout_seconds": 2564.7,
+ "rescreen_seconds": 139.9,
+ "rescreen_median_seconds": 1.2975464000192005,
+ "shard_status": [
+  {
+   "ran": 108,
+   "screen_median_seconds": 2.299267449998297,
+   "seconds": 29377.6,
+   "shard": 0,
+   "tasks": 108
+  },
+  {
+   "ran": 108,
+   "screen_median_seconds": 2.31732385000214,
+   "seconds": 29476.6,
+   "shard": 1,
+   "tasks": 108
+  },
+  {
+   "ran": 108,
+   "screen_median_seconds": 2.3161057000033907,
+   "seconds": 29428.7,
+   "shard": 2,
+   "tasks": 108
+  },
+  {
+   "ran": 108,
+   "screen_median_seconds": 2.2964772999985144,
+   "seconds": 29399.3,
+   "shard": 3,
+   "tasks": 108
+  },
+  {
+   "ran": 108,
+   "screen_median_seconds": 2.3075497999961954,
+   "seconds": 29487.3,
+   "shard": 4,
+   "tasks": 108
+  }
+ ],
+ "model_sha256_after_run": "abda2ca069cc6c9e1d6ce90f9bf5d2ee8e2e8f9374a7840c7c7c6bbf4d4ed757",
+ "official_test_used": false
+}
+
+EXIT=0 END 2026-11-24T03:14:33.194705

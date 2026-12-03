@@ -1,0 +1,393 @@
+START 2026-11-20T03:10:20.877455 <repo>\.venv\Scripts\python.exe -u experiments\run_guarded.py <local-helpers>\def2_eval_audit.py <repo> <repo>\results\v3_runs_def2\def2_20261120_065635
+official-test guard active (identity lock: True)
+{
+ "hashes": {
+  "parts": {
+   "sha256": "bf3c5aa119685a6e8b4b16868404f30ce1017dcc65166384d3a16eb26ef02d3f",
+   "matches_stored": true,
+   "matches_approved": true
+  },
+  "thresholds": {
+   "sha256": "5e40bd7381f0e51e67369d40530fd17456fc9f5dff18dd34a08192c79982d11c",
+   "matches_stored": true,
+   "matches_approved": true
+  }
+ },
+ "evaluation_sha256": "f0a3d9c1031f3272583ec2bfc2c140fd816283881a3368b51a8ef0c32360051c",
+ "runner_consistent": true,
+ "evaluation_cites_thresholds": true,
+ "official_test_used": false,
+ "candidates": {
+  "d8": 304,
+  "d14_confirmed": 132,
+  "d8_only": 172,
+  "flows_with_d14": 12,
+  "flows_with_any_d8": 17
+ },
+ "models": {
+  "random_forest": {
+   "deployed_tau": 0.995,
+   "checks": {
+    "V_A_matches_evaluation": true,
+    "V_A_no_excluded_ids": true,
+    "V_N_matches_evaluation": true,
+    "V_N_no_excluded_ids": true,
+    "originals_match_evaluation": true,
+    "g4_rf_d14_confirmed_matches_evaluation": true,
+    "flow_level_matches_evaluation": true,
+    "g4_rf_d8_only_matches_evaluation": true,
+    "screenings_match_evaluation": true
+   },
+   "V_A": {
+    "n": 200,
+    "flagged": 2,
+    "max_shap_gap": 0.0007499867362261714,
+    "trigger_counts": {
+     "S1a": 1,
+     "S1b": 1
+    },
+    "rate": 0.01,
+    "wilson95": [
+     0.00275,
+     0.03572
+    ],
+    "clopper_pearson95": [
+     0.00121,
+     0.03565
+    ],
+    "flagged_by_category": {
+     "Exploits": 2
+    }
+   },
+   "V_N": {
+    "n": 200,
+    "flagged": 1,
+    "max_shap_gap": 0.00630953723303318,
+    "trigger_counts": {
+     "S2b": 1
+    },
+    "rate": 0.005,
+    "wilson95": [
+     0.00088,
+     0.02777
+    ],
+    "clopper_pearson95": [
+     0.00013,
+     0.02754
+    ]
+   },
+   "original_27": {
+    "n": 27,
+    "flagged": 0,
+    "max_shap_gap": 1.657521919717908e-08,
+    "trigger_counts": {},
+    "flagged_ids": []
+   },
+   "g4_candidates": {
+    "n": 304,
+    "flagged": 258,
+    "max_shap_gap": 1.3769554274567497e-08,
+    "trigger_counts": {
+     "S1a": 183,
+     "S1b": 74,
+     "S2b": 1
+    }
+   },
+   "g4_rf_d14_confirmed": {
+    "candidates": 132,
+    "flagged": 100,
+    "wilson95": [
+     0.67786,
+     0.82273
+    ],
+    "clopper_pearson95": [
+     0.67534,
+     0.82789
+    ],
+    "flows": 12,
+    "per_flow": {
+     "51431": [
+      2,
+      2
+     ],
+     "55149": [
+      5,
+      13
+     ],
+     "63180": [
+      18,
+      18
+     ],
+     "72371": [
+      1,
+      1
+     ],
+     "72893": [
+      6,
+      6
+     ],
+     "78054": [
+      4,
+      4
+     ],
+     "79907": [
+      19,
+      25
+     ],
+     "94726": [
+      2,
+      2
+     ],
+     "105074": [
+      7,
+      15
+     ],
+     "110617": [
+      7,
+      8
+     ],
+     "157122": [
+      21,
+      25
+     ],
+     "168944": [
+      8,
+      13
+     ]
+    },
+    "flows_with_an_unflagged_confirmed_candidate": 6,
+    "flows_fully_intercepted": 6,
+    "residual_rate_of_27": 0.22222,
+    "residual_wilson95": [
+     0.10607,
+     0.40757
+    ],
+    "residual_cp95": [
+     0.08622,
+     0.42258
+    ]
+   },
+   "g4_rf_d8_only": {
+    "candidates": 172,
+    "flagged": 158,
+    "wilson95": [
+     0.86802,
+     0.9509
+    ],
+    "clopper_pearson95": [
+     0.8672,
+     0.95479
+    ],
+    "flows": 17,
+    "per_flow": {
+     "48130": [
+      9,
+      9
+     ],
+     "51431": [
+      15,
+      19
+     ],
+     "55149": [
+      19,
+      19
+     ],
+     "62476": [
+      24,
+      24
+     ],
+     "63180": [
+      1,
+      1
+     ],
+     "72371": [
+      1,
+      1
+     ],
+     "72893": [
+      11,
+      11
+     ],
+     "78054": [
+      1,
+      2
+     ],
+     "79907": [
+      2,
+      2
+     ],
+     "94726": [
+      13,
+      19
+     ],
+     "105074": [
+      13,
+      13
+     ],
+     "108593": [
+      1,
+      1
+     ],
+     "110617": [
+      12,
+      15
+     ],
+     "126127": [
+      21,
+      21
+     ],
+     "143573": [
+      1,
+      1
+     ],
+     "157122": [
+      8,
+      8
+     ],
+     "168944": [
+      6,
+      6
+     ]
+    }
+   },
+   "audit_timing": {
+    "screenings": 731,
+    "seconds": 1035.3,
+    "seconds_per_screening": 1.416
+   }
+  },
+  "xgboost": {
+   "deployed_tau": 1.0158730158730158,
+   "checks": {
+    "V_A_matches_evaluation": true,
+    "V_A_no_excluded_ids": true,
+    "V_N_matches_evaluation": true,
+    "V_N_no_excluded_ids": true,
+    "originals_match_evaluation": true,
+    "screenings_match_evaluation": true
+   },
+   "V_A": {
+    "n": 200,
+    "flagged": 3,
+    "max_shap_gap": 9.869183624999778e-06,
+    "trigger_counts": {
+     "S1a": 2,
+     "S2b": 1
+    },
+    "rate": 0.015,
+    "wilson95": [
+     0.00511,
+     0.04317
+    ],
+    "clopper_pearson95": [
+     0.0031,
+     0.04321
+    ],
+    "flagged_by_category": {
+     "Analysis": 1,
+     "Fuzzers": 1,
+     "Exploits": 1
+    }
+   },
+   "V_N": {
+    "n": 200,
+    "flagged": 4,
+    "max_shap_gap": 3.8703048099719695e-06,
+    "trigger_counts": {
+     "S1a": 2,
+     "S2b": 2
+    },
+    "rate": 0.02,
+    "wilson95": [
+     0.0078,
+     0.05029
+    ],
+    "clopper_pearson95": [
+     0.00548,
+     0.05041
+    ]
+   },
+   "original_27": {
+    "n": 27,
+    "flagged": 0,
+    "max_shap_gap": 4.404240952382565e-06,
+    "trigger_counts": {},
+    "flagged_ids": []
+   },
+   "audit_timing": {
+    "screenings": 427,
+    "seconds": 235.3,
+    "seconds_per_screening": 0.551
+   }
+  },
+  "mlp": {
+   "deployed_tau": 0.995,
+   "checks": {
+    "V_A_matches_evaluation": true,
+    "V_A_no_excluded_ids": true,
+    "V_N_matches_evaluation": true,
+    "V_N_no_excluded_ids": true,
+    "originals_match_evaluation": true,
+    "screenings_match_evaluation": true
+   },
+   "V_A": {
+    "n": 200,
+    "flagged": 1,
+    "max_shap_gap": null,
+    "trigger_counts": {
+     "S1a": 1
+    },
+    "rate": 0.005,
+    "wilson95": [
+     0.00088,
+     0.02777
+    ],
+    "clopper_pearson95": [
+     0.00013,
+     0.02754
+    ],
+    "flagged_by_category": {
+     "Exploits": 1
+    }
+   },
+   "V_N": {
+    "n": 200,
+    "flagged": 3,
+    "max_shap_gap": null,
+    "trigger_counts": {
+     "S1b": 3
+    },
+    "rate": 0.015,
+    "wilson95": [
+     0.00511,
+     0.04317
+    ],
+    "clopper_pearson95": [
+     0.0031,
+     0.04321
+    ]
+   },
+   "original_27": {
+    "n": 27,
+    "flagged": 2,
+    "max_shap_gap": null,
+    "trigger_counts": {
+     "S1a": 2
+    },
+    "flagged_ids": [
+     72371,
+     72893
+    ]
+   },
+   "audit_timing": {
+    "screenings": 427,
+    "seconds": 116.5,
+    "seconds_per_screening": 0.273
+   }
+  }
+ },
+ "thresholds_unchanged_after_evaluation": true,
+ "all_checks_pass": true
+}
+
+EXIT=0 END 2026-11-20T03:34:08.067860

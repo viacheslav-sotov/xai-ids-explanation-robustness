@@ -1,0 +1,29 @@
+{
+  "by_set": {
+    "adaptive_success": {
+      "count": 33,
+      "sum": 33
+    },
+    "clean_V_A": {
+      "count": 200,
+      "sum": 0
+    },
+    "clean_V_N": {
+      "count": 200,
+      "sum": 2
+    },
+    "g4_confirmed": {
+      "count": 132,
+      "sum": 116
+    }
+  },
+  "label": "EXPLORATORY",
+  "rows": 565,
+  "seconds": 895.6,
+  "seeds": [
+    511,
+    512,
+    513,
+    514
+  ]
+}

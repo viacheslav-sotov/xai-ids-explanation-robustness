@@ -1,0 +1,84 @@
+{
+  "rule": "(protocol v3 experiments.G1_physical_search.proposal and seeds.subsample; readiness report D-v3-9):\n  source       the frozen 263-flow attack sample, read only through v3_sample.load_frozen_sample (pinned hashes)\n  inputs       official id, attack_cat and flow type ONLY (flow_stratum = \"tcp\" if proto == \"tcp\" else \"other\").\n               No prediction, E0 outcome, explanation or lattice information is read.\n  draw         numpy.random.default_rng(2026), ONE generator for the whole subsample; categories in sorted order;\n               3 per category, stratified by flow type with the same largest-remainder allocation and\n               rng.choice(sorted ids, replace=False) as the 263-flow draw (unsw_v3_attack_sample.stratified_draw)",
+  "seed": 2026,
+  "per_category": 3,
+  "source_sample_sha256": "0ac83281b7e75be19742e8879a8647e14e25ebae2e3879bd0b056609bcac954f",
+  "source_sample_csv_sha256": "51c4d8728ee678cf49b4b457350e15bd81bd5af387aa97e2edc346b4161dcaa7",
+  "official_ids": [
+    57194,
+    64353,
+    126194,
+    51431,
+    80195,
+    48130,
+    79907,
+    113117,
+    169358,
+    64096,
+    114574,
+    139470,
+    62476,
+    72371,
+    108593,
+    128544,
+    157122,
+    143573,
+    63180,
+    105074,
+    126127,
+    94726,
+    110617,
+    78054,
+    55149,
+    72893,
+    168944
+  ],
+  "subsample_sha256": "617cca0f24106d896b73340e606db2ccd571aa3e113b8b6efb7d17e6525de5bc",
+  "subsample_csv_sha256": "afde13922ce7428615992b66e266f53f116af8f03233850882736ed8ad4a6a5a",
+  "by_category": {
+    "Analysis": {
+      "n": 3,
+      "tcp": 3
+    },
+    "Backdoor": {
+      "n": 3,
+      "tcp": 2
+    },
+    "DoS": {
+      "n": 3,
+      "tcp": 3
+    },
+    "Exploits": {
+      "n": 3,
+      "tcp": 3
+    },
+    "Fuzzers": {
+      "n": 3,
+      "tcp": 2
+    },
+    "Generic": {
+      "n": 3,
+      "tcp": 2
+    },
+    "Reconnaissance": {
+      "n": 3,
+      "tcp": 3
+    },
+    "Shellcode": {
+      "n": 3,
+      "tcp": 2
+    },
+    "Worms": {
+      "n": 3,
+      "tcp": 3
+    }
+  },
+  "tcp": 23,
+  "other": 4,
+  "short_flow": 4,
+  "inputs_used": [
+    "id",
+    "attack_cat",
+    "is_tcp"
+  ]
+}

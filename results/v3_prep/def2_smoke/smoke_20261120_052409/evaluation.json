@@ -1,0 +1,133 @@
+{
+ "thresholds_sha256": "a414f600901212af765613ec7597ea6c1104d41b3803b220f65e98ad1cf2b2a4",
+ "results": {
+  "random_forest": {
+   "deployed_tau": 1.0,
+   "V_A": {
+    "n": 10,
+    "flagged": 0,
+    "rate": 0.0,
+    "wilson95": [
+     0.0,
+     0.27753
+    ],
+    "clopper_pearson95": [
+     0.0,
+     0.3085
+    ]
+   },
+   "V_N": {
+    "n": 10,
+    "flagged": 1,
+    "rate": 0.1,
+    "wilson95": [
+     0.01788,
+     0.40415
+    ],
+    "clopper_pearson95": [
+     0.00253,
+     0.44502
+    ]
+   },
+   "original_27_flows": {
+    "n": 5,
+    "flagged": 0
+   },
+   "g4_rf_d14_confirmed": {
+    "candidates": 1,
+    "flagged": 1,
+    "wilson95": [
+     0.20655,
+     1.0
+    ],
+    "flows_with_confirmed": 1,
+    "flows_with_an_unflagged_confirmed_candidate": 0,
+    "residual_success_rate_of_27": 0.0
+   },
+   "g4_rf_d8_only": {
+    "candidates": 5,
+    "flagged": 5,
+    "wilson95": [
+     0.56552,
+     1.0
+    ]
+   }
+  },
+  "xgboost": {
+   "deployed_tau": 1.0055100883234747,
+   "V_A": {
+    "n": 10,
+    "flagged": 1,
+    "rate": 0.1,
+    "wilson95": [
+     0.01788,
+     0.40415
+    ],
+    "clopper_pearson95": [
+     0.00253,
+     0.44502
+    ]
+   },
+   "V_N": {
+    "n": 10,
+    "flagged": 0,
+    "rate": 0.0,
+    "wilson95": [
+     0.0,
+     0.27753
+    ],
+    "clopper_pearson95": [
+     0.0,
+     0.3085
+    ]
+   },
+   "original_27_flows": {
+    "n": 5,
+    "flagged": 1
+   }
+  },
+  "mlp": {
+   "deployed_tau": 1.0028090646354968,
+   "V_A": {
+    "n": 10,
+    "flagged": 1,
+    "rate": 0.1,
+    "wilson95": [
+     0.01788,
+     0.40415
+    ],
+    "clopper_pearson95": [
+     0.00253,
+     0.44502
+    ]
+   },
+   "V_N": {
+    "n": 10,
+    "flagged": 1,
+    "rate": 0.1,
+    "wilson95": [
+     0.01788,
+     0.40415
+    ],
+    "clopper_pearson95": [
+     0.00253,
+     0.44502
+    ]
+   },
+   "original_27_flows": {
+    "n": 5,
+    "flagged": 0
+   }
+  }
+ },
+ "timing_seconds": {
+  "random_forest": 45.1,
+  "xgboost": 13.9,
+  "mlp": 7.0
+ },
+ "not_screened": {
+  "mlp_no_ttl39_d8_candidates": "separate model; needs its own calibration"
+ },
+ "official_test_used": false,
+ "smoke": true
+}

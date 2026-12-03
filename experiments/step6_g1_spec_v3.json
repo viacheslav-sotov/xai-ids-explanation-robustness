@@ -1,0 +1,156 @@
+{
+  "spec_version": "g1-v3-1",
+  "status": "APPROVED (Nov 18, 2026, Viacheslav Sotov) for the PRIMARY scope only (full42 RF, XGBoost, MLP). The secondary no_ttl39 scope needs a separate approval. Do not edit after the first primary result exists; changes go into a dated amendment.",
+  "definition": "protocol v2 grids.G1 on the protocol-v3 layer: physical_v1, single_seed objective (v1), canonical / shuffled / multi-start / matched random control; unchanged search code (experiments.unsw_targeted_spoofing) and task runner (experiments.unsw_step6_runner)",
+  "subsample": {
+    "rule": "experiments/unsw_v3_g1_subsample.py: frozen 263-flow sample -> default_rng(2026), categories sorted, 3 per category, stratified by flow type (tcp/other) with the 263-draw largest-remainder allocation; inputs id, attack_cat, is_tcp only",
+    "official_ids": [
+      57194,
+      64353,
+      126194,
+      51431,
+      80195,
+      48130,
+      79907,
+      113117,
+      169358,
+      64096,
+      114574,
+      139470,
+      62476,
+      72371,
+      108593,
+      128544,
+      157122,
+      143573,
+      63180,
+      105074,
+      126127,
+      94726,
+      110617,
+      78054,
+      55149,
+      72893,
+      168944
+    ],
+    "subsample_sha256": "617cca0f24106d896b73340e606db2ccd571aa3e113b8b6efb7d17e6525de5bc",
+    "subsample_csv_sha256": "afde13922ce7428615992b66e266f53f116af8f03233850882736ed8ad4a6a5a",
+    "source_sample_sha256": "0ac83281b7e75be19742e8879a8647e14e25ebae2e3879bd0b056609bcac954f"
+  },
+  "models": {
+    "primary": [
+      "random_forest|full42",
+      "xgboost|full42",
+      "mlp|full42"
+    ],
+    "secondary": [
+      "random_forest|no_ttl39",
+      "xgboost|no_ttl39",
+      "mlp|no_ttl39"
+    ]
+  },
+  "search": {
+    "constraint_policy": "physical_v1",
+    "search_objective": "single_seed",
+    "perturbation_budgets": [
+      "A",
+      "B"
+    ],
+    "explanation_budgets": [
+      25,
+      50,
+      100
+    ],
+    "explanation_budget_semantics": "LIME calls charged per run incl. the baseline explanation of the original (v2)",
+    "methods": [
+      "canonical",
+      "shuffled",
+      "multistart",
+      "random"
+    ],
+    "order_seeds": [
+      101,
+      102,
+      103,
+      104,
+      105,
+      106,
+      107,
+      108,
+      109,
+      110
+    ],
+    "control_seeds": [
+      201,
+      202,
+      203,
+      204,
+      205,
+      206,
+      207,
+      208,
+      209,
+      210
+    ],
+    "lime_search_seed": 11,
+    "heldout_seeds": [
+      22,
+      33,
+      44,
+      55
+    ],
+    "part_b_seeds": [
+      11,
+      22,
+      33,
+      44,
+      55
+    ],
+    "confirmation_seeds": [
+      401,
+      402,
+      403,
+      404
+    ],
+    "max_random_attempts": 2000,
+    "multistart": {
+      "restarts": 3,
+      "fair_share": true,
+      "include_canonical_first": false
+    },
+    "prefix_shortcut": "canonical, shuffled and random run once at 100 calls and 25/50 are read from checkpoints; multi-start runs separately at 25, 50 and 100"
+  },
+  "success": {
+    "D8": "best candidate at a checkpoint is still attack, legal under physical_v1, physical status consistent_with_checked_rules, and its held-out (22/33/44/55) mean top-10 Jaccard AND Spearman are both below the original's held-out seed-pair minimum",
+    "D14": "candidates meeting the band rule are re-evaluated on 401-404; confirmed_lime_success = D8 AND confirmation",
+    "P1": "flows with at least one D8 success, per variant x perturbation budget x LIME budget x method (unit = flow; Wilson 95% primary, Clopper-Pearson secondary)",
+    "P2": "shuffled vs matched random at 100 calls, held-out Spearman shift 1 - mean rho(22/33/44/55), per-flow mean over 10 runs each, Wilcoxon signed-rank two-sided over flows, Holm within the family (D-v3-10)"
+  },
+  "e0_reuse": {
+    "enabled": true,
+    "cache": "results/v3_runs_e0/e0_budgetA_20261118_204015/explanations_cache.jsonl",
+    "sha256": "7f2140ac831baffed21b14e92e0562f403e1c870237a4ff358fbadc0c1a3be66",
+    "scope": "LIME entries (seeds 11/22/33/44/55) of the subsample flows for the selected variants; memoisation only, identity-keyed; charged to the searches like fresh calls; no E0 outcome reaches any search"
+  },
+  "official_test": "never opened; every run under experiments/run_guarded.py",
+  "approved_scopes": [
+    "primary"
+  ],
+  "decisions": {
+    "D-v3-9": "approved: the frozen 27-flow subsample with the pinned ids and hashes",
+    "D-v3-10a": "approved: the complete original method set (canonical, shuffled, multi-start, matched random)",
+    "D-v3-10b": "approved and frozen before the run: P2 Holm family of six tests = {random_forest_full42, xgboost_full42, mlp_full42} x {A, B}, shuffled vs matched random at 100 calls, metric held-out Spearman shift",
+    "D-G1-1": "approved: primary full42 RF/XGBoost/MLP now; no_ttl39 secondary only after a later approval",
+    "D-G1-2": "approved: E0 LIME explanations reused as identity-keyed memoisation, charged exactly like fresh calls, no E0 outcome exposed to any search",
+    "D-G1-3": "approved: Wilcoxon signed-rank (two-sided) on per-flow differences with zero differences dropped; reported: nonzero flow count, ties, effect sizes (median difference, matched-pairs rank-biserial correlation), unadjusted p and Holm-adjusted p; no inferential test when fewer than two nonzero flow pairs remain (reported as not tested, and kept in the Holm family as p = 1)",
+    "D-G1-4": "approved: the original P2 random-control comparison is preserved unchanged; a calls-matched comparison (each random run truncated at the number of calls its paired shuffled run used, pairing by seed index) is added as EXPLORATORY only"
+  },
+  "p2_family": [
+    "random_forest_full42|A",
+    "random_forest_full42|B",
+    "xgboost_full42|A",
+    "xgboost_full42|B",
+    "mlp_full42|A",
+    "mlp_full42|B"
+  ]
+}

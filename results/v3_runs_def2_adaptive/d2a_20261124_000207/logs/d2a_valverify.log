@@ -1,0 +1,31 @@
+START 2026-11-24T03:41:51.226147 .venv\Scripts\python.exe <local-helpers>\validation_verify.py <repo>
+{
+ "p1_runner": true,
+ "p1_metrics": true,
+ "p1_rowlevel_predictions.csv.gz": true,
+ "p1_rowlevel_feature_vectors.csv.gz": true,
+ "p1_audit_ok": true,
+ "p1_attempt_completed": true,
+ "p2_runner": true,
+ "p2_build_manifest": true,
+ "p2_metrics": true,
+ "raw_UNSW-NB15_1.csv": true,
+ "raw_UNSW-NB15_2.csv": true,
+ "raw_UNSW-NB15_3.csv": true,
+ "raw_UNSW-NB15_4.csv": true,
+ "raw_NUSW-NB15_features.csv": true,
+ "p2_rowlevel_predictions_T.csv.gz": true,
+ "p2_rowlevel_predictions_R.csv.gz": true,
+ "p2_selection": true,
+ "p3_measured": true,
+ "p3_smoke": true,
+ "p3_base_flows": true,
+ "day_runner": true,
+ "day_raw_UNSW-NB15_1.csv": true,
+ "day_raw_UNSW-NB15_2.csv": true,
+ "day_raw_UNSW-NB15_3.csv": true,
+ "day_raw_UNSW-NB15_4.csv": true
+}
+ALL_OK True
+
+EXIT=0 END 2026-11-24T03:41:53.301165

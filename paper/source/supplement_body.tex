@@ -1,0 +1,62 @@
+\clearpage
+\setcounter{table}{0}
+\renewcommand{\thetable}{S\arabic{table}}
+\section*{Supplementary Material}\label{sec:supp}
+
+This supplement accompanies revision v5 of the class-submission paper. It holds the full amendment record, extended tables, secondary analyses and audit details. Methods, statistical analysis, the experimental design (main Table 2), the threat model, the official-test access disclosure and reproducibility are in the main paper and are not repeated here. Nothing here changes a result in the main text; all numbers come from this study's frozen run outputs and per-experiment reports, whose locations are given in the main paper's Code and Reproducibility section (Section~8).
+
+\subsection*{S1. Research Status, Amendments and Method Notes}
+
+\emph{Research status.} Every experiment in main Table~2 is complete and has passed an independent audit; experiments that were not run are listed below that table. The pilots (10 flows; exhaustive \texttt{physical\_v1} and a G4 pilot) preceded the final design and are not pooled with it (Section~S3).
+
+\emph{Amendments.} v3-A1 (TreeSHAP numerical reliability) was adopted after E0 had started; it adds an indeterminate label for pairs with an additivity gap above $10^{-2}$ and changes no explanation value or threshold. G4-S1 was approved before the \texttt{no\_ttl39} G4 condition was launched and restricts its editable features to the 32 those models read. DEF2-A1: the first approved DEF-2 calibration stopped because one normal alert carried a protocol value (\texttt{rtp}) absent from the training side, which the frozen LIME encoder cannot represent; a dated amendment, approved before any threshold or evaluation score existed, excludes every alert the frozen pipeline cannot encode, checks every screened set before scoring and adds calibration checkpoints. It removed one alert from each normal-alert pool (875, 792 and 978 remain), left the attack pools (8,859--9,034) and all screened candidates unchanged, and replaced the first draw, which had produced no thresholds. G2-A1, documented and frozen before G2 ran, moved the multi-seed attacker from the protocol's \texttt{physical\_v1} setting (whose result E0 had already fixed) to the G4 unconstrained setting, the Random Forest only and a 300-call budget with six checkpoints; thresholds, seeds, flows and criteria are G4's. \emph{Audit amendment AU-1 (adaptive DEF-2).} The first independent audit of the adaptive run failed one check (A8): for 3 of 10 sampled candidates, none of which met D8, the screening score $T$ recomputed from fresh explanations differed by 0.005 or 0.02, although the objective and all four screening statistics agreed to $1.1\times10^{-16}$. $S_{1a}$ and $S_{1b}$ take discrete values that coincide with tied values of the fitting distribution, so a last-digit difference moves the empirical-distribution count across the ties. A diagnostic recomputed all 55 D8 candidates from fresh explanations: $T$ and the flag agreed exactly for every one. The amendment, made after that first audit run and committed separately, compares the objective and the statistics (tolerance $10^{-12}$), reports the largest $T$ difference as tie sensitivity, and adds a check of every D8 candidate's flag; no result, criterion or threshold changed. The failed audit output (\texttt{audit\_run1\_before\_AU-1.json}), its log and the diagnostic scripts are kept in the run folder.
+
+\emph{Method notes.} The code's broad taxonomy labels 24 features as directly controllable, but this label does not authorize edits; \texttt{physical\_v1} follows the stricter teammate assessment and edits only sbytes and spkts (Section~S6). Dataset artefacts documented for other IDS benchmarks \cite{n_engelen2021,n_liu2022} are one reason to treat strong single features such as TTL with caution.
+
+\subsection*{S2. Validation Studies: Extended Results}
+
+\emph{P1.} The test partition has fewer attacks than the training partition (55\% against 68\%), which lowers precision and F1, but recall and FPR do not depend on the class mix. Of the test rows, 6,803 (8.3\%) have a feature vector that also occurs on the training side; on these, recall was 99.8--99.9\% and F1 0.978--0.984, yet 18.8--25.4\% of the 993 such normal rows were flagged. Fuzzers is the only attack category whose recall fell clearly below 95\% (Random Forest 91.7\%, XGBoost 86.9\%, MLP 78.9\% for \texttt{full42}); every other category stayed at or above 91\% for every model. The TTL differences are paired bootstrap estimates; Logistic Regression's ROC-AUC fell from 0.956 to 0.917 without TTL. An independent audit reproduced every endpoint and interval with 0 mismatches. On the official test partition, false positives would make up about 18\% of the principal models' alerts (for example 10,101 of 54,880 Random Forest alerts).
+
+\emph{Capture-period check.} Of the 82,332 rows, 43,396 matched several raw records. The 49,465 assignable rows are 24,917 January and 24,548 February rows; the 32,867 ambiguous rows are mostly Generic attacks. On the uniquely matched rows, all fields agreed on 100\% of rows except the reconstructed rate (99.99\%), so the predeclared 99.9\% reliability gate was met. About 80--86\% of each model's false positives fall on February-period normal rows; the 8,552 ambiguous normal rows are reported separately. The attack-category mix also differs between periods (for example 3,931 Fuzzers in the January rows against 826 in the February rows). Whether February normal traffic is under-represented in the training partition was not examined.
+
+\emph{P2.} The cut fell at 09:57:36.8 UTC; the earlier block supplied 140,272 training records (44,800 normal) and the later block 35,069 test records (11,200 normal), after removing 1,738 label-conflicting rows and 47,789 later records whose vector occurs earlier. The grouped-random comparison matched the training set exactly and had a test set 35 attack rows smaller. A mapping check on the 75,087 training-partition rows that link to one raw record agreed on all features, the label and the category for 100\% of them. Table~4 in the main text gives the results.
+
+\emph{P3.} The sload differences occurred when the mean packet size had a fractional part of at least 0.5. smean and sload disagreed in all 96 packet-only edits; appended packets made the predicted rate 8--21\% too high. When added packets were accompanied by enough padding to reach the candidate's sbytes, every repaired feature agreed and only sinpkt and sjit changed, the dependencies \texttt{physical\_v1} already labels unverified. An independent re-derivation of 3,024 predicted values found no difference, and a rerun reproduced the measurements exactly. P3 does not bear on the TTL path question.
+
+\subsection*{S3. Constrained Experiments: Extended Results}
+
+\emph{Pilots.} Two earlier pilots on ten flows preceded the final design and are not pooled with it. An exhaustive \texttt{physical\_v1} pilot (1,108 legal candidates per model, 11,180 LIME explanations) found no LIME or TreeSHAP success for Random Forest and XGBoost. An unconstrained G4 pilot (400 tasks) found a confirmed XGBoost LIME change on one of ten flows; all three successful candidates raised sttl to 255 without updating ct\_state\_ttl and violated checked rules.
+
+\emph{E0.} Each variant explains only the candidates it still classifies as Attack; flows a variant does not detect are reported, not replaced. No TreeSHAP candidate met D11 in either sensitivity analysis.
+
+\subsection*{S4. Unconstrained Diagnostic: Extended Results}
+
+\emph{No-TTL models.} The audit of the \texttt{no\_ttl39} condition recomputed 1,253 explanations bit for bit, and all 2,648 TreeSHAP pairs were numerically reliable; the main-text results (Section~5.8) are not repeated here.
+
+\emph{Historical-candidate transfer check.} As an outcome-selected check never pooled with G4, the three confirmed successes of the G4 pilot (XGBoost, official flow 74771) and three non-success controls were scored with the final XGBoost model on the same flow's feature row. None of the successes transferred and none of the controls was flagged; two successes sat just above the top-10 band (0.543 against 0.538) and none exceeded the Spearman band. All six also set sttl from 254 to 255.
+
+\emph{Category-level results.} Table~\ref{tab:cat} gives per-category results. E0 rows give usable upper bounds on a null result; G4 rows are based on three flows per category and are descriptive only (a Wilson interval for 1 of 3 spans 6.1--79.2\%). G1 had no D8 flow in any category. Because every Random Forest G4 success involves the sttl $254\rightarrow255$ edit, the category pattern most likely reflects which sampled flows have sttl 254.
+
+\begin{table}[htbp]\centering\footnotesize
+\caption{Results by attack category. E0: detected flows of $n$ (range over the 8 variants), all with 0 D8, D14 and D11 flows, and the Wilson 95\% upper bound on the D14 rate. G4: flows with D8 / D14 of 3 per category (descriptive). TreeSHAP D11 was met by no candidate in any category.}\label{tab:cat}
+\setlength{\tabcolsep}{2.4pt}
+\begin{tabular}{@{}lcccc@{}}\toprule
+ & \multicolumn{2}{c}{E0 Budget A} & \multicolumn{2}{c}{G4, D8 / D14 of 3} \\ \cmidrule(lr){2-3}\cmidrule(l){4-5}
+Category & Detected / $n$ & D14 upper & RF full42 & MLP no\_ttl39 \\ \midrule
+Analysis & 28--30 / 30 & 11.3--12.1\% & 0 / 0 & 2 / 0 \\
+Backdoor & 27--30 / 30 & 11.3--12.5\% & 2 / 1 & 1 / 0 \\
+DoS & 30 / 30 & 11.3\% & 1 / 1 & 1 / 0 \\
+Exploits & 30 / 30 & 11.3\% & 0 / 0 & 2 / 0 \\
+Fuzzers & 29--30 / 30 & 11.3--11.7\% & 3 / 1 & 0 / 0 \\
+Generic & 29--30 / 30 & 11.3--11.7\% & 2 / 1 & 0 / 0 \\
+Reconnaissance & 30 / 30 & 11.3\% & 3 / 2 & 0 / 0 \\
+Shellcode & 29--30 / 30 & 11.3--11.7\% & 3 / 3 & 0 / 0 \\
+Worms & 23 / 23 & 14.3\% & 3 / 3 & 0 / 0 \\ \bottomrule
+\end{tabular}\end{table}
+
+\subsection*{S5. DEF-2: Extended Results}
+
+The D8-only candidates are not successful attacks and are reported only as a diagnostic group. LIME and TreeSHAP disagree on clean RF alerts with a mean $S_{2a}$ of 0.41--0.52 in the fitting and calibration parts. No XGBoost or MLP candidate existed to screen, and the 16 \texttt{no\_ttl39} MLP candidates would need a separate calibration. An independent re-run measured 1.42, 0.55 and 0.27~s per alert. No TreeSHAP explanation exceeded the $10^{-2}$ additivity tolerance (largest RF gap $6.3\times10^{-3}$ on a clean alert, $7.5\times10^{-3}$ during calibration, at most $1.7\times10^{-8}$ on candidates and unmodified flows; XGBoost below $1.2\times10^{-5}$). An independent audit re-screened all 1,585 evaluated rows and reproduced every count, interval and flow-level figure; thresholds were not modified after the evaluation. Reporting that the screen works through LIME seed instability also tells an attacker what to avoid; we report it because defenders need the same information. The screen-aware attacker (main Sections~5.13 and 5.14; Sections~S7 and S8) used exactly this information.
+
+
+

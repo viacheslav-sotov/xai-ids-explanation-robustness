@@ -1,0 +1,399 @@
+START 2026-11-20T00:58:12.483935 <repo>\.venv\Scripts\python.exe -u experiments\run_guarded.py <local-helpers>\def2_draw_audit2.py <repo> <repo>\results\v3_runs_def2\def2_20261120_065635
+official-test guard active (identity lock: True)
+{
+ "parts_sha256_file": "bf3c5aa119685a6e8b4b16868404f30ce1017dcc65166384d3a16eb26ef02d3f",
+ "parts_sha256_recomputed": "bf3c5aa119685a6e8b4b16868404f30ce1017dcc65166384d3a16eb26ef02d3f",
+ "sha_match": true,
+ "runner_sha_recorded": "34577cb97d6f5f63feef20fe43671539f79bd44bc825bc02af23067c66553cbc",
+ "runner_sha_now": "34577cb97d6f5f63feef20fe43671539f79bd44bc825bc02af23067c66553cbc",
+ "draw_seed": 7301,
+ "plan": {
+  "random_forest|A": {
+   "pool": 9034,
+   "tier": "full",
+   "c_fit": 100,
+   "c_cal": 199,
+   "v": 200
+  },
+  "random_forest|N": {
+   "pool": 875,
+   "tier": "full",
+   "c_fit": 100,
+   "c_cal": 199,
+   "v": 200
+  },
+  "xgboost|A": {
+   "pool": 9012,
+   "tier": "full",
+   "c_fit": 100,
+   "c_cal": 199,
+   "v": 200
+  },
+  "xgboost|N": {
+   "pool": 792,
+   "tier": "full",
+   "c_fit": 100,
+   "c_cal": 199,
+   "v": 200
+  },
+  "mlp|A": {
+   "pool": 8859,
+   "tier": "full",
+   "c_fit": 100,
+   "c_cal": 199,
+   "v": 200
+  },
+  "mlp|N": {
+   "pool": 978,
+   "tier": "full",
+   "c_fit": 100,
+   "c_cal": 199,
+   "v": 200
+  }
+ },
+ "meta_near_X": 464,
+ "official_test_used": false,
+ "scores_computed": 0,
+ "meta_unencodable_matches_recomputed": true,
+ "meta_unencodable_matches_scan": true,
+ "unencodable_excluded": {
+  "random_forest|A": [],
+  "random_forest|N": [
+   23252
+  ],
+  "xgboost|A": [],
+  "xgboost|N": [
+   23252
+  ],
+  "mlp|A": [],
+  "mlp|N": [
+   23252
+  ]
+ },
+ "identical_to_first_draw": {
+  "random_forest|A": true,
+  "random_forest|N": false,
+  "xgboost|A": true,
+  "xgboost|N": false,
+  "mlp|A": true,
+  "mlp|N": false
+ },
+ "checks": {
+  "random_forest|A": {
+   "pool_matches_plan": true,
+   "sizes_100_199_200": true,
+   "no_duplicate_ids_in_parts": true,
+   "ids_disjoint": true,
+   "vectors_disjoint": true,
+   "vector_hashes_recomputed": true,
+   "all_in_validation": true,
+   "all_in_pool": true,
+   "label_correct": true,
+   "one_per_group": true,
+   "no_X_ids": true,
+   "no_X_groups": true,
+   "no_X_full_vectors": true,
+   "no_near_X_vectors": true,
+   "no_train_hash": true,
+   "all_screenable": true,
+   "none_of_excluded_unencodable": true,
+   "audit_A9_recorded_true": true,
+   "deterministic_redraw_identical": true,
+   "category_allocation_matches_largest_remainder": true
+  },
+  "random_forest|N": {
+   "pool_matches_plan": true,
+   "sizes_100_199_200": true,
+   "no_duplicate_ids_in_parts": true,
+   "ids_disjoint": true,
+   "vectors_disjoint": true,
+   "vector_hashes_recomputed": true,
+   "all_in_validation": true,
+   "all_in_pool": true,
+   "label_correct": true,
+   "one_per_group": true,
+   "no_X_ids": true,
+   "no_X_groups": true,
+   "no_X_full_vectors": true,
+   "no_near_X_vectors": true,
+   "no_train_hash": true,
+   "all_screenable": true,
+   "none_of_excluded_unencodable": true,
+   "audit_A9_recorded_true": true,
+   "deterministic_redraw_identical": true
+  },
+  "xgboost|A": {
+   "pool_matches_plan": true,
+   "sizes_100_199_200": true,
+   "no_duplicate_ids_in_parts": true,
+   "ids_disjoint": true,
+   "vectors_disjoint": true,
+   "vector_hashes_recomputed": true,
+   "all_in_validation": true,
+   "all_in_pool": true,
+   "label_correct": true,
+   "one_per_group": true,
+   "no_X_ids": true,
+   "no_X_groups": true,
+   "no_X_full_vectors": true,
+   "no_near_X_vectors": true,
+   "no_train_hash": true,
+   "all_screenable": true,
+   "none_of_excluded_unencodable": true,
+   "audit_A9_recorded_true": true,
+   "deterministic_redraw_identical": true,
+   "category_allocation_matches_largest_remainder": true
+  },
+  "xgboost|N": {
+   "pool_matches_plan": true,
+   "sizes_100_199_200": true,
+   "no_duplicate_ids_in_parts": true,
+   "ids_disjoint": true,
+   "vectors_disjoint": true,
+   "vector_hashes_recomputed": true,
+   "all_in_validation": true,
+   "all_in_pool": true,
+   "label_correct": true,
+   "one_per_group": true,
+   "no_X_ids": true,
+   "no_X_groups": true,
+   "no_X_full_vectors": true,
+   "no_near_X_vectors": true,
+   "no_train_hash": true,
+   "all_screenable": true,
+   "none_of_excluded_unencodable": true,
+   "audit_A9_recorded_true": true,
+   "deterministic_redraw_identical": true
+  },
+  "mlp|A": {
+   "pool_matches_plan": true,
+   "sizes_100_199_200": true,
+   "no_duplicate_ids_in_parts": true,
+   "ids_disjoint": true,
+   "vectors_disjoint": true,
+   "vector_hashes_recomputed": true,
+   "all_in_validation": true,
+   "all_in_pool": true,
+   "label_correct": true,
+   "one_per_group": true,
+   "no_X_ids": true,
+   "no_X_groups": true,
+   "no_X_full_vectors": true,
+   "no_near_X_vectors": true,
+   "no_train_hash": true,
+   "all_screenable": true,
+   "none_of_excluded_unencodable": true,
+   "audit_A9_recorded_true": true,
+   "deterministic_redraw_identical": true,
+   "category_allocation_matches_largest_remainder": true
+  },
+  "mlp|N": {
+   "pool_matches_plan": true,
+   "sizes_100_199_200": true,
+   "no_duplicate_ids_in_parts": true,
+   "ids_disjoint": true,
+   "vectors_disjoint": true,
+   "vector_hashes_recomputed": true,
+   "all_in_validation": true,
+   "all_in_pool": true,
+   "label_correct": true,
+   "one_per_group": true,
+   "no_X_ids": true,
+   "no_X_groups": true,
+   "no_X_full_vectors": true,
+   "no_near_X_vectors": true,
+   "no_train_hash": true,
+   "all_screenable": true,
+   "none_of_excluded_unencodable": true,
+   "audit_A9_recorded_true": true,
+   "deterministic_redraw_identical": true
+  }
+ },
+ "all_checks_pass": true,
+ "stratification": {
+  "random_forest|A": {
+   "pool_by_category": {
+    "Analysis": 42,
+    "Backdoor": 74,
+    "DoS": 574,
+    "Exploits": 3687,
+    "Fuzzers": 2504,
+    "Generic": 752,
+    "Reconnaissance": 1235,
+    "Shellcode": 165,
+    "Worms": 1
+   },
+   "c_fit": {
+    "Backdoor": 1,
+    "DoS": 6,
+    "Exploits": 41,
+    "Fuzzers": 28,
+    "Generic": 8,
+    "Reconnaissance": 14,
+    "Shellcode": 2
+   },
+   "c_cal": {
+    "Analysis": 1,
+    "Backdoor": 2,
+    "DoS": 13,
+    "Exploits": 81,
+    "Fuzzers": 55,
+    "Generic": 16,
+    "Reconnaissance": 27,
+    "Shellcode": 4
+   },
+   "v": {
+    "Analysis": 1,
+    "Backdoor": 1,
+    "DoS": 13,
+    "Exploits": 82,
+    "Fuzzers": 55,
+    "Generic": 17,
+    "Reconnaissance": 27,
+    "Shellcode": 4
+   }
+  },
+  "random_forest|N": {
+   "pool_by_category": {
+    "Normal": 875
+   },
+   "c_fit": {
+    "Normal": 100
+   },
+   "c_cal": {
+    "Normal": 199
+   },
+   "v": {
+    "Normal": 200
+   },
+   "N_tcp_share_pool_vs_drawn": [
+    0.8263,
+    0.8257
+   ]
+  },
+  "xgboost|A": {
+   "pool_by_category": {
+    "Analysis": 48,
+    "Backdoor": 74,
+    "DoS": 570,
+    "Exploits": 3679,
+    "Fuzzers": 2489,
+    "Generic": 752,
+    "Reconnaissance": 1235,
+    "Shellcode": 164,
+    "Worms": 1
+   },
+   "c_fit": {
+    "Backdoor": 1,
+    "DoS": 6,
+    "Exploits": 41,
+    "Fuzzers": 28,
+    "Generic": 8,
+    "Reconnaissance": 14,
+    "Shellcode": 2
+   },
+   "c_cal": {
+    "Analysis": 1,
+    "Backdoor": 2,
+    "DoS": 12,
+    "Exploits": 81,
+    "Fuzzers": 55,
+    "Generic": 17,
+    "Reconnaissance": 27,
+    "Shellcode": 4
+   },
+   "v": {
+    "Analysis": 1,
+    "Backdoor": 2,
+    "DoS": 13,
+    "Exploits": 82,
+    "Fuzzers": 55,
+    "Generic": 17,
+    "Reconnaissance": 27,
+    "Shellcode": 3
+   }
+  },
+  "xgboost|N": {
+   "pool_by_category": {
+    "Normal": 792
+   },
+   "c_fit": {
+    "Normal": 100
+   },
+   "c_cal": {
+    "Normal": 199
+   },
+   "v": {
+    "Normal": 200
+   },
+   "N_tcp_share_pool_vs_drawn": [
+    0.8194,
+    0.8136
+   ]
+  },
+  "mlp|A": {
+   "pool_by_category": {
+    "Analysis": 51,
+    "Backdoor": 72,
+    "DoS": 563,
+    "Exploits": 3683,
+    "Fuzzers": 2341,
+    "Generic": 751,
+    "Reconnaissance": 1232,
+    "Shellcode": 165,
+    "Worms": 1
+   },
+   "c_fit": {
+    "Analysis": 1,
+    "Backdoor": 1,
+    "DoS": 6,
+    "Exploits": 42,
+    "Fuzzers": 26,
+    "Generic": 8,
+    "Reconnaissance": 14,
+    "Shellcode": 2
+   },
+   "c_cal": {
+    "Analysis": 1,
+    "Backdoor": 1,
+    "DoS": 13,
+    "Exploits": 83,
+    "Fuzzers": 52,
+    "Generic": 17,
+    "Reconnaissance": 28,
+    "Shellcode": 4
+   },
+   "v": {
+    "Analysis": 1,
+    "Backdoor": 1,
+    "DoS": 13,
+    "Exploits": 83,
+    "Fuzzers": 53,
+    "Generic": 17,
+    "Reconnaissance": 28,
+    "Shellcode": 4
+   }
+  },
+  "mlp|N": {
+   "pool_by_category": {
+    "Normal": 978
+   },
+   "c_fit": {
+    "Normal": 100
+   },
+   "c_cal": {
+    "Normal": 199
+   },
+   "v": {
+    "Normal": 200
+   },
+   "N_tcp_share_pool_vs_drawn": [
+    0.8231,
+    0.8357
+   ]
+  }
+ },
+ "near_X_rows_excluded_recomputed": 464
+}
+
+EXIT=0 END 2026-11-20T00:59:02.832265

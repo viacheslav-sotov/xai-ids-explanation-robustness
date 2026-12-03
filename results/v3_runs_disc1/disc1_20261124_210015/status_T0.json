@@ -1,0 +1,57 @@
+{
+  "cache_entries": 9063,
+  "finished_utc": "2026-11-24T21:56:07.160011+00:00",
+  "median_seconds_per_lime": 0.3645294999878388,
+  "model_sha256_after_run": "abda2ca069cc6c9e1d6ce90f9bf5d2ee8e2e8f9374a7840c7c7c6bbf4d4ed757",
+  "new_lime_calls": 9063,
+  "official_test_used": false,
+  "primary": {
+    "candidates": 1317,
+    "confirmed": 132,
+    "d8": 304,
+    "flows_confirmed": [
+      51431,
+      55149,
+      63180,
+      72371,
+      72893,
+      78054,
+      79907,
+      94726,
+      105074,
+      110617,
+      157122,
+      168944
+    ]
+  },
+  "seconds": 3302.2,
+  "treatment": "T0",
+  "u1": {
+    "confirmed": 2,
+    "d8": 12,
+    "skipped_not_detected": [],
+    "units": 17
+  },
+  "u1_mlp_full42": {
+    "confirmed": 0,
+    "d8": 0,
+    "label": "EXPLORATORY",
+    "skipped_not_detected": [],
+    "units": 17
+  },
+  "u1_xgboost_full42": {
+    "confirmed": 0,
+    "d8": 0,
+    "label": "EXPLORATORY",
+    "skipped_not_detected": [],
+    "units": 17
+  },
+  "u4": {
+    "confirmed": 0,
+    "d8": 0,
+    "flows_confirmed": [],
+    "label": "OUTCOME-SELECTED DIAGNOSTIC",
+    "skipped_not_detected": [],
+    "units": 132
+  }
+}

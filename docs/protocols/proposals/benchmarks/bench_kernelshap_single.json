@@ -1,0 +1,31 @@
+{
+ "mode": "kernelshap",
+ "variants": {
+  "mlp_full42": {
+   "nsamples": 2048,
+   "background_rows": 100,
+   "seconds_median": 0.8797202999994624,
+   "seconds_max": 0.9388506999821402,
+   "n": 6,
+   "seed_to_seed_top10_jaccard_benchmark": {
+    "min": 0.6666666666666666,
+    "median": 0.8181818181818182
+   }
+  },
+  "mlp_no_ttl39": {
+   "nsamples": 2048,
+   "background_rows": 100,
+   "seconds_median": 0.8946361000125762,
+   "seconds_max": 1.0597036000108346,
+   "n": 6,
+   "seed_to_seed_top10_jaccard_benchmark": {
+    "min": 0.8181818181818182,
+    "median": 0.8181818181818182
+   }
+  }
+ },
+ "setup_s": 29.116054599988274,
+ "total_s": 41.83178509998834,
+ "rss_mb_end": 730.6640625,
+ "official_test_used": false
+}

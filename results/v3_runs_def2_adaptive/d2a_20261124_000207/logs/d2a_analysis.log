@@ -1,0 +1,255 @@
+START 2026-11-24T03:57:50.134161 .venv\Scripts\python.exe experiments/run_guarded.py experiments/unsw_def2_adaptive_analysis.py results\v3_runs_def2_adaptive\d2a_20261124_000207
+official-test guard active (identity lock: True)
+{
+ "adaptive@500_either": {
+  "flows": 7,
+  "n": 27,
+  "rate": 0.25925925925925924,
+  "wilson95": [
+   0.1317037456190719,
+   0.44678571314553067
+  ],
+  "clopper_pearson95": [
+   0.1111445628454424,
+   0.4628487422761715
+  ],
+  "flow_ids": [
+   55149,
+   79907,
+   94726,
+   105074,
+   110617,
+   157122,
+   168944
+  ]
+ },
+ "def2_non_adaptive_g4@100_either": {
+  "flows": 6,
+  "n": 27,
+  "rate": 0.2222222222222222,
+  "wilson95": [
+   0.10607239452360037,
+   0.4075692886663257
+  ],
+  "clopper_pearson95": [
+   0.08621693994756671,
+   0.42258306004437896
+  ],
+  "flow_ids": [
+   55149,
+   79907,
+   105074,
+   110617,
+   157122,
+   168944
+  ]
+ },
+ "g4_undefended@100_either": {
+  "flows": 12,
+  "n": 27,
+  "rate": 0.4444444444444444,
+  "wilson95": [
+   0.27585858177023004,
+   0.6268697548677552
+  ],
+  "clopper_pearson95": [
+   0.25479880663173776,
+   0.6467357696779945
+  ],
+  "flow_ids": [
+   51431,
+   55149,
+   63180,
+   72371,
+   72893,
+   78054,
+   79907,
+   94726,
+   105074,
+   110617,
+   157122,
+   168944
+  ]
+ },
+ "paired_vs_def2_non_adaptive": {
+  "adaptive_flows": 7,
+  "baseline_flows": 6,
+  "both": 6,
+  "adaptive_only": 1,
+  "baseline_only": 0,
+  "neither": 20,
+  "difference_adaptive_minus_baseline": 1,
+  "mcnemar_exact_p_two_sided": 1.0,
+  "adaptive_only_flows": [
+   94726
+  ],
+  "baseline_only_flows": []
+ },
+ "paired_vs_g4_undefended": {
+  "adaptive_flows": 7,
+  "baseline_flows": 12,
+  "both": 7,
+  "adaptive_only": 0,
+  "baseline_only": 5,
+  "neither": 15,
+  "difference_adaptive_minus_baseline": -5,
+  "mcnemar_exact_p_two_sided": 0.0625,
+  "adaptive_only_flows": [],
+  "baseline_only_flows": [
+   51431,
+   63180,
+   72371,
+   72893,
+   78054
+  ]
+ }
+}
+equal_candidate_evaluations|adaptive@125|def2_nonadaptive@25|shuffled_greedy 0 0 0 0 0 1.0
+equal_candidate_evaluations|adaptive@125|g4_undefended@25|shuffled_greedy 0 3 0 0 3 0.25
+equal_candidate_evaluations|adaptive@125|def2_nonadaptive@25|random_control 5 5 5 0 0 1.0
+equal_candidate_evaluations|adaptive@125|g4_undefended@25|random_control 5 10 5 0 5 0.062
+equal_candidate_evaluations|adaptive@125|def2_nonadaptive@25|either 5 5 5 0 0 1.0
+equal_candidate_evaluations|adaptive@125|g4_undefended@25|either 5 11 5 0 6 0.031
+equal_candidate_evaluations|adaptive@250|def2_nonadaptive@50|shuffled_greedy 2 3 2 0 1 1.0
+equal_candidate_evaluations|adaptive@250|g4_undefended@50|shuffled_greedy 2 6 2 0 4 0.125
+equal_candidate_evaluations|adaptive@250|def2_nonadaptive@50|random_control 5 5 5 0 0 1.0
+equal_candidate_evaluations|adaptive@250|g4_undefended@50|random_control 5 9 5 0 4 0.125
+equal_candidate_evaluations|adaptive@250|def2_nonadaptive@50|either 6 6 6 0 0 1.0
+equal_candidate_evaluations|adaptive@250|g4_undefended@50|either 6 10 6 0 4 0.125
+equal_candidate_evaluations|adaptive@500|def2_nonadaptive@100|shuffled_greedy 5 5 4 1 1 1.0
+equal_candidate_evaluations|adaptive@500|g4_undefended@100|shuffled_greedy 5 10 4 1 6 0.125
+equal_candidate_evaluations|adaptive@500|def2_nonadaptive@100|random_control 6 6 6 0 0 1.0
+equal_candidate_evaluations|adaptive@500|g4_undefended@100|random_control 6 9 6 0 3 0.25
+equal_candidate_evaluations|adaptive@500|def2_nonadaptive@100|either 7 6 6 1 0 1.0
+equal_candidate_evaluations|adaptive@500|g4_undefended@100|either 7 12 7 0 5 0.062
+equal_lime_calls|adaptive@25|def2_nonadaptive@25|shuffled_greedy 0 0 0 0 0 1.0
+equal_lime_calls|adaptive@25|g4_undefended@25|shuffled_greedy 0 3 0 0 3 0.25
+equal_lime_calls|adaptive@25|def2_nonadaptive@25|random_control 2 5 2 0 3 0.25
+equal_lime_calls|adaptive@25|g4_undefended@25|random_control 2 10 2 0 8 0.008
+equal_lime_calls|adaptive@25|def2_nonadaptive@25|either 2 5 2 0 3 0.25
+equal_lime_calls|adaptive@25|g4_undefended@25|either 2 11 2 0 9 0.004
+equal_lime_calls|adaptive@50|def2_nonadaptive@50|shuffled_greedy 0 3 0 0 3 0.25
+equal_lime_calls|adaptive@50|g4_undefended@50|shuffled_greedy 0 6 0 0 6 0.031
+equal_lime_calls|adaptive@50|def2_nonadaptive@50|random_control 3 5 3 0 2 0.5
+equal_lime_calls|adaptive@50|g4_undefended@50|random_control 3 9 3 0 6 0.031
+equal_lime_calls|adaptive@50|def2_nonadaptive@50|either 3 6 3 0 3 0.25
+equal_lime_calls|adaptive@50|g4_undefended@50|either 3 10 3 0 7 0.016
+equal_lime_calls|adaptive@100|def2_nonadaptive@100|shuffled_greedy 0 5 0 0 5 0.062
+equal_lime_calls|adaptive@100|g4_undefended@100|shuffled_greedy 0 10 0 0 10 0.002
+equal_lime_calls|adaptive@100|def2_nonadaptive@100|random_control 5 6 5 0 1 1.0
+equal_lime_calls|adaptive@100|g4_undefended@100|random_control 5 9 5 0 4 0.125
+equal_lime_calls|adaptive@100|def2_nonadaptive@100|either 5 6 5 0 1 1.0
+equal_lime_calls|adaptive@100|g4_undefended@100|either 5 12 5 0 7 0.016
+{
+ "search": {
+  "tasks": 540,
+  "evaluated_candidates": 53460,
+  "lime_calls": 267840,
+  "treeshap_calls": 53460,
+  "flagged_share_by_method": {
+   "random_control": 0.048372615039281704,
+   "shuffled_greedy": 0.009988776655443322
+  },
+  "flagged_share_all": 0.029180695847362513,
+  "flagged_by_statistic": {
+   "S1a": 941,
+   "S1b": 599,
+   "S2b": 20
+  },
+  "flagged_share_among_score_above_0.3": 0.1776061776061776,
+  "greedy_flagged_improvements_rejected": 181,
+  "stopped_reasons": {
+   "explanation_budget_exhausted": 540
+  },
+  "seconds_per_task_median": 272.06,
+  "seconds_per_candidate_median": 2.7480808080808083,
+  "screen_seconds_median_parallel": 2.3065483499958646
+ },
+ "candidates": {
+  "unique_checkpoint_candidates": 2031,
+  "d8": 55,
+  "confirmed": 33,
+  "adaptive_success": 33,
+  "d8_flagged_by_defender_rescreen": 0,
+  "success_with_sttl_254_to_255": 33,
+  "success_without_sttl_edit": 0,
+  "d8_without_sttl_edit": 0,
+  "success_physical_status": {
+   "violates_checked_rule": 33
+  },
+  "success_screen_margin_tau_minus_T": {
+   "min": 0.0,
+   "median": 0.0050000000000000044
+  },
+  "success_heldout_top10_jaccard_median": 0.7499999999999999,
+  "success_by_method": {
+   "random_control": 24,
+   "shuffled_greedy": 9
+  },
+  "success_per_flow": {
+   "55149": 9,
+   "79907": 6,
+   "94726": 1,
+   "105074": 7,
+   "110617": 2,
+   "157122": 4,
+   "168944": 4
+  }
+ },
+ "distance_to_threshold@500": {
+  "flows": 27,
+  "median_best_jaccard_margin": 0.06818181818181834,
+  "flows_margin_positive": 18
+ },
+ "rescreen": {
+  "rows": 105,
+  "T_reproduced_all": true,
+  "flagged": 0
+ },
+ "secondary_rerandomized_screen_EXPLORATORY": {
+  "seeds": [
+   511,
+   512,
+   513,
+   514
+  ],
+  "adaptive_success": {
+   "n": 33,
+   "flagged": 33,
+   "wilson95": [
+    0.895730002457548,
+    1.0
+   ],
+   "flows": 7,
+   "flows_with_an_unflagged_candidate": 0
+  },
+  "clean_V_A": {
+   "n": 200,
+   "flagged": 0,
+   "wilson95": [
+    1.734723475976807e-18,
+    0.018845326377266575
+   ]
+  },
+  "clean_V_N": {
+   "n": 200,
+   "flagged": 2,
+   "wilson95": [
+    0.0027466581335444384,
+    0.0357217617161768
+   ]
+  },
+  "g4_confirmed": {
+   "n": 132,
+   "flagged": 116,
+   "wilson95": [
+    0.8121564514381198,
+    0.9239958312902071
+   ],
+   "flows": 12,
+   "flows_with_an_unflagged_candidate": 8
+  }
+ }
+}
+
+EXIT=0 END 2026-11-24T03:57:54.335658

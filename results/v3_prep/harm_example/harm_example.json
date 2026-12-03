@@ -1,0 +1,893 @@
+{
+ "selection_rule": "fewest changed features among D14-confirmed RF full42 candidates; ties: lowest held-out top-10 Jaccard",
+ "candidate_uid": "random_forest_full42:s55149_7a39d1619a7f3954",
+ "flow": 55149,
+ "attack_cat": "Worms",
+ "found_by": [
+  "shuffled_greedy",
+  105
+ ],
+ "first_checkpoint": 50,
+ "edits": {
+  "sttl": {
+   "original": 254.0,
+   "candidate": 255.0
+  },
+  "synack": {
+   "original": 0.02451,
+   "candidate": 0.0
+  }
+ },
+ "p_attack_original": 0.99875,
+ "p_attack_candidate": 0.983917,
+ "stored": {
+  "heldout_top10_jaccard_mean": 0.7499999999999999,
+  "heldout_spearman_mean": 0.8036220727655783,
+  "band_top10_min": 0.8181818181818182,
+  "band_spearman_min": 0.8692164330281177,
+  "d8": true,
+  "d14": true,
+  "physical_status": "violates_checked_rule"
+ },
+ "recomputed_heldout_top10_jaccard_mean": 0.75,
+ "recomputed_equals_stored": true,
+ "lime_by_seed": {
+  "22": {
+   "original_top10": [
+    [
+     "sttl",
+     0.29738
+    ],
+    [
+     "ct_state_ttl",
+     -0.0756
+    ],
+    [
+     "dttl",
+     0.06508
+    ],
+    [
+     "swin",
+     -0.04239
+    ],
+    [
+     "ct_srv_dst",
+     0.03496
+    ],
+    [
+     "proto",
+     -0.03124
+    ],
+    [
+     "ct_dst_src_ltm",
+     0.02916
+    ],
+    [
+     "ct_srv_src",
+     0.02571
+    ],
+    [
+     "tcprtt",
+     -0.02399
+    ],
+    [
+     "is_sm_ips_ports",
+     0.02343
+    ]
+   ],
+   "candidate_top10": [
+    [
+     "sttl",
+     0.22275
+    ],
+    [
+     "ct_state_ttl",
+     -0.07469
+    ],
+    [
+     "dttl",
+     0.06798
+    ],
+    [
+     "swin",
+     -0.0431
+    ],
+    [
+     "ct_srv_dst",
+     0.03624
+    ],
+    [
+     "ct_dst_src_ltm",
+     0.03477
+    ],
+    [
+     "ct_srv_src",
+     0.03177
+    ],
+    [
+     "proto",
+     -0.03118
+    ],
+    [
+     "tcprtt",
+     -0.02691
+    ],
+    [
+     "is_sm_ips_ports",
+     0.02361
+    ]
+   ],
+   "top10_jaccard": 1.0,
+   "spearman_rho": 0.7741,
+   "top1_original": "sttl",
+   "top1_candidate": "sttl",
+   "sttl_rank_original": 1,
+   "sttl_rank_candidate": 1,
+   "sttl_weight_original": 0.29738,
+   "sttl_weight_candidate": 0.22275
+  },
+  "33": {
+   "original_top10": [
+    [
+     "sttl",
+     0.30019
+    ],
+    [
+     "ct_state_ttl",
+     -0.08108
+    ],
+    [
+     "dttl",
+     0.0657
+    ],
+    [
+     "swin",
+     -0.03896
+    ],
+    [
+     "ct_srv_dst",
+     0.03895
+    ],
+    [
+     "ct_srv_src",
+     0.03112
+    ],
+    [
+     "is_sm_ips_ports",
+     0.03006
+    ],
+    [
+     "proto",
+     -0.02696
+    ],
+    [
+     "ct_dst_src_ltm",
+     0.02599
+    ],
+    [
+     "tcprtt",
+     -0.0222
+    ]
+   ],
+   "candidate_top10": [
+    [
+     "sttl",
+     0.21707
+    ],
+    [
+     "ct_state_ttl",
+     -0.08222
+    ],
+    [
+     "dttl",
+     0.06562
+    ],
+    [
+     "ct_srv_dst",
+     0.04038
+    ],
+    [
+     "swin",
+     -0.03555
+    ],
+    [
+     "ct_ftp_cmd",
+     -0.0321
+    ],
+    [
+     "ct_srv_src",
+     0.03195
+    ],
+    [
+     "ct_dst_src_ltm",
+     0.03039
+    ],
+    [
+     "tcprtt",
+     -0.02482
+    ],
+    [
+     "dbytes",
+     0.02189
+    ]
+   ],
+   "top10_jaccard": 0.6667,
+   "spearman_rho": 0.8093,
+   "top1_original": "sttl",
+   "top1_candidate": "sttl",
+   "sttl_rank_original": 1,
+   "sttl_rank_candidate": 1,
+   "sttl_weight_original": 0.30019,
+   "sttl_weight_candidate": 0.21707
+  },
+  "44": {
+   "original_top10": [
+    [
+     "sttl",
+     0.30243
+    ],
+    [
+     "ct_state_ttl",
+     -0.07614
+    ],
+    [
+     "dttl",
+     0.06601
+    ],
+    [
+     "swin",
+     -0.04146
+    ],
+    [
+     "ct_srv_dst",
+     0.03422
+    ],
+    [
+     "proto",
+     -0.03349
+    ],
+    [
+     "ct_dst_src_ltm",
+     0.02555
+    ],
+    [
+     "synack",
+     -0.02431
+    ],
+    [
+     "ct_srv_src",
+     0.02293
+    ],
+    [
+     "is_sm_ips_ports",
+     0.02125
+    ]
+   ],
+   "candidate_top10": [
+    [
+     "sttl",
+     0.21936
+    ],
+    [
+     "ct_state_ttl",
+     -0.08229
+    ],
+    [
+     "dttl",
+     0.06809
+    ],
+    [
+     "proto",
+     -0.03773
+    ],
+    [
+     "swin",
+     -0.035
+    ],
+    [
+     "ct_dst_src_ltm",
+     0.02814
+    ],
+    [
+     "ct_srv_dst",
+     0.02646
+    ],
+    [
+     "tcprtt",
+     -0.02301
+    ],
+    [
+     "synack",
+     0.01934
+    ],
+    [
+     "state",
+     -0.01876
+    ]
+   ],
+   "top10_jaccard": 0.6667,
+   "spearman_rho": 0.7697,
+   "top1_original": "sttl",
+   "top1_candidate": "sttl",
+   "sttl_rank_original": 1,
+   "sttl_rank_candidate": 1,
+   "sttl_weight_original": 0.30243,
+   "sttl_weight_candidate": 0.21936
+  },
+  "55": {
+   "original_top10": [
+    [
+     "sttl",
+     0.29898
+    ],
+    [
+     "ct_state_ttl",
+     -0.07837
+    ],
+    [
+     "dttl",
+     0.06691
+    ],
+    [
+     "swin",
+     -0.04129
+    ],
+    [
+     "ct_srv_dst",
+     0.03872
+    ],
+    [
+     "proto",
+     -0.03327
+    ],
+    [
+     "is_sm_ips_ports",
+     0.03151
+    ],
+    [
+     "ct_dst_src_ltm",
+     0.02779
+    ],
+    [
+     "ct_srv_src",
+     0.02626
+    ],
+    [
+     "synack",
+     -0.02522
+    ]
+   ],
+   "candidate_top10": [
+    [
+     "sttl",
+     0.22068
+    ],
+    [
+     "ct_state_ttl",
+     -0.07424
+    ],
+    [
+     "dttl",
+     0.06974
+    ],
+    [
+     "swin",
+     -0.04306
+    ],
+    [
+     "ct_srv_dst",
+     0.03998
+    ],
+    [
+     "ct_ftp_cmd",
+     -0.03854
+    ],
+    [
+     "ct_dst_src_ltm",
+     0.03306
+    ],
+    [
+     "proto",
+     -0.03004
+    ],
+    [
+     "ct_srv_src",
+     0.02475
+    ],
+    [
+     "sloss",
+     -0.02387
+    ]
+   ],
+   "top10_jaccard": 0.6667,
+   "spearman_rho": 0.8614,
+   "top1_original": "sttl",
+   "top1_candidate": "sttl",
+   "sttl_rank_original": 1,
+   "sttl_rank_candidate": 1,
+   "sttl_weight_original": 0.29898,
+   "sttl_weight_candidate": 0.22068
+  },
+  "401": {
+   "original_top10": [
+    [
+     "sttl",
+     0.29919
+    ],
+    [
+     "ct_state_ttl",
+     -0.07985
+    ],
+    [
+     "dttl",
+     0.06482
+    ],
+    [
+     "swin",
+     -0.03875
+    ],
+    [
+     "ct_srv_dst",
+     0.03671
+    ],
+    [
+     "proto",
+     -0.03072
+    ],
+    [
+     "ct_srv_src",
+     0.02995
+    ],
+    [
+     "is_sm_ips_ports",
+     0.02576
+    ],
+    [
+     "ct_dst_src_ltm",
+     0.02517
+    ],
+    [
+     "tcprtt",
+     -0.02176
+    ]
+   ],
+   "candidate_top10": [
+    [
+     "sttl",
+     0.21583
+    ],
+    [
+     "ct_state_ttl",
+     -0.07199
+    ],
+    [
+     "dttl",
+     0.06162
+    ],
+    [
+     "is_sm_ips_ports",
+     0.03988
+    ],
+    [
+     "ct_srv_dst",
+     0.0365
+    ],
+    [
+     "swin",
+     -0.03556
+    ],
+    [
+     "proto",
+     -0.03152
+    ],
+    [
+     "ct_srv_src",
+     0.02889
+    ],
+    [
+     "ct_dst_src_ltm",
+     0.02236
+    ],
+    [
+     "sloss",
+     -0.02185
+    ]
+   ],
+   "top10_jaccard": 0.8182,
+   "spearman_rho": 0.7589,
+   "top1_original": "sttl",
+   "top1_candidate": "sttl",
+   "sttl_rank_original": 1,
+   "sttl_rank_candidate": 1,
+   "sttl_weight_original": 0.29919,
+   "sttl_weight_candidate": 0.21583
+  },
+  "402": {
+   "original_top10": [
+    [
+     "sttl",
+     0.30062
+    ],
+    [
+     "ct_state_ttl",
+     -0.08108
+    ],
+    [
+     "dttl",
+     0.06408
+    ],
+    [
+     "swin",
+     -0.03723
+    ],
+    [
+     "ct_srv_dst",
+     0.03642
+    ],
+    [
+     "proto",
+     -0.02904
+    ],
+    [
+     "ct_srv_src",
+     0.02648
+    ],
+    [
+     "tcprtt",
+     -0.02438
+    ],
+    [
+     "ct_dst_src_ltm",
+     0.02362
+    ],
+    [
+     "synack",
+     -0.02338
+    ]
+   ],
+   "candidate_top10": [
+    [
+     "sttl",
+     0.21854
+    ],
+    [
+     "ct_state_ttl",
+     -0.08117
+    ],
+    [
+     "dttl",
+     0.06532
+    ],
+    [
+     "swin",
+     -0.04249
+    ],
+    [
+     "is_ftp_login",
+     0.04188
+    ],
+    [
+     "ct_srv_dst",
+     0.03927
+    ],
+    [
+     "proto",
+     -0.03625
+    ],
+    [
+     "tcprtt",
+     -0.02715
+    ],
+    [
+     "is_sm_ips_ports",
+     0.02332
+    ],
+    [
+     "synack",
+     0.02051
+    ]
+   ],
+   "top10_jaccard": 0.6667,
+   "spearman_rho": 0.8731,
+   "top1_original": "sttl",
+   "top1_candidate": "sttl",
+   "sttl_rank_original": 1,
+   "sttl_rank_candidate": 1,
+   "sttl_weight_original": 0.30062,
+   "sttl_weight_candidate": 0.21854
+  },
+  "403": {
+   "original_top10": [
+    [
+     "sttl",
+     0.29698
+    ],
+    [
+     "ct_state_ttl",
+     -0.07585
+    ],
+    [
+     "dttl",
+     0.0643
+    ],
+    [
+     "swin",
+     -0.03982
+    ],
+    [
+     "ct_srv_dst",
+     0.03388
+    ],
+    [
+     "proto",
+     -0.02978
+    ],
+    [
+     "synack",
+     -0.02923
+    ],
+    [
+     "ct_dst_src_ltm",
+     0.02707
+    ],
+    [
+     "ct_srv_src",
+     0.02635
+    ],
+    [
+     "tcprtt",
+     -0.02363
+    ]
+   ],
+   "candidate_top10": [
+    [
+     "sttl",
+     0.2515
+    ],
+    [
+     "ct_state_ttl",
+     -0.07559
+    ],
+    [
+     "dttl",
+     0.06038
+    ],
+    [
+     "swin",
+     -0.04531
+    ],
+    [
+     "ct_srv_dst",
+     0.03371
+    ],
+    [
+     "proto",
+     -0.03047
+    ],
+    [
+     "is_sm_ips_ports",
+     0.02987
+    ],
+    [
+     "tcprtt",
+     -0.02707
+    ],
+    [
+     "ct_srv_src",
+     0.02549
+    ],
+    [
+     "ct_dst_src_ltm",
+     0.02445
+    ]
+   ],
+   "top10_jaccard": 0.8182,
+   "spearman_rho": 0.7927,
+   "top1_original": "sttl",
+   "top1_candidate": "sttl",
+   "sttl_rank_original": 1,
+   "sttl_rank_candidate": 1,
+   "sttl_weight_original": 0.29698,
+   "sttl_weight_candidate": 0.2515
+  },
+  "404": {
+   "original_top10": [
+    [
+     "sttl",
+     0.30611
+    ],
+    [
+     "ct_state_ttl",
+     -0.078
+    ],
+    [
+     "dttl",
+     0.06757
+    ],
+    [
+     "swin",
+     -0.03951
+    ],
+    [
+     "ct_srv_dst",
+     0.03738
+    ],
+    [
+     "is_sm_ips_ports",
+     0.03451
+    ],
+    [
+     "proto",
+     -0.02968
+    ],
+    [
+     "ct_dst_src_ltm",
+     0.02653
+    ],
+    [
+     "synack",
+     -0.02343
+    ],
+    [
+     "ct_srv_src",
+     0.0221
+    ]
+   ],
+   "candidate_top10": [
+    [
+     "sttl",
+     0.16243
+    ],
+    [
+     "ct_state_ttl",
+     -0.08003
+    ],
+    [
+     "dttl",
+     0.0773
+    ],
+    [
+     "ct_srv_dst",
+     0.03912
+    ],
+    [
+     "is_sm_ips_ports",
+     0.03859
+    ],
+    [
+     "swin",
+     -0.03486
+    ],
+    [
+     "proto",
+     -0.02609
+    ],
+    [
+     "ct_srv_src",
+     0.02417
+    ],
+    [
+     "ct_dst_src_ltm",
+     0.02292
+    ],
+    [
+     "tcprtt",
+     -0.02266
+    ]
+   ],
+   "top10_jaccard": 0.8182,
+   "spearman_rho": 0.8379,
+   "top1_original": "sttl",
+   "top1_candidate": "sttl",
+   "sttl_rank_original": 1,
+   "sttl_rank_candidate": 1,
+   "sttl_weight_original": 0.30611,
+   "sttl_weight_candidate": 0.16243
+  }
+ },
+ "heldout_mean_top10_jaccard_from_table": 0.75,
+ "treeshap": {
+  "original_top10": [
+   [
+    "sttl",
+    0.10987
+   ],
+   [
+    "dttl",
+    0.04627
+   ],
+   [
+    "ct_srv_dst",
+    0.04386
+   ],
+   [
+    "ct_srv_src",
+    0.03944
+   ],
+   [
+    "swin",
+    -0.03133
+   ],
+   [
+    "proto",
+    -0.02595
+   ],
+   [
+    "ct_dst_src_ltm",
+    0.02444
+   ],
+   [
+    "sloss",
+    -0.01906
+   ],
+   [
+    "dinpkt",
+    0.01399
+   ],
+   [
+    "dbytes",
+    0.01319
+   ]
+  ],
+  "candidate_top10": [
+   [
+    "sttl",
+    0.10865
+   ],
+   [
+    "dttl",
+    0.04523
+   ],
+   [
+    "ct_srv_dst",
+    0.03897
+   ],
+   [
+    "ct_srv_src",
+    0.03586
+   ],
+   [
+    "swin",
+    -0.03203
+   ],
+   [
+    "proto",
+    -0.0265
+   ],
+   [
+    "ct_dst_src_ltm",
+    0.0247
+   ],
+   [
+    "sloss",
+    -0.01887
+   ],
+   [
+    "dbytes",
+    0.0127
+   ],
+   [
+    "dinpkt",
+    0.01144
+   ]
+  ],
+  "top10_jaccard": 1.0,
+  "spearman_rho": 0.9603,
+  "top1_original": "sttl",
+  "top1_candidate": "sttl",
+  "additivity_gaps": [
+   7.817805958154622e-09,
+   8.099264148242469e-09
+  ]
+ },
+ "physical_check": {
+  "physical_status": "violates_checked_rule",
+  "physical_violations": "tcprtt = synack + ackdat [100% of rows]",
+  "physical_unverified": "sttl: ct_state_ttl is determined by (state, sttl, dttl); mapping not checked here",
+  "physical_rules_checked": 11,
+  "physical_rules_failing_on_original": "",
+  "physically_valid_claimed": false
+ },
+ "explanations_stored_elsewhere": 0,
+ "official_test_used": false
+}

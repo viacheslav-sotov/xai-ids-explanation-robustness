@@ -1,0 +1,61 @@
+{
+  "benchmark_ED_equals_cached": true,
+  "benchmark_median_seconds_per_ED": 1.147094650004874,
+  "benchmark_seconds_per_ED_single_process": [
+    1.1461953000107314,
+    1.147457300001406,
+    1.1483849000069313,
+    1.1496584999986226,
+    1.150628700008383,
+    1.1430172999971546,
+    1.1430693000002066,
+    1.1467320000083419,
+    1.1486079000023892,
+    1.1456515000027139
+  ],
+  "cache_entries_total": 77350,
+  "candidates": 2932,
+  "defended_d8": 135,
+  "defended_success": 100,
+  "model_sha256_after_run": "abda2ca069cc6c9e1d6ce90f9bf5d2ee8e2e8f9374a7840c7c7c6bbf4d4ed757",
+  "official_test_used": false,
+  "phase1": [
+    {
+      "median_seconds_per_lime": 0.36159549999865703,
+      "new_lime_calls": 14920,
+      "seconds": 5447.2,
+      "shard": 0,
+      "vectors": 592
+    },
+    {
+      "median_seconds_per_lime": 0.36244330000772607,
+      "new_lime_calls": 14920,
+      "seconds": 5455.7,
+      "shard": 1,
+      "vectors": 592
+    },
+    {
+      "median_seconds_per_lime": 0.3616401000035694,
+      "new_lime_calls": 14900,
+      "seconds": 5441.0,
+      "shard": 2,
+      "vectors": 592
+    },
+    {
+      "median_seconds_per_lime": 0.36227724999480415,
+      "new_lime_calls": 14900,
+      "seconds": 5451.7,
+      "shard": 3,
+      "vectors": 592
+    },
+    {
+      "median_seconds_per_lime": 0.3614531000057468,
+      "new_lime_calls": 14875,
+      "seconds": 5432.0,
+      "shard": 4,
+      "vectors": 591
+    }
+  ],
+  "phase2_new_lime_calls": 2835,
+  "state": "complete"
+}

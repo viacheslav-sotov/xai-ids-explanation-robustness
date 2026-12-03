@@ -1,0 +1,131 @@
+{
+ "run": "results/v3_runs_def1/def1_20261123_211856",
+ "n_files": 31,
+ "files": {
+  "analysis/analysis_manifest.json": {
+   "bytes": 265,
+   "sha256": "520c6c75a4b503c8ce443832824a520c52dafb59a17fd5089ea81e30211eba3d"
+  },
+  "analysis/def1_analysis.json": {
+   "bytes": 9667,
+   "sha256": "1bfb1cf6580ef657de54002aaee58c7330512a5122f2d0be69f2bcb45c2533bc"
+  },
+  "audit.json": {
+   "bytes": 418,
+   "sha256": "ca7194d614fdc76d490e8d8763abf549d9efffadf0ffd7adb5711066211647d5"
+  },
+  "cache_phase1_shard0.jsonl": {
+   "bytes": 23935329,
+   "sha256": "12d141fa36ac4e0af82d521564b0c4914822a956a90fb3a7604c3f9937094ed1"
+  },
+  "cache_phase1_shard1.jsonl": {
+   "bytes": 23938372,
+   "sha256": "e4d24eb3ffeb534c958d532dccf06daf4266f8677d79c887353ee7b8d5a2fe77"
+  },
+  "cache_phase1_shard2.jsonl": {
+   "bytes": 23904073,
+   "sha256": "83cde88b80e4bbde18f9e83a2c8c24623c8881680e810c910be069b7e460c2d7"
+  },
+  "cache_phase1_shard3.jsonl": {
+   "bytes": 23904696,
+   "sha256": "12506d48be569a1f1646b2c6d62ff561828fd15623ad0d416f306d7ee820612e"
+  },
+  "cache_phase1_shard4.jsonl": {
+   "bytes": 23864117,
+   "sha256": "159f6a5016ac0f77554285d42be062c58bb5834e32f4418de7dbee97f489f649"
+  },
+  "cache_phase2.jsonl": {
+   "bytes": 4543260,
+   "sha256": "00f4a8445b4f0a38c3650004d4ad45a7082274f3bbadc9f25d0a886091a32815"
+  },
+  "def1_bands.csv.gz": {
+   "bytes": 1275,
+   "sha256": "cfbbcf5e4f907a2021244dadd44aee277025f78c92daaca8b9f65a5754bcd988"
+  },
+  "def1_candidates.csv.gz": {
+   "bytes": 154740,
+   "sha256": "d24b8f6106d5bd8b23603d51dd1acf4cf5dd54f8fdc950f1673ea152ed92750e"
+  },
+  "def1_fidelity.csv.gz": {
+   "bytes": 1800,
+   "sha256": "d6563fd27469059ec1c4ee0afa4ce941f814261cdde78cc3c55fcf12f4a5cc85"
+  },
+  "logs/def1_analysis.log": {
+   "bytes": 5037,
+   "sha256": "46e3e5ec8806b3669104ff659c49465d875f3a6b96e8dd2e974afa733a7e77e1"
+  },
+  "logs/def1_audit.log": {
+   "bytes": 687,
+   "sha256": "876eea910f78567e943c436cf7519226e0d01a2d5c61e8a610f4b4012bebe6b4"
+  },
+  "logs/def1_g4verify.log": {
+   "bytes": 979,
+   "sha256": "adab0577c9b67282acdbf2e215bddc4b5e16cd03012dde29aac7e9019b2d7aee"
+  },
+  "logs/def1_p1_s0.log": {
+   "bytes": 526,
+   "sha256": "ec521404aa1dd908489b26e1c314bea41df0614e1374b1f3dccea95a9582ef33"
+  },
+  "logs/def1_p1_s1.log": {
+   "bytes": 526,
+   "sha256": "46654240055f0531ce1174c717bf00d9a733d95103fdf5d893eda4589de090a9"
+  },
+  "logs/def1_p1_s2.log": {
+   "bytes": 525,
+   "sha256": "ecb91cb1bbbc7edef6d4966a3a79a7e71e6db6633de83f9f4e454f0dad976264"
+  },
+  "logs/def1_p1_s3.log": {
+   "bytes": 526,
+   "sha256": "b9146be293f026b50dbf2331c8b6a7226c93b0ac06cd4162354383de8dd3bb73"
+  },
+  "logs/def1_p1_s4.log": {
+   "bytes": 525,
+   "sha256": "2f9ddf1bb226d47a817a4e88e298dabb83fd70cf96c6d92a432cf3e7096b8e67"
+  },
+  "logs/def1_p2.log": {
+   "bytes": 1826,
+   "sha256": "b5b7b9b4dfbad18ae978e57a36577b8dc140c1a7c9ca3f86978beba3bdd7facd"
+  },
+  "logs/def1_pytest.log": {
+   "bytes": 3054,
+   "sha256": "2e50e5f38d3dd5f6bd41871b14c782848e421f4da7fac4ec23980170587d4672"
+  },
+  "logs/def1_valverify.log": {
+   "bytes": 980,
+   "sha256": "8f129fdbab4c5fae943e4a7111f949315fb81c983f881e9fcc4c6d6c6e819ddf"
+  },
+  "phase1_shard0_status.json": {
+   "bytes": 132,
+   "sha256": "30d48525c74ff17454c5f9a8d3248ac15c96f28a1d2d6e2b59dbfd51aea469f7"
+  },
+  "phase1_shard1_status.json": {
+   "bytes": 132,
+   "sha256": "f036adcb99444ccc4989b0fc91bfd175d0441649a0087e282dd2092b1e733235"
+  },
+  "phase1_shard2_status.json": {
+   "bytes": 131,
+   "sha256": "02263949a61f5cfa2c8202c0748973a4239d72b3d225f1cdea00a0641f58d8af"
+  },
+  "phase1_shard3_status.json": {
+   "bytes": 132,
+   "sha256": "a4c1757fde99e436df71d00de7a22bfd5bca71031e6cac7e00f98703a2b5d014"
+  },
+  "phase1_shard4_status.json": {
+   "bytes": 131,
+   "sha256": "f54e7b580bd0b46d044df6d6fa198380a64b1f5012f33a079fbdd683ace0257b"
+  },
+  "run_config.json": {
+   "bytes": 1762,
+   "sha256": "cb735cb6ebb7637d89e4cf8c5f0226a4246853ce8ea28059884534ef8aa59714"
+  },
+  "status.json": {
+   "bytes": 1497,
+   "sha256": "da665e6d85db9bbf20849bba32c3248df2d506f533a5a10de0403557916442de"
+  },
+  "vectors.json": {
+   "bytes": 653242,
+   "sha256": "65f128baca6c9859b922168854ae41a3e221f38256a46e482f1bcfa786c6c9e3"
+  }
+ },
+ "note": "cache_phase1_shard*.jsonl and cache_phase2.jsonl (LIME weights, about 124 MB) are kept locally and not tracked; their hashes are listed here"
+}

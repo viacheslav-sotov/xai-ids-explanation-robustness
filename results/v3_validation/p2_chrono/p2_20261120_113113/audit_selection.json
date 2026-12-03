@@ -1,0 +1,33 @@
+{
+ "build_manifest_hash_ok": true,
+ "selection_hash_ok": true,
+ "raw_hashes_ok": true,
+ "mapping_check_passed_in_manifest": true,
+ "selection_checks": {
+  "t_c_equal": true,
+  "feb18_count_equal": true,
+  "conflict_rows_equal": true,
+  "cross_cut_removed_equal": true,
+  "all_selected_in_feb18": true,
+  "no_selected_in_conflict_groups": true,
+  "T_train_before_cut": true,
+  "T_test_after_cut": true,
+  "T_train_in_E": true,
+  "T_test_in_L": true,
+  "T_train_label_counts": true,
+  "T_train_category_allocation": true,
+  "T_test_label_counts": true,
+  "T_test_category_allocation": true,
+  "T_train_T_test_ids_disjoint": true,
+  "T_train_T_test_vectors_disjoint": true,
+  "R_train_R_test_ids_disjoint": true,
+  "R_train_R_test_vectors_disjoint": true,
+  "R_train_within_T_pool": true,
+  "R_test_within_T_pool": true,
+  "R_train_matches_T_train_size_and_labels": true,
+  "R_test_matches_T_test_labels_minus_shortfall": true,
+  "T_sample_reproduced": true,
+  "R_selection_reproduced": true
+ },
+ "selection_all_pass": true
+}

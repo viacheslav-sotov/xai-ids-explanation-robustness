@@ -1,0 +1,86 @@
+official-test guard active (identity lock: True)
+{
+ "categorical": [
+  "proto",
+  "service",
+  "state"
+ ],
+ "parts": {
+  "xgboost|N:c_cal": [
+   {
+    "id": 23252,
+    "proto": "rtp",
+    "attack_cat": "Normal"
+   }
+  ],
+  "mlp|N:v": [
+   {
+    "id": 23252,
+    "proto": "rtp",
+    "attack_cat": "Normal"
+   }
+  ]
+ },
+ "pools": {
+  "random_forest|A": {
+   "pool": 9034,
+   "unseen_category_rows": 0,
+   "values": {
+    "proto": [],
+    "service": [],
+    "state": []
+   }
+  },
+  "random_forest|N": {
+   "pool": 876,
+   "unseen_category_rows": 1,
+   "values": {
+    "proto": [
+     "rtp"
+    ],
+    "service": [],
+    "state": []
+   }
+  },
+  "xgboost|A": {
+   "pool": 9012,
+   "unseen_category_rows": 0,
+   "values": {
+    "proto": [],
+    "service": [],
+    "state": []
+   }
+  },
+  "xgboost|N": {
+   "pool": 793,
+   "unseen_category_rows": 1,
+   "values": {
+    "proto": [
+     "rtp"
+    ],
+    "service": [],
+    "state": []
+   }
+  },
+  "mlp|A": {
+   "pool": 8859,
+   "unseen_category_rows": 0,
+   "values": {
+    "proto": [],
+    "service": [],
+    "state": []
+   }
+  },
+  "mlp|N": {
+   "pool": 979,
+   "unseen_category_rows": 1,
+   "values": {
+    "proto": [
+     "rtp"
+    ],
+    "service": [],
+    "state": []
+   }
+  }
+ }
+}

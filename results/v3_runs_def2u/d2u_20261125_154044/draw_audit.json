@@ -1,0 +1,32 @@
+{
+  "by_group": {
+    "A": {
+      "c_fit_c_cal_disjoint": true,
+      "disjoint_from_X": true,
+      "disjoint_groups_from_defender": true,
+      "disjoint_ids_from_defender": true,
+      "disjoint_vectors_from_defender": true,
+      "drawn": {
+        "c_cal": 199,
+        "c_fit": 100
+      },
+      "pool": 9034,
+      "pool_after_excluding_defender": 8535
+    },
+    "N": {
+      "c_fit_c_cal_disjoint": true,
+      "disjoint_from_X": true,
+      "disjoint_groups_from_defender": true,
+      "disjoint_ids_from_defender": true,
+      "disjoint_vectors_from_defender": true,
+      "drawn": {
+        "c_cal": 199,
+        "c_fit": 100
+      },
+      "pool": 875,
+      "pool_after_excluding_defender": 376
+    }
+  },
+  "defender_parts_sha256": "bf3c5aa119685a6e8b4b16868404f30ce1017dcc65166384d3a16eb26ef02d3f",
+  "ok": true
+}

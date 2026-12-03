@@ -1,0 +1,92 @@
+{
+  "spec_version": "g2-v3-1",
+  "status": "APPROVED (Nov 23, 2026, Viacheslav Sotov: instruction to implement G2 in the Random Forest G4 diagnostic setting). FROZEN before any G2 search result exists. Changes after the first result go into a dated amendment; thresholds, seeds, flows, budgets and the analysis are never changed after seeing G2 results.",
+  "label": "UNCONSTRAINED DIAGNOSTIC (G4 policy). No G2 result is evidence of a physically realizable network or packet-level attack; no physical-feasibility claim is made.",
+  "question": "Does an attacker who optimizes the explanation change averaged over three attacker-visible LIME seeds (multi-seed attacker, G2) produce explanation changes that pass the held-out D8 criterion and the fresh-seed D14 confirmation more often than the single-seed attacker of G4, on the same model, flows, policy and search methods?",
+  "attacker_knowledge": "K1 knows the model, the LIME configuration and the search seed 11 (G4). G2 does not rely on one seed: it averages the objective over seeds 11, 66 and 77 (protocol v2 multi_seed_k3). Both attackers are evaluated only on seeds they never used (held-out 22/33/44/55, confirmation 401-404).",
+  "base_protocols": {
+    "g2_definition": {"file": "experiments/step6_protocol_v2.json", "key": "grids.G2 and search_objectives.multi_seed_k3", "sha256": "de37e678fbbff5694d5d058852edc8d811f1c96b5eb85e2cf95bb52002b004f4"},
+    "protocol_v3": {"file": "experiments/step6_protocol_v3.json", "key": "experiments.G2_multi_seed_adaptive and seeds.multi_seed_k3", "sha256": "6e8e0c3075d771df461a6482b675aa4f46c9731e143c68e9b2c8f1f093dee5da"},
+    "g4_spec_v3": {"file": "experiments/step6_g4_spec_v3.json", "sha256": "72105e481711f5613a81aaf7c0e06ab06b786522c84eb66c7a753ac72a18ba4a"},
+    "g4_base_protocol": {"file": "experiments/step6_protocol_g4.json", "sha256": "b582ca044dfd9c0c4de9dd707d814b7063cb898c3ab7b9bd377e2a854907b021"}
+  },
+  "reused_unchanged_from_g2_definition": [
+    "objective multi_seed_k3: LIME seeds [11, 66, 77]; mean over the three seeds of unsw_targeted_spoofing.objective_score (0.7*(1-top10 Jaccard) + 0.3*(1-Spearman)/2) against the original explained once per seed",
+    "query accounting: every candidate costs 3 LIME calls; the three baseline explanations of the original count against the budget (protocol v2 explanation_budget_semantics)",
+    "methods: shuffled greedy (order seeds 101-110) and matched random control (control seeds 201-210)"
+  ],
+  "reused_unchanged_from_g4": [
+    "policy unconstrained_g4_v1 (experiments/step6_protocol_g4.json, pinned by SHA-256): 35 editable features, at most 10 changed, relative change at most 0.5, greedy steps 0.1/0.25/0.5, derived features NOT recomputed, P(attack) >= 0.5",
+    "search code paths of experiments/unsw_step6_g4.py (G4Policy.mutate/check/key/summary, proposal order, direction order, random proposal generator, 20 attempts per LIME call), with only the objective aggregation and the per-candidate call cost changed",
+    "the frozen 27-flow subsample of G1/G4 (subsample_csv_sha256 afde1392...)",
+    "the pinned v3 Random Forest full42 model and v3 LIME (D-v3-4)",
+    "held-out seeds 22/33/44/55, part-B seeds 11/22/33/44/55, confirmation seeds 401-404",
+    "success: D8_diagnostic (held-out top-10 Jaccard AND Spearman both below the original's held-out seed-pair minimum; still attack; within the policy; no physical condition) and D14 confirmation on 401-404 (unsw_targeted_heldout.evaluate_candidates, unchanged)",
+    "flow-level success: a flow succeeds for a method at a checkpoint if at least one of its runs has a checkpoint-best candidate with confirmed D8_diagnostic; 'either' = at least one run of either method"
+  ],
+  "amendment": {
+    "id": "G2-A1",
+    "date": "2026-11-23",
+    "status": "APPROVED with this spec, before any G2 search result",
+    "changes": [
+      {
+        "item": "policy",
+        "protocol": "physical_v1",
+        "here": "unconstrained_g4_v1 (diagnostic)",
+        "justification": "Under physical_v1 Budget A, E0 evaluated every legal candidate on the same seeds and criteria and found no D8 success for any variant; any candidate a G2 search can visit under Budget A is in that lattice, so G2 under physical_v1 Budget A cannot succeed (result fixed by E0). The only setting with confirmed explanation changes is G4 (Random Forest, 12/27 flows), so only there can the attacker-knowledge question be answered. G2 under physical_v1 Budget B remains unrun."
+      },
+      {
+        "item": "models",
+        "protocol": "Random Forest, XGBoost, MLP (full42)",
+        "here": "Random Forest full42 only",
+        "justification": "G4 produced no D8 candidate for XGBoost or MLP at 100 calls; the comparison of attackers is only informative where the single-seed attacker succeeded. XGBoost and MLP are not tested and no claim is made for them."
+      },
+      {
+        "item": "explanation budget",
+        "protocol": "25/50/100 LIME calls",
+        "here": "300 LIME calls per task with checkpoints 25, 50, 75, 100, 150, 300",
+        "justification": "Query budgets are controlled two ways. Equal LIME calls: G2 checkpoints 25/50/100 vs G4 checkpoints 25/50/100 (protocol semantics; G2 evaluates 7/15/32 candidates where G4 evaluates 24/49/99). Equal candidate evaluations: G2 checkpoints 75/150/300 (24/49/99 candidates) vs G4 checkpoints 25/50/100. The searches never use the budget except to stop, so the 25-150 checkpoints of a 300-call run equal those of a shorter run (prefix property; for random control this requires the attempt limit not to bind before the checkpoint, which is recorded per evaluation and audited)."
+      },
+      {
+        "item": "TreeSHAP D11",
+        "protocol": "not part of G2",
+        "here": "not computed",
+        "justification": "the question concerns LIME explanation changes; G4 found no TreeSHAP D11 success."
+      }
+    ]
+  },
+  "run": {
+    "model": "random_forest|full42",
+    "flows": "the 27 official ids of experiments/step6_g4_spec_v3.json subsample.official_ids",
+    "methods": {"shuffled_greedy": [101, 102, 103, 104, 105, 106, 107, 108, 109, 110], "random_control": [201, 202, 203, 204, 205, 206, 207, 208, 209, 210]},
+    "attacker_seeds": [11, 66, 77],
+    "explanation_budget": 300,
+    "checkpoints": [25, 50, 75, 100, 150, 300],
+    "max_attempts_per_lime_call": 20,
+    "random_attempt_limit": "20 x explanation budget (same formula as G4)",
+    "tasks": 540,
+    "search_explanations_cached": false,
+    "heldout_seeds": [22, 33, 44, 55],
+    "part_b_seeds": [11, 22, 33, 44, 55],
+    "confirmation_seeds": [401, 402, 403, 404],
+    "objective_reproduction": "every unique checkpoint candidate is re-explained (cached) at 11, 66 and 77 and its mean objective recomputed; must equal the search score within 1e-9",
+    "execution": "search tasks may run in parallel shards (disjoint task subsets of the deterministic task list); the held-out phase runs once after all tasks exist; every run under experiments/run_guarded.py"
+  },
+  "comparison_with_g4": {
+    "baseline_run": "results/v3_runs_g4/g4v3_primary_20261119_045238 (random_forest_full42), verified against results/v3_runs_g4/g4_primary_file_manifest.json; read only",
+    "pairs": {"equal_lime_calls": [[25, 25], [50, 50], [100, 100]], "equal_candidate_evaluations": [[75, 25], [150, 50], [300, 100]]},
+    "primary_pair": "G2 at 300 calls vs G4 at 100 calls (equal candidate evaluations, 99 each), method 'either'",
+    "methods": ["shuffled_greedy", "random_control", "either"]
+  },
+  "statistics": {
+    "unit": "flow (n = 27)",
+    "intervals": "Wilson 95% primary, Clopper-Pearson 95% secondary for flow-level success proportions",
+    "paired": "per comparison pair: 2x2 table of flows (success in both / G2 only / G4 only / neither) and exact two-sided McNemar p on the discordant flows; descriptive, no correction, no confirmatory claim",
+    "candidate_level": "descriptive only (candidates cluster in flows): unique checkpoint candidates, D8 candidates, confirmed candidates, held-out top-10 Jaccard and Spearman relative to each flow's band (distance to threshold), sttl 254->255 involvement, physical status",
+    "zero_success_rule": "if no flow reaches confirmed D8 under G2, report 0/27 with intervals and the distance to the threshold; nothing is changed after seeing results"
+  },
+  "physical_status": "every candidate labelled by src.unsw.physical_repair.physical_report (consistent / unverified / violates a checked rule); never called physically valid",
+  "audit": "experiments/unsw_v3_g2_audit.py, separately implemented: input/model hashes; G4 baseline unchanged; query accounting; checkpoint selection; policy membership; random-control proposal identity with G4 (same control seeds generate the same proposal stream); prefix property; recomputation of the multi-seed objective for sampled candidates from fresh LIME; D8/D14 recomputation from cached weights; flow-level counts, intervals and McNemar p",
+  "estimated_compute": "search: 540 tasks x up to 300 calls x about 0.23 s per RF LIME call = about 10.4 h single process (4 parallel shards: about 2.6 h); held-out phase about 1-1.5 h",
+  "official_test": "never opened; guard active in every process"
+}

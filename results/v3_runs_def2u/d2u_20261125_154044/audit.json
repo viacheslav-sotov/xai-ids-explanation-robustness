@@ -1,0 +1,86 @@
+{
+ "run": "d2u_20261125_154044",
+ "smoke": false,
+ "checks": {
+  "U1_pins_and_earlier_runs_unchanged": true,
+  "U1_manifest_files_checked": {
+   "g4": 1635,
+   "g2": 559,
+   "def1": 31,
+   "d2a": 577,
+   "disc1": 33
+  },
+  "U2_static": {
+   "disallowed_imports": [],
+   "defender_seed_literals": [],
+   "defender_path_literals": []
+  },
+  "U2_disjointness": {
+   "A": {
+    "ids": true,
+    "groups": true,
+    "vectors": true,
+    "not_X": true,
+    "not_X_groups": true,
+    "fit_cal_disjoint": true,
+    "one_per_group": true,
+    "validation_side": true,
+    "all_rf_alerts": true,
+    "label_matches_group": true
+   },
+   "N": {
+    "ids": true,
+    "groups": true,
+    "vectors": true,
+    "not_X": true,
+    "not_X_groups": true,
+    "fit_cal_disjoint": true,
+    "one_per_group": true,
+    "validation_side": true,
+    "all_rf_alerts": true,
+    "label_matches_group": true
+   }
+  },
+  "U2_seeds_disjoint": true,
+  "U2_ok": true,
+  "U3_tau_recomputed": 1.0,
+  "U3_tau_stored": 1.0,
+  "U3_tau_equal": true,
+  "U3_group_taus": {
+   "A": true,
+   "N": true
+  },
+  "U3_ids_and_sizes": true,
+  "U3_fresh_max_abs_diff": 2.220446049250313e-16,
+  "U3_calibration_lime_calls": 2392,
+  "U4_tasks": 540,
+  "U4_accounting_errors": 0,
+  "U4_substitute_T_or_flag_mismatches": 0,
+  "U4_checkpoint_mismatches": 0,
+  "U4_substitute_flagged_bests": 0,
+  "U4_policy_or_attack_violations": 0,
+  "U5_random_evaluations_compared": 26730,
+  "U5_random_tasks_differing_from_g4": 0,
+  "U5_greedy_prefix_evaluations_compared": 21863,
+  "U5_greedy_tasks_differing_from_g4": 0,
+  "U6_fresh_max_abs_diff": 5.551115123125783e-17,
+  "U7_candidates": 2033,
+  "U7_mismatches": 0,
+  "U7_d8_rescored_fresh": 0,
+  "U7_others_rescored_fresh": 20,
+  "U7_max_score_diff": 1.1102230246251565e-16,
+  "U7_d8_max_T_diff": 0.0,
+  "U7_d8_flag_disagreements": 0,
+  "U7_others_T_tie_sensitivity_informational": 0.020000000000000018,
+  "U8_band_mismatches": 0,
+  "U8_flows_compared": 27,
+  "U9_mismatches": 0,
+  "U9_primary_flows": 0,
+  "U9_primary_wilson95": [
+   0.0,
+   0.12455502974186705
+  ],
+  "U9_baselines_reproduce_12_11_6_7": true
+ },
+ "ok": true
+}

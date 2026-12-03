@@ -1,0 +1,56 @@
+% Study workflow (v4: Budget B, DISC-1, DEF-2-U added) (editable TikZ; no data values other than counts fixed in the protocols).
+\begin{tikzpicture}[
+  font=\scriptsize, node distance=3.2mm and 3.2mm,
+  data/.style={draw, rounded corners=1.5pt, fill=black!8, align=center, inner sep=2.5pt, text width=#1},
+  exp/.style={draw, rounded corners=1.5pt, fill=white, align=center, inner sep=2.5pt, text width=#1},
+  val/.style={draw, dashed, rounded corners=1.5pt, fill=white, align=center, inner sep=2.5pt, text width=#1},
+  arr/.style={-{Stealth[length=1.6mm]}, semithick},
+  grp/.style={draw=black!40, densely dotted, rounded corners=3pt, inner sep=2.2mm},
+  lbl/.style={font=\scriptsize\bfseries, anchor=south west, inner sep=1pt}
+]
+% Row 1: data and models
+\node[data=2.3cm] (raw) {UNSW-NB15 training file\\175,341 records, 42 features};
+\node[data=2.6cm, right=of raw] (split) {Duplicate-disjoint split\\139,520 train / 34,881 val.};
+\node[data=2.8cm, right=of split] (ncv) {Grouped nested CV (5$\times$3, F1)\\RF, XGB, MLP, LR;\\ full42 and no\_ttl39};
+\node[data=2.2cm, right=of ncv] (models) {8 pinned models\\(SHA-256)};
+\node[data=2.3cm, right=of models] (test) {Official test partition\\82,332 records\\\textbf{locked}};
+\draw[arr] (raw) -- (split); \draw[arr] (split) -- (ncv); \draw[arr] (ncv) -- (models);
+% Row 2: sample and explainers
+\node[data=3.3cm, below=6mm of split] (sample) {Frozen attack sample:\\263 validation flows\\(27 flows used for search)};
+\node[data=4.4cm, right=of sample] (expl) {LIME: search seed 11; held-out 22--55; confirmation 401--404\\TreeSHAP (RF, XGB): 100-row background};
+\draw[arr] (split) -- (sample); \draw[arr] (models.south) -- ++(0,-2.5mm) -| (expl.north);
+% Row 3: attacks
+\node[exp=3.6cm, below=7mm of sample.south west, anchor=north west] (con) {\textbf{Constrained} \texttt{physical\_v1}\\E0 (exhaustive, Budgets A and B), G1 (search, A/B)\\derived features recomputed};
+\node[exp=4.5cm, right=of con] (unc) {\textbf{Unconstrained diagnostic}\\\texttt{unconstrained\_g4\_v1}\\G4, G4-sec.\ (no\_ttl39), G2 (multi-seed); DISC-1 (LIME bins)};
+\draw[arr] (sample.south) -- (sample.south |- con.north);
+\draw[arr] (expl.south) -- ++(0,-2mm) -| (unc.north);
+% Row 4: success criteria
+\node[exp=8.4cm, below=5mm of con.south west, anchor=north west] (crit) {Success: held-out noise band (D8) $\rightarrow$ fresh-seed confirmation (D14); TreeSHAP D11; matched LIME--TreeSHAP comparison (RQ5)};
+\draw[arr] (con.south) -- (con.south |- crit.north);
+\draw[arr] (unc.south) -- (unc.south |- crit.north);
+% Row 5: defenses
+\node[exp=1.72cm, below=5mm of crit.south west, anchor=north west] (d1) {DEF-1:\\averaged display};
+\node[exp=1.72cm, right=of d1] (d2) {DEF-2:\\calibrated screen};
+\node[exp=1.72cm, right=of d2] (d2a) {DEF-2-A:\\screen-aware};
+\node[exp=1.72cm, right=of d2a] (d2u) {DEF-2-U: own\\substitute};
+\draw[arr] (crit.south -| d1.north) -- (d1.north);
+\draw[arr] (crit.south -| d2.north) -- (d2.north);
+\draw[arr] (crit.south -| d2a.north) -- (d2a.north);
+\draw[arr] (crit.south -| d2u.north) -- (d2u.north);
+% Validation studies (right column)
+\node[val=2.5cm, below=9mm of test, xshift=2mm] (p1) {P1: single evaluation\\of the 8 pinned models};
+\node[val=2.5cm, below=3mm of p1] (day) {Capture-period check\\(post hoc)};
+\node[val=2.5cm, below=3mm of day] (p2) {P2: chronological split\\(February raw records)};
+\node[val=2.5cm, below=3mm of p2] (p3) {P3: synthetic packets\\read by Argus};
+\draw[arr] (test) -- (p1);
+\draw[arr] (p1) -- (day);
+% group labels
+\begin{scope}[on background layer]
+\node[grp, fit=(raw)(split)(ncv)(models)] (gdata) {};
+\node[grp, fit=(con)(unc)(crit)(d1)(d2)(d2a)(d2u)] (gattack) {};
+\node[grp, fit=(p1)(day)(p2)(p3)] (gval) {};
+\end{scope}
+\node[lbl] at (gdata.north west) {Data and models};
+\node[lbl] at (gattack.north west) {Explanation attacks and defenses};
+\node[lbl] at (gval.north west) {Validation studies};
+\end{tikzpicture}

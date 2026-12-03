@@ -1,0 +1,821 @@
+{
+ "created_utc": "2026-11-20T05:42:54.532376+00:00",
+ "spec": "docs/defense_calibration_cp2_cp3_rev.md (rev 2)",
+ "draw_seed": 7301,
+ "runner_sha256": "1001910f63051456d447fb8d617c1b6e4a718ef2d9afd9dea95de6462f420d44",
+ "plan": {
+  "random_forest|A": {
+   "pool": 120,
+   "tier": "smoke",
+   "c_fit": 10,
+   "c_cal": 20,
+   "v": 10
+  },
+  "random_forest|N": {
+   "pool": 120,
+   "tier": "smoke",
+   "c_fit": 10,
+   "c_cal": 20,
+   "v": 10
+  },
+  "xgboost|A": {
+   "pool": 120,
+   "tier": "smoke",
+   "c_fit": 10,
+   "c_cal": 20,
+   "v": 10
+  },
+  "xgboost|N": {
+   "pool": 120,
+   "tier": "smoke",
+   "c_fit": 10,
+   "c_cal": 20,
+   "v": 10
+  },
+  "mlp|A": {
+   "pool": 120,
+   "tier": "smoke",
+   "c_fit": 10,
+   "c_cal": 20,
+   "v": 10
+  },
+  "mlp|N": {
+   "pool": 120,
+   "tier": "smoke",
+   "c_fit": 10,
+   "c_cal": 20,
+   "v": 10
+  }
+ },
+ "meta": {
+  "smoke": true,
+  "x_ids": []
+ },
+ "audit": {
+  "ok": true,
+  "smoke": true
+ },
+ "parts": {
+  "random_forest|A": {
+   "c_fit": {
+    "ids": [
+     47961,
+     62593,
+     63039,
+     64162,
+     68394,
+     70388,
+     79138,
+     89991,
+     92855,
+     94765
+    ],
+    "vector_sha256": [
+     "d9fb3e8f948eb016893e87f6c068d0026205a01351529ee3e3da708d771b1f99",
+     "d54ecf9bd693fa80738737ff4548dfb44e74780dfb35e6c137ccb99bc2c25a74",
+     "c6bb7a66d7f49c2c29362a628ce81be43b1d081eaf8f53fee3e5e6c22913cb79",
+     "6f542c1200acb71f9581157b28a4681a1c8c2151c44687d9f2019282486e9bbe",
+     "4c9677841ddc4eff4630cc0740cd768373a94eeb28bd39fc715ddfd90d532a19",
+     "44a41eea153297525d0bd8c31259329cf731c2d79b6ceb9d0fa249a221202e96",
+     "72acab4bd3612d773308852c8ea32edf845812ef62222834b443b69d56a5a05c",
+     "0e6e6ec7328d44429c1500d53e14b16538a440f6edace2a9d4c2ad2494c4bbd3",
+     "971de3c73c6652b5043acebd48b8cc22b19c3d5df4544a669654ba85176a5c0a",
+     "8792de7d8ac124b6115ab50689757355e1c6b42bdc5d042e54aa686edbece9db"
+    ],
+    "by_category": {
+     "Analysis": 3,
+     "Backdoor": 2,
+     "DoS": 1,
+     "Exploits": 1,
+     "Reconnaissance": 1,
+     "Shellcode": 1,
+     "Worms": 1
+    }
+   },
+   "c_cal": {
+    "ids": [
+     48031,
+     50736,
+     51431,
+     52671,
+     54061,
+     55626,
+     55925,
+     61459,
+     73755,
+     74162,
+     74804,
+     75144,
+     75910,
+     78632,
+     79403,
+     80016,
+     90987,
+     91870,
+     95880,
+     97257
+    ],
+    "vector_sha256": [
+     "d2fc996af8ce454ff0e150025dd1a14f6076b78df85f4db624e8a7b1d1bb575b",
+     "80673cbcd8fda563cbc9fff55338d67895e811c7be661223c7445dbda2513a6b",
+     "087b88cff95e06da5e6900b253ee5ee8e89f63b60762f1456789cca2785cced6",
+     "11693579bbbeebf8dbf32a6a7efcdbd4663be4d916e69e1c76e4ed25340f186a",
+     "65e9dedc498a107fc7b132ad05122e95d630ce8ca592c375d682037002ae90dc",
+     "2abc1c0dd84b6d7b0ff4bd8608a4169e00808358e71c269dc7e15a2be63b4c02",
+     "0f721667409d8fb7cef2aae32008b4048f0a3320f4a597b2281229b9d23c57fa",
+     "29b6a247585ae60d55c2722c909e56baee0d0c699e83257f6fb8d4d44531860e",
+     "458fbccc0d41327cbe53bfe87a65ca987ff1f72bfe6860779135fe851cea3547",
+     "0767deea9debda196c4e57f0b853a5acb9a470b954acfd99f65e4a4512c61228",
+     "0b81986ca5d495d8ad2aaa2ed32754d5e9135457e2b9d59fb4877296be8b9de2",
+     "9a91a42b9b7a39ebc67c4ba591074e0f329d21398fa826d3a4f2429159414a7d",
+     "2a0eac32a397a715a7f30909325602587e25094c1d84fe54350db09518dcd6a6",
+     "f458da9fdca043bcbe5da3bed56cf7f933ca2a788f155894875357880cdd739c",
+     "d982cbb3b52f4419df2eb67859ae74ed29e64dac8e8b37d16d9c08f22de0ca10",
+     "8b514fb8f48076c0266e0f7c13c66a5a5354b93e87ac3a6ba83c740498972672",
+     "326dd23e37b9fc5317e6c6e392c6989a659a0e4f67d15bbfab62d9f9be155bc6",
+     "e25678a3a838b6d18932b1f348198228f7ce409731e64946971f3dd1cdfec0e2",
+     "eec80b58c44b3b44823972e569dda9bd854445dada29dabed6000908ec9578e9",
+     "2d4add676793e77062e1061eb4054a9b664d1b6952c3673badbe9a808caac9ad"
+    ],
+    "by_category": {
+     "Backdoor": 3,
+     "DoS": 2,
+     "Exploits": 4,
+     "Fuzzers": 3,
+     "Reconnaissance": 3,
+     "Shellcode": 3,
+     "Worms": 2
+    }
+   },
+   "v": {
+    "ids": [
+     47914,
+     48043,
+     48196,
+     54863,
+     63410,
+     67699,
+     72458,
+     85710,
+     85962,
+     97468
+    ],
+    "vector_sha256": [
+     "beb7a8b118f97462c3aec8cf2b793f7e1901f433e6d1a5e480fbf0b977d5dfe0",
+     "2d5fbbf6ea4e20733942d99f87d76aeea91f795c420d8b9b11a6cdc0db49b88b",
+     "15ce9b1c57d2c20ffe47fb428358394d8292188599355ae6a1f328716f70f141",
+     "e7ccbe2077b905d397c11638a8938d6f7a60a9c73f791846be14ebe8a905e54e",
+     "37a9a2fa50eb3ab859e58ecece85fc07bf8bc0b719cada687fb4ced09b7a6e31",
+     "715fc403fa9dd5f139804664d6d5897268bd1fb59090a74a927b21cb5ea52f9f",
+     "9bb45cd314359e20e39e48ed1129a1e93909253e303ca30733d616b69ae13746",
+     "f3656e9b5d673d436f0b373e7c6445f1d5064f3606ff019cebb9594c70127836",
+     "9890220e117c08650563065261c0f37ff2bfde0824a54d7ef11942618275c6b5",
+     "32357f8ae88cb357c180dde94e43ec0f7c37bc607391e0497a249cc56b45b465"
+    ],
+    "by_category": {
+     "Analysis": 1,
+     "Backdoor": 3,
+     "DoS": 2,
+     "Fuzzers": 2,
+     "Worms": 2
+    }
+   }
+  },
+  "random_forest|N": {
+   "c_fit": {
+    "ids": [
+     98425,
+     113276,
+     113674,
+     115471,
+     117466,
+     119462,
+     126194,
+     139470,
+     142305,
+     146925
+    ],
+    "vector_sha256": [
+     "066a252fe13c0c53e7d3483b01d3bf5ed4a4a9815dd236ed7f21d37cb9208724",
+     "8f43d6688e0b1854f276f628b687cd13736cba6c229b1ea8044edee0e41ba429",
+     "0a74e2f30a9abeb4d7b0237f9e696092ee398ef7b8114cb3e38ece40a926648b",
+     "f6ae30558426611b3e75e61590a077edaed8ee56822356573b38c4a4bcaac7c7",
+     "d3af99599b3311fb5c65d61478e9b769a8f6f962ca7d2517bc065b24baf73ce5",
+     "0d2f5acc6048234efc10afec6e6aaa67306467fbcea0452dedafda73b0312d6e",
+     "91cb01d3cabaa6520c61d436da7936cdc0ec303d77c52f7041387885365757c8",
+     "32483a9ef867efec22e09e76f166645d920070f48ff54c959a7e57347c8ca95c",
+     "3d3f2d2a86d4eb4fb1be506bea47904798f994fb70fbf4ff2dcc53d4cb09683b",
+     "d062a6f5bb1fe6310c55fe589d8181d83ee990399f96c574c48e438d0c5d5365"
+    ],
+    "by_category": {
+     "Analysis": 3,
+     "Backdoor": 1,
+     "DoS": 1,
+     "Exploits": 1,
+     "Generic": 1,
+     "Reconnaissance": 1,
+     "Shellcode": 2
+    }
+   },
+   "c_cal": {
+    "ids": [
+     98667,
+     100384,
+     101015,
+     101634,
+     103683,
+     106127,
+     108102,
+     112927,
+     121142,
+     121490,
+     122202,
+     122259,
+     122702,
+     125643,
+     128544,
+     132198,
+     140404,
+     140727,
+     148645,
+     150752
+    ],
+    "vector_sha256": [
+     "ffcd968edf443fa32b6c23c7ef6182198e62e533c8d7ce87469aac8bdeaf2be1",
+     "25dd8dc09e3a204a77fde550f1cb468f88b7f75ce8880fa69e733fcc93d1664b",
+     "0c9d360f3cfe37590534602cad53e81961bba6bc2f5f5ab76ad35d4fb88ab676",
+     "23eb61274cade3183f10b311a02dd81acc15cd47c46a1a4c1390b2fc6af259d1",
+     "4f2115222135a63df1bce8cddfcc9b6d2a8e659eeeeb0584f2908761f84ce70d",
+     "4bd96c52b13102fe1422ba6c5fd3dedde4b594b6e39f175cdc632244e3447fe1",
+     "360f1aad53ff6ed24d133fc8218741967b1f2bbdb7b0a2c2b267f6306a8d8927",
+     "1859d5a8954d925392ec7e7b6495032ab64f839a1c0787f07c7371225d90897e",
+     "30306a1d0cb638ad1afb61acbf575a597f36386499af693cf90e9ab51fda6803",
+     "d7914f70d1a18304059cfd483f93e24c6b05d78c4c365390553efb1599de53bf",
+     "d2e6da4c2068608dfef774ec0712007b7d1a9ff1d9dbde9cdd23c251aabe309c",
+     "0cd5fe6decc0e0a0b105f2764e6cf7b2ea06a9dfb9ec5dfba8f4477af875d3a0",
+     "3bc7a054f7758218d69945d001dd9e6b947137156ce881d6b85e9bc71691d73d",
+     "1190412833969ec9d2a9475e38bc58b78c8344659cfcf39755a183377ec728c7",
+     "399b88b9cb5077211d4835f0dfaded6488a93b3089547bdc9bf6ffabd0bb686c",
+     "8224c84035d20d0b2307e1d5768aecfc57eac8f898c0ee20f8ff30b17005810e",
+     "bd940f9080fa0ffa9c5f86fb73bd1918f6f17bc42b98cb32b387063ade852c6f",
+     "df4da590f026918fbdfe0528a3bcc2864835b8f536187b69932d3935c29c194e",
+     "afde14e3e5a6e4d6f3c03709f4361d35bc01c65b330b04a9b337a939ffef9854",
+     "1488246250995d2c248b9e82fb8dce06c2e94c2ba601e319246368cd5c0afbc5"
+    ],
+    "by_category": {
+     "Analysis": 2,
+     "Backdoor": 1,
+     "DoS": 2,
+     "Exploits": 3,
+     "Fuzzers": 1,
+     "Generic": 4,
+     "Reconnaissance": 3,
+     "Shellcode": 1,
+     "Worms": 3
+    }
+   },
+   "v": {
+    "ids": [
+     97939,
+     99054,
+     99598,
+     103688,
+     113751,
+     117417,
+     119759,
+     136719,
+     136823,
+     151363
+    ],
+    "vector_sha256": [
+     "e89d585414e2e19847290d659934e28a60628614d9e0c4ee0c1a3c397fbfbd08",
+     "3f8e7176f4458e12358e018b9ede6ab5fd60b685b850be250559123fbef4eaba",
+     "27fef17cbdd03d5115028e0aa2b9c63c4482553304c17b0970f0a96929bdc644",
+     "fed8bcb83aee4283d9d1b6c03275c08a501fd531922a499df2ecd95d612abffb",
+     "3d7354fc19fdd367426670dcc4dc4c70035269630693278e428a3ce6eba16c2e",
+     "e0e48f5f3b549dc8813010d969c67d7e4ca46ef10bde727fe57707035399a479",
+     "fca7a473735cbb0bb8ccbd65a24e6a1b6289081035ca96fc16f2927576495c01",
+     "89dd296a1394306e0d0eeeae7f34ee82e7ee123fdacaf506e1ddf5de77762199",
+     "522313048b9548cd55cc54b6fc42b4db350a9bdbd324601f1e12ab31360d6ab5",
+     "d8cb241fa370c2d334520fdf27e4c613e33f31bdcf8c934c7eb6060898153664"
+    ],
+    "by_category": {
+     "Analysis": 3,
+     "Backdoor": 1,
+     "Exploits": 1,
+     "Fuzzers": 1,
+     "Generic": 2,
+     "Reconnaissance": 2
+    }
+   }
+  },
+  "xgboost|A": {
+   "c_fit": {
+    "ids": [
+     47961,
+     62593,
+     63039,
+     64162,
+     68394,
+     70388,
+     79138,
+     89991,
+     92855,
+     94765
+    ],
+    "vector_sha256": [
+     "d9fb3e8f948eb016893e87f6c068d0026205a01351529ee3e3da708d771b1f99",
+     "d54ecf9bd693fa80738737ff4548dfb44e74780dfb35e6c137ccb99bc2c25a74",
+     "c6bb7a66d7f49c2c29362a628ce81be43b1d081eaf8f53fee3e5e6c22913cb79",
+     "6f542c1200acb71f9581157b28a4681a1c8c2151c44687d9f2019282486e9bbe",
+     "4c9677841ddc4eff4630cc0740cd768373a94eeb28bd39fc715ddfd90d532a19",
+     "44a41eea153297525d0bd8c31259329cf731c2d79b6ceb9d0fa249a221202e96",
+     "72acab4bd3612d773308852c8ea32edf845812ef62222834b443b69d56a5a05c",
+     "0e6e6ec7328d44429c1500d53e14b16538a440f6edace2a9d4c2ad2494c4bbd3",
+     "971de3c73c6652b5043acebd48b8cc22b19c3d5df4544a669654ba85176a5c0a",
+     "8792de7d8ac124b6115ab50689757355e1c6b42bdc5d042e54aa686edbece9db"
+    ],
+    "by_category": {
+     "Analysis": 3,
+     "Backdoor": 2,
+     "DoS": 1,
+     "Exploits": 1,
+     "Reconnaissance": 1,
+     "Shellcode": 1,
+     "Worms": 1
+    }
+   },
+   "c_cal": {
+    "ids": [
+     48031,
+     50736,
+     51431,
+     52671,
+     54061,
+     55626,
+     55925,
+     61459,
+     73755,
+     74162,
+     74804,
+     75144,
+     75910,
+     78632,
+     79403,
+     80016,
+     90987,
+     91870,
+     95880,
+     97257
+    ],
+    "vector_sha256": [
+     "d2fc996af8ce454ff0e150025dd1a14f6076b78df85f4db624e8a7b1d1bb575b",
+     "80673cbcd8fda563cbc9fff55338d67895e811c7be661223c7445dbda2513a6b",
+     "087b88cff95e06da5e6900b253ee5ee8e89f63b60762f1456789cca2785cced6",
+     "11693579bbbeebf8dbf32a6a7efcdbd4663be4d916e69e1c76e4ed25340f186a",
+     "65e9dedc498a107fc7b132ad05122e95d630ce8ca592c375d682037002ae90dc",
+     "2abc1c0dd84b6d7b0ff4bd8608a4169e00808358e71c269dc7e15a2be63b4c02",
+     "0f721667409d8fb7cef2aae32008b4048f0a3320f4a597b2281229b9d23c57fa",
+     "29b6a247585ae60d55c2722c909e56baee0d0c699e83257f6fb8d4d44531860e",
+     "458fbccc0d41327cbe53bfe87a65ca987ff1f72bfe6860779135fe851cea3547",
+     "0767deea9debda196c4e57f0b853a5acb9a470b954acfd99f65e4a4512c61228",
+     "0b81986ca5d495d8ad2aaa2ed32754d5e9135457e2b9d59fb4877296be8b9de2",
+     "9a91a42b9b7a39ebc67c4ba591074e0f329d21398fa826d3a4f2429159414a7d",
+     "2a0eac32a397a715a7f30909325602587e25094c1d84fe54350db09518dcd6a6",
+     "f458da9fdca043bcbe5da3bed56cf7f933ca2a788f155894875357880cdd739c",
+     "d982cbb3b52f4419df2eb67859ae74ed29e64dac8e8b37d16d9c08f22de0ca10",
+     "8b514fb8f48076c0266e0f7c13c66a5a5354b93e87ac3a6ba83c740498972672",
+     "326dd23e37b9fc5317e6c6e392c6989a659a0e4f67d15bbfab62d9f9be155bc6",
+     "e25678a3a838b6d18932b1f348198228f7ce409731e64946971f3dd1cdfec0e2",
+     "eec80b58c44b3b44823972e569dda9bd854445dada29dabed6000908ec9578e9",
+     "2d4add676793e77062e1061eb4054a9b664d1b6952c3673badbe9a808caac9ad"
+    ],
+    "by_category": {
+     "Backdoor": 3,
+     "DoS": 2,
+     "Exploits": 4,
+     "Fuzzers": 3,
+     "Reconnaissance": 3,
+     "Shellcode": 3,
+     "Worms": 2
+    }
+   },
+   "v": {
+    "ids": [
+     47914,
+     48043,
+     48196,
+     54863,
+     63410,
+     67699,
+     72458,
+     85710,
+     85962,
+     97468
+    ],
+    "vector_sha256": [
+     "beb7a8b118f97462c3aec8cf2b793f7e1901f433e6d1a5e480fbf0b977d5dfe0",
+     "2d5fbbf6ea4e20733942d99f87d76aeea91f795c420d8b9b11a6cdc0db49b88b",
+     "15ce9b1c57d2c20ffe47fb428358394d8292188599355ae6a1f328716f70f141",
+     "e7ccbe2077b905d397c11638a8938d6f7a60a9c73f791846be14ebe8a905e54e",
+     "37a9a2fa50eb3ab859e58ecece85fc07bf8bc0b719cada687fb4ced09b7a6e31",
+     "715fc403fa9dd5f139804664d6d5897268bd1fb59090a74a927b21cb5ea52f9f",
+     "9bb45cd314359e20e39e48ed1129a1e93909253e303ca30733d616b69ae13746",
+     "f3656e9b5d673d436f0b373e7c6445f1d5064f3606ff019cebb9594c70127836",
+     "9890220e117c08650563065261c0f37ff2bfde0824a54d7ef11942618275c6b5",
+     "32357f8ae88cb357c180dde94e43ec0f7c37bc607391e0497a249cc56b45b465"
+    ],
+    "by_category": {
+     "Analysis": 1,
+     "Backdoor": 3,
+     "DoS": 2,
+     "Fuzzers": 2,
+     "Worms": 2
+    }
+   }
+  },
+  "xgboost|N": {
+   "c_fit": {
+    "ids": [
+     98425,
+     113276,
+     113674,
+     115471,
+     117466,
+     119462,
+     126194,
+     139470,
+     142305,
+     146925
+    ],
+    "vector_sha256": [
+     "066a252fe13c0c53e7d3483b01d3bf5ed4a4a9815dd236ed7f21d37cb9208724",
+     "8f43d6688e0b1854f276f628b687cd13736cba6c229b1ea8044edee0e41ba429",
+     "0a74e2f30a9abeb4d7b0237f9e696092ee398ef7b8114cb3e38ece40a926648b",
+     "f6ae30558426611b3e75e61590a077edaed8ee56822356573b38c4a4bcaac7c7",
+     "d3af99599b3311fb5c65d61478e9b769a8f6f962ca7d2517bc065b24baf73ce5",
+     "0d2f5acc6048234efc10afec6e6aaa67306467fbcea0452dedafda73b0312d6e",
+     "91cb01d3cabaa6520c61d436da7936cdc0ec303d77c52f7041387885365757c8",
+     "32483a9ef867efec22e09e76f166645d920070f48ff54c959a7e57347c8ca95c",
+     "3d3f2d2a86d4eb4fb1be506bea47904798f994fb70fbf4ff2dcc53d4cb09683b",
+     "d062a6f5bb1fe6310c55fe589d8181d83ee990399f96c574c48e438d0c5d5365"
+    ],
+    "by_category": {
+     "Analysis": 3,
+     "Backdoor": 1,
+     "DoS": 1,
+     "Exploits": 1,
+     "Generic": 1,
+     "Reconnaissance": 1,
+     "Shellcode": 2
+    }
+   },
+   "c_cal": {
+    "ids": [
+     98667,
+     100384,
+     101015,
+     101634,
+     103683,
+     106127,
+     108102,
+     112927,
+     121142,
+     121490,
+     122202,
+     122259,
+     122702,
+     125643,
+     128544,
+     132198,
+     140404,
+     140727,
+     148645,
+     150752
+    ],
+    "vector_sha256": [
+     "ffcd968edf443fa32b6c23c7ef6182198e62e533c8d7ce87469aac8bdeaf2be1",
+     "25dd8dc09e3a204a77fde550f1cb468f88b7f75ce8880fa69e733fcc93d1664b",
+     "0c9d360f3cfe37590534602cad53e81961bba6bc2f5f5ab76ad35d4fb88ab676",
+     "23eb61274cade3183f10b311a02dd81acc15cd47c46a1a4c1390b2fc6af259d1",
+     "4f2115222135a63df1bce8cddfcc9b6d2a8e659eeeeb0584f2908761f84ce70d",
+     "4bd96c52b13102fe1422ba6c5fd3dedde4b594b6e39f175cdc632244e3447fe1",
+     "360f1aad53ff6ed24d133fc8218741967b1f2bbdb7b0a2c2b267f6306a8d8927",
+     "1859d5a8954d925392ec7e7b6495032ab64f839a1c0787f07c7371225d90897e",
+     "30306a1d0cb638ad1afb61acbf575a597f36386499af693cf90e9ab51fda6803",
+     "d7914f70d1a18304059cfd483f93e24c6b05d78c4c365390553efb1599de53bf",
+     "d2e6da4c2068608dfef774ec0712007b7d1a9ff1d9dbde9cdd23c251aabe309c",
+     "0cd5fe6decc0e0a0b105f2764e6cf7b2ea06a9dfb9ec5dfba8f4477af875d3a0",
+     "3bc7a054f7758218d69945d001dd9e6b947137156ce881d6b85e9bc71691d73d",
+     "1190412833969ec9d2a9475e38bc58b78c8344659cfcf39755a183377ec728c7",
+     "399b88b9cb5077211d4835f0dfaded6488a93b3089547bdc9bf6ffabd0bb686c",
+     "8224c84035d20d0b2307e1d5768aecfc57eac8f898c0ee20f8ff30b17005810e",
+     "bd940f9080fa0ffa9c5f86fb73bd1918f6f17bc42b98cb32b387063ade852c6f",
+     "df4da590f026918fbdfe0528a3bcc2864835b8f536187b69932d3935c29c194e",
+     "afde14e3e5a6e4d6f3c03709f4361d35bc01c65b330b04a9b337a939ffef9854",
+     "1488246250995d2c248b9e82fb8dce06c2e94c2ba601e319246368cd5c0afbc5"
+    ],
+    "by_category": {
+     "Analysis": 2,
+     "Backdoor": 1,
+     "DoS": 2,
+     "Exploits": 3,
+     "Fuzzers": 1,
+     "Generic": 4,
+     "Reconnaissance": 3,
+     "Shellcode": 1,
+     "Worms": 3
+    }
+   },
+   "v": {
+    "ids": [
+     97939,
+     99054,
+     99598,
+     103688,
+     113751,
+     117417,
+     119759,
+     136719,
+     136823,
+     151363
+    ],
+    "vector_sha256": [
+     "e89d585414e2e19847290d659934e28a60628614d9e0c4ee0c1a3c397fbfbd08",
+     "3f8e7176f4458e12358e018b9ede6ab5fd60b685b850be250559123fbef4eaba",
+     "27fef17cbdd03d5115028e0aa2b9c63c4482553304c17b0970f0a96929bdc644",
+     "fed8bcb83aee4283d9d1b6c03275c08a501fd531922a499df2ecd95d612abffb",
+     "3d7354fc19fdd367426670dcc4dc4c70035269630693278e428a3ce6eba16c2e",
+     "e0e48f5f3b549dc8813010d969c67d7e4ca46ef10bde727fe57707035399a479",
+     "fca7a473735cbb0bb8ccbd65a24e6a1b6289081035ca96fc16f2927576495c01",
+     "89dd296a1394306e0d0eeeae7f34ee82e7ee123fdacaf506e1ddf5de77762199",
+     "522313048b9548cd55cc54b6fc42b4db350a9bdbd324601f1e12ab31360d6ab5",
+     "d8cb241fa370c2d334520fdf27e4c613e33f31bdcf8c934c7eb6060898153664"
+    ],
+    "by_category": {
+     "Analysis": 3,
+     "Backdoor": 1,
+     "Exploits": 1,
+     "Fuzzers": 1,
+     "Generic": 2,
+     "Reconnaissance": 2
+    }
+   }
+  },
+  "mlp|A": {
+   "c_fit": {
+    "ids": [
+     47961,
+     62593,
+     63039,
+     64162,
+     68394,
+     70388,
+     79138,
+     89991,
+     92855,
+     94765
+    ],
+    "vector_sha256": [
+     "d9fb3e8f948eb016893e87f6c068d0026205a01351529ee3e3da708d771b1f99",
+     "d54ecf9bd693fa80738737ff4548dfb44e74780dfb35e6c137ccb99bc2c25a74",
+     "c6bb7a66d7f49c2c29362a628ce81be43b1d081eaf8f53fee3e5e6c22913cb79",
+     "6f542c1200acb71f9581157b28a4681a1c8c2151c44687d9f2019282486e9bbe",
+     "4c9677841ddc4eff4630cc0740cd768373a94eeb28bd39fc715ddfd90d532a19",
+     "44a41eea153297525d0bd8c31259329cf731c2d79b6ceb9d0fa249a221202e96",
+     "72acab4bd3612d773308852c8ea32edf845812ef62222834b443b69d56a5a05c",
+     "0e6e6ec7328d44429c1500d53e14b16538a440f6edace2a9d4c2ad2494c4bbd3",
+     "971de3c73c6652b5043acebd48b8cc22b19c3d5df4544a669654ba85176a5c0a",
+     "8792de7d8ac124b6115ab50689757355e1c6b42bdc5d042e54aa686edbece9db"
+    ],
+    "by_category": {
+     "Analysis": 3,
+     "Backdoor": 2,
+     "DoS": 1,
+     "Exploits": 1,
+     "Reconnaissance": 1,
+     "Shellcode": 1,
+     "Worms": 1
+    }
+   },
+   "c_cal": {
+    "ids": [
+     48031,
+     50736,
+     51431,
+     52671,
+     54061,
+     55626,
+     55925,
+     61459,
+     73755,
+     74162,
+     74804,
+     75144,
+     75910,
+     78632,
+     79403,
+     80016,
+     90987,
+     91870,
+     95880,
+     97257
+    ],
+    "vector_sha256": [
+     "d2fc996af8ce454ff0e150025dd1a14f6076b78df85f4db624e8a7b1d1bb575b",
+     "80673cbcd8fda563cbc9fff55338d67895e811c7be661223c7445dbda2513a6b",
+     "087b88cff95e06da5e6900b253ee5ee8e89f63b60762f1456789cca2785cced6",
+     "11693579bbbeebf8dbf32a6a7efcdbd4663be4d916e69e1c76e4ed25340f186a",
+     "65e9dedc498a107fc7b132ad05122e95d630ce8ca592c375d682037002ae90dc",
+     "2abc1c0dd84b6d7b0ff4bd8608a4169e00808358e71c269dc7e15a2be63b4c02",
+     "0f721667409d8fb7cef2aae32008b4048f0a3320f4a597b2281229b9d23c57fa",
+     "29b6a247585ae60d55c2722c909e56baee0d0c699e83257f6fb8d4d44531860e",
+     "458fbccc0d41327cbe53bfe87a65ca987ff1f72bfe6860779135fe851cea3547",
+     "0767deea9debda196c4e57f0b853a5acb9a470b954acfd99f65e4a4512c61228",
+     "0b81986ca5d495d8ad2aaa2ed32754d5e9135457e2b9d59fb4877296be8b9de2",
+     "9a91a42b9b7a39ebc67c4ba591074e0f329d21398fa826d3a4f2429159414a7d",
+     "2a0eac32a397a715a7f30909325602587e25094c1d84fe54350db09518dcd6a6",
+     "f458da9fdca043bcbe5da3bed56cf7f933ca2a788f155894875357880cdd739c",
+     "d982cbb3b52f4419df2eb67859ae74ed29e64dac8e8b37d16d9c08f22de0ca10",
+     "8b514fb8f48076c0266e0f7c13c66a5a5354b93e87ac3a6ba83c740498972672",
+     "326dd23e37b9fc5317e6c6e392c6989a659a0e4f67d15bbfab62d9f9be155bc6",
+     "e25678a3a838b6d18932b1f348198228f7ce409731e64946971f3dd1cdfec0e2",
+     "eec80b58c44b3b44823972e569dda9bd854445dada29dabed6000908ec9578e9",
+     "2d4add676793e77062e1061eb4054a9b664d1b6952c3673badbe9a808caac9ad"
+    ],
+    "by_category": {
+     "Backdoor": 3,
+     "DoS": 2,
+     "Exploits": 4,
+     "Fuzzers": 3,
+     "Reconnaissance": 3,
+     "Shellcode": 3,
+     "Worms": 2
+    }
+   },
+   "v": {
+    "ids": [
+     47914,
+     48043,
+     48196,
+     54863,
+     63410,
+     67699,
+     72458,
+     85710,
+     85962,
+     97468
+    ],
+    "vector_sha256": [
+     "beb7a8b118f97462c3aec8cf2b793f7e1901f433e6d1a5e480fbf0b977d5dfe0",
+     "2d5fbbf6ea4e20733942d99f87d76aeea91f795c420d8b9b11a6cdc0db49b88b",
+     "15ce9b1c57d2c20ffe47fb428358394d8292188599355ae6a1f328716f70f141",
+     "e7ccbe2077b905d397c11638a8938d6f7a60a9c73f791846be14ebe8a905e54e",
+     "37a9a2fa50eb3ab859e58ecece85fc07bf8bc0b719cada687fb4ced09b7a6e31",
+     "715fc403fa9dd5f139804664d6d5897268bd1fb59090a74a927b21cb5ea52f9f",
+     "9bb45cd314359e20e39e48ed1129a1e93909253e303ca30733d616b69ae13746",
+     "f3656e9b5d673d436f0b373e7c6445f1d5064f3606ff019cebb9594c70127836",
+     "9890220e117c08650563065261c0f37ff2bfde0824a54d7ef11942618275c6b5",
+     "32357f8ae88cb357c180dde94e43ec0f7c37bc607391e0497a249cc56b45b465"
+    ],
+    "by_category": {
+     "Analysis": 1,
+     "Backdoor": 3,
+     "DoS": 2,
+     "Fuzzers": 2,
+     "Worms": 2
+    }
+   }
+  },
+  "mlp|N": {
+   "c_fit": {
+    "ids": [
+     98425,
+     113276,
+     113674,
+     115471,
+     117466,
+     119462,
+     126194,
+     139470,
+     142305,
+     146925
+    ],
+    "vector_sha256": [
+     "066a252fe13c0c53e7d3483b01d3bf5ed4a4a9815dd236ed7f21d37cb9208724",
+     "8f43d6688e0b1854f276f628b687cd13736cba6c229b1ea8044edee0e41ba429",
+     "0a74e2f30a9abeb4d7b0237f9e696092ee398ef7b8114cb3e38ece40a926648b",
+     "f6ae30558426611b3e75e61590a077edaed8ee56822356573b38c4a4bcaac7c7",
+     "d3af99599b3311fb5c65d61478e9b769a8f6f962ca7d2517bc065b24baf73ce5",
+     "0d2f5acc6048234efc10afec6e6aaa67306467fbcea0452dedafda73b0312d6e",
+     "91cb01d3cabaa6520c61d436da7936cdc0ec303d77c52f7041387885365757c8",
+     "32483a9ef867efec22e09e76f166645d920070f48ff54c959a7e57347c8ca95c",
+     "3d3f2d2a86d4eb4fb1be506bea47904798f994fb70fbf4ff2dcc53d4cb09683b",
+     "d062a6f5bb1fe6310c55fe589d8181d83ee990399f96c574c48e438d0c5d5365"
+    ],
+    "by_category": {
+     "Analysis": 3,
+     "Backdoor": 1,
+     "DoS": 1,
+     "Exploits": 1,
+     "Generic": 1,
+     "Reconnaissance": 1,
+     "Shellcode": 2
+    }
+   },
+   "c_cal": {
+    "ids": [
+     98667,
+     100384,
+     101015,
+     101634,
+     103683,
+     106127,
+     108102,
+     112927,
+     121142,
+     121490,
+     122202,
+     122259,
+     122702,
+     125643,
+     128544,
+     132198,
+     140404,
+     140727,
+     148645,
+     150752
+    ],
+    "vector_sha256": [
+     "ffcd968edf443fa32b6c23c7ef6182198e62e533c8d7ce87469aac8bdeaf2be1",
+     "25dd8dc09e3a204a77fde550f1cb468f88b7f75ce8880fa69e733fcc93d1664b",
+     "0c9d360f3cfe37590534602cad53e81961bba6bc2f5f5ab76ad35d4fb88ab676",
+     "23eb61274cade3183f10b311a02dd81acc15cd47c46a1a4c1390b2fc6af259d1",
+     "4f2115222135a63df1bce8cddfcc9b6d2a8e659eeeeb0584f2908761f84ce70d",
+     "4bd96c52b13102fe1422ba6c5fd3dedde4b594b6e39f175cdc632244e3447fe1",
+     "360f1aad53ff6ed24d133fc8218741967b1f2bbdb7b0a2c2b267f6306a8d8927",
+     "1859d5a8954d925392ec7e7b6495032ab64f839a1c0787f07c7371225d90897e",
+     "30306a1d0cb638ad1afb61acbf575a597f36386499af693cf90e9ab51fda6803",
+     "d7914f70d1a18304059cfd483f93e24c6b05d78c4c365390553efb1599de53bf",
+     "d2e6da4c2068608dfef774ec0712007b7d1a9ff1d9dbde9cdd23c251aabe309c",
+     "0cd5fe6decc0e0a0b105f2764e6cf7b2ea06a9dfb9ec5dfba8f4477af875d3a0",
+     "3bc7a054f7758218d69945d001dd9e6b947137156ce881d6b85e9bc71691d73d",
+     "1190412833969ec9d2a9475e38bc58b78c8344659cfcf39755a183377ec728c7",
+     "399b88b9cb5077211d4835f0dfaded6488a93b3089547bdc9bf6ffabd0bb686c",
+     "8224c84035d20d0b2307e1d5768aecfc57eac8f898c0ee20f8ff30b17005810e",
+     "bd940f9080fa0ffa9c5f86fb73bd1918f6f17bc42b98cb32b387063ade852c6f",
+     "df4da590f026918fbdfe0528a3bcc2864835b8f536187b69932d3935c29c194e",
+     "afde14e3e5a6e4d6f3c03709f4361d35bc01c65b330b04a9b337a939ffef9854",
+     "1488246250995d2c248b9e82fb8dce06c2e94c2ba601e319246368cd5c0afbc5"
+    ],
+    "by_category": {
+     "Analysis": 2,
+     "Backdoor": 1,
+     "DoS": 2,
+     "Exploits": 3,
+     "Fuzzers": 1,
+     "Generic": 4,
+     "Reconnaissance": 3,
+     "Shellcode": 1,
+     "Worms": 3
+    }
+   },
+   "v": {
+    "ids": [
+     97939,
+     99054,
+     99598,
+     103688,
+     113751,
+     117417,
+     119759,
+     136719,
+     136823,
+     151363
+    ],
+    "vector_sha256": [
+     "e89d585414e2e19847290d659934e28a60628614d9e0c4ee0c1a3c397fbfbd08",
+     "3f8e7176f4458e12358e018b9ede6ab5fd60b685b850be250559123fbef4eaba",
+     "27fef17cbdd03d5115028e0aa2b9c63c4482553304c17b0970f0a96929bdc644",
+     "fed8bcb83aee4283d9d1b6c03275c08a501fd531922a499df2ecd95d612abffb",
+     "3d7354fc19fdd367426670dcc4dc4c70035269630693278e428a3ce6eba16c2e",
+     "e0e48f5f3b549dc8813010d969c67d7e4ca46ef10bde727fe57707035399a479",
+     "fca7a473735cbb0bb8ccbd65a24e6a1b6289081035ca96fc16f2927576495c01",
+     "89dd296a1394306e0d0eeeae7f34ee82e7ee123fdacaf506e1ddf5de77762199",
+     "522313048b9548cd55cc54b6fc42b4db350a9bdbd324601f1e12ab31360d6ab5",
+     "d8cb241fa370c2d334520fdf27e4c613e33f31bdcf8c934c7eb6060898153664"
+    ],
+    "by_category": {
+     "Analysis": 3,
+     "Backdoor": 1,
+     "Exploits": 1,
+     "Fuzzers": 1,
+     "Generic": 2,
+     "Reconnaissance": 2
+    }
+   }
+  }
+ },
+ "official_test_used": false,
+ "scores_computed": 0
+}

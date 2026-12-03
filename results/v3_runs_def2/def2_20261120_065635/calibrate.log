@@ -1,0 +1,55 @@
+START 2026-11-20T00:59:50.619468 <repo>\.venv\Scripts\python.exe -u experiments\run_guarded.py experiments\unsw_v3_def2.py --phase calibrate --run results\v3_runs_def2\def2_20261120_065635
+official-test guard active (identity lock: True)
+{
+ "random_forest": [
+  {
+   "A": {
+    "n": 199,
+    "k": 196,
+    "tau": 0.99
+   },
+   "N": {
+    "n": 199,
+    "k": 196,
+    "tau": 0.995
+   },
+   "deployed_tau": 0.995
+  },
+  []
+ ],
+ "xgboost": [
+  {
+   "A": {
+    "n": 199,
+    "k": 196,
+    "tau": 1.0054945054945055
+   },
+   "N": {
+    "n": 199,
+    "k": 196,
+    "tau": 1.0158730158730158
+   },
+   "deployed_tau": 1.0158730158730158
+  },
+  []
+ ],
+ "mlp": [
+  {
+   "A": {
+    "n": 199,
+    "k": 196,
+    "tau": 0.985
+   },
+   "N": {
+    "n": 199,
+    "k": 196,
+    "tau": 0.995
+   },
+   "deployed_tau": 0.995
+  },
+  []
+ ]
+}
+{"random_forest": {"screenings": 598, "seconds": 859.9, "seconds_per_screening": 1.438}, "xgboost": {"screenings": 598, "seconds": 330.2, "seconds_per_screening": 0.552}, "mlp": {"screenings": 598, "seconds": 162.8, "seconds_per_screening": 0.272}}
+
+EXIT=0 END 2026-11-20T01:23:07.340596

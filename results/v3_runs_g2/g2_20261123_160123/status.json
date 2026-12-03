@@ -1,0 +1,12 @@
+{
+  "confirmed_candidates": 148,
+  "d8_candidates": 348,
+  "heldout_cache_entries": 16555,
+  "heldout_seconds": 4013.4,
+  "model_sha256_after_run": "abda2ca069cc6c9e1d6ce90f9bf5d2ee8e2e8f9374a7840c7c7c6bbf4d4ed757",
+  "objective_not_reproduced": 0,
+  "official_test_used": false,
+  "state": "complete",
+  "tasks": 540,
+  "unique_candidates": 2130
+}

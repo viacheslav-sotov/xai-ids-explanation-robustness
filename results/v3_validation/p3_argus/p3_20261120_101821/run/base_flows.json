@@ -1,0 +1,242 @@
+[
+ {
+  "proto": "tcp",
+  "spkts": 10,
+  "payload": "small",
+  "payload_bytes": 100,
+  "timing": "regular",
+  "ttl": 254,
+  "index": 0,
+  "data_pkts": 6
+ },
+ {
+  "proto": "tcp",
+  "spkts": 10,
+  "payload": "small",
+  "payload_bytes": 100,
+  "timing": "jittered",
+  "ttl": 62,
+  "index": 1,
+  "data_pkts": 6
+ },
+ {
+  "proto": "tcp",
+  "spkts": 10,
+  "payload": "large",
+  "payload_bytes": 1000,
+  "timing": "regular",
+  "ttl": 62,
+  "index": 2,
+  "data_pkts": 6
+ },
+ {
+  "proto": "tcp",
+  "spkts": 10,
+  "payload": "large",
+  "payload_bytes": 1000,
+  "timing": "jittered",
+  "ttl": 254,
+  "index": 3,
+  "data_pkts": 6
+ },
+ {
+  "proto": "udp",
+  "spkts": 10,
+  "payload": "small",
+  "payload_bytes": 100,
+  "timing": "regular",
+  "ttl": 62,
+  "index": 4,
+  "data_pkts": 10
+ },
+ {
+  "proto": "udp",
+  "spkts": 10,
+  "payload": "small",
+  "payload_bytes": 100,
+  "timing": "jittered",
+  "ttl": 254,
+  "index": 5,
+  "data_pkts": 10
+ },
+ {
+  "proto": "udp",
+  "spkts": 10,
+  "payload": "large",
+  "payload_bytes": 1000,
+  "timing": "regular",
+  "ttl": 254,
+  "index": 6,
+  "data_pkts": 10
+ },
+ {
+  "proto": "udp",
+  "spkts": 10,
+  "payload": "large",
+  "payload_bytes": 1000,
+  "timing": "jittered",
+  "ttl": 62,
+  "index": 7,
+  "data_pkts": 10
+ },
+ {
+  "proto": "tcp",
+  "spkts": 20,
+  "payload": "small",
+  "payload_bytes": 100,
+  "timing": "regular",
+  "ttl": 254,
+  "index": 8,
+  "data_pkts": 16
+ },
+ {
+  "proto": "tcp",
+  "spkts": 20,
+  "payload": "small",
+  "payload_bytes": 100,
+  "timing": "jittered",
+  "ttl": 62,
+  "index": 9,
+  "data_pkts": 16
+ },
+ {
+  "proto": "tcp",
+  "spkts": 20,
+  "payload": "large",
+  "payload_bytes": 1000,
+  "timing": "regular",
+  "ttl": 62,
+  "index": 10,
+  "data_pkts": 16
+ },
+ {
+  "proto": "tcp",
+  "spkts": 20,
+  "payload": "large",
+  "payload_bytes": 1000,
+  "timing": "jittered",
+  "ttl": 254,
+  "index": 11,
+  "data_pkts": 16
+ },
+ {
+  "proto": "udp",
+  "spkts": 20,
+  "payload": "small",
+  "payload_bytes": 100,
+  "timing": "regular",
+  "ttl": 62,
+  "index": 12,
+  "data_pkts": 20
+ },
+ {
+  "proto": "udp",
+  "spkts": 20,
+  "payload": "small",
+  "payload_bytes": 100,
+  "timing": "jittered",
+  "ttl": 254,
+  "index": 13,
+  "data_pkts": 20
+ },
+ {
+  "proto": "udp",
+  "spkts": 20,
+  "payload": "large",
+  "payload_bytes": 1000,
+  "timing": "regular",
+  "ttl": 254,
+  "index": 14,
+  "data_pkts": 20
+ },
+ {
+  "proto": "udp",
+  "spkts": 20,
+  "payload": "large",
+  "payload_bytes": 1000,
+  "timing": "jittered",
+  "ttl": 62,
+  "index": 15,
+  "data_pkts": 20
+ },
+ {
+  "proto": "tcp",
+  "spkts": 40,
+  "payload": "small",
+  "payload_bytes": 100,
+  "timing": "regular",
+  "ttl": 254,
+  "index": 16,
+  "data_pkts": 36
+ },
+ {
+  "proto": "tcp",
+  "spkts": 40,
+  "payload": "small",
+  "payload_bytes": 100,
+  "timing": "jittered",
+  "ttl": 62,
+  "index": 17,
+  "data_pkts": 36
+ },
+ {
+  "proto": "tcp",
+  "spkts": 40,
+  "payload": "large",
+  "payload_bytes": 1000,
+  "timing": "regular",
+  "ttl": 62,
+  "index": 18,
+  "data_pkts": 36
+ },
+ {
+  "proto": "tcp",
+  "spkts": 40,
+  "payload": "large",
+  "payload_bytes": 1000,
+  "timing": "jittered",
+  "ttl": 254,
+  "index": 19,
+  "data_pkts": 36
+ },
+ {
+  "proto": "udp",
+  "spkts": 40,
+  "payload": "small",
+  "payload_bytes": 100,
+  "timing": "regular",
+  "ttl": 62,
+  "index": 20,
+  "data_pkts": 40
+ },
+ {
+  "proto": "udp",
+  "spkts": 40,
+  "payload": "small",
+  "payload_bytes": 100,
+  "timing": "jittered",
+  "ttl": 254,
+  "index": 21,
+  "data_pkts": 40
+ },
+ {
+  "proto": "udp",
+  "spkts": 40,
+  "payload": "large",
+  "payload_bytes": 1000,
+  "timing": "regular",
+  "ttl": 254,
+  "index": 22,
+  "data_pkts": 40
+ },
+ {
+  "proto": "udp",
+  "spkts": 40,
+  "payload": "large",
+  "payload_bytes": 1000,
+  "timing": "jittered",
+  "ttl": 62,
+  "index": 23,
+  "data_pkts": 40
+ }
+]

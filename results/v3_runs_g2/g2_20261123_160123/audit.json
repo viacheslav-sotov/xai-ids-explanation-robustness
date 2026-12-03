@@ -1,0 +1,28 @@
+{
+ "run": "g2_20261123_160123",
+ "checks": {
+  "B1_pins_and_g4_unchanged": true,
+  "B2_tasks": 540,
+  "B2_accounting_errors": 0,
+  "B3_checkpoint_mismatches": 0,
+  "B4_policy_violations": 0,
+  "B5_random_evaluations_compared_with_g4": 26730,
+  "B5_stream_mismatches": 0,
+  "B5_prefix_attempt_limit_violations": 0,
+  "B6_objective_samples": 60,
+  "B6_max_abs_diff": 2.7755575615628914e-17,
+  "B7_candidates": 2130,
+  "B7_d8_mismatches": 0,
+  "B7_confirmed_mismatches": 0,
+  "B8_flows_compared": 27,
+  "B8_band_mismatches": 0,
+  "B9_mismatches": 0,
+  "B9_g4_flows_at_100": {
+   "shuffled_greedy": 10,
+   "random_control": 9,
+   "either": 12
+  },
+  "B9_g4_matches_g4_report_10_9_12": true
+ },
+ "ok": true
+}

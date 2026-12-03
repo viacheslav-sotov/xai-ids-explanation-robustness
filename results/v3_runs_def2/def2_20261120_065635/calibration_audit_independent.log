@@ -1,0 +1,212 @@
+START 2026-11-20T01:27:50.256562 <repo>\.venv\Scripts\python.exe -u experiments\run_guarded.py <local-helpers>\def2_cal_audit.py <repo> <repo>\results\v3_runs_def2\def2_20261120_065635
+official-test guard active (identity lock: True)
+{
+ "thresholds_sha_match": true,
+ "thresholds_sha256": "5e40bd7381f0e51e67369d40530fd17456fc9f5dff18dd34a08192c79982d11c",
+ "parts_sha_match": true,
+ "runner_consistent": true,
+ "alpha_delta_rule": [
+  0.05,
+  0.025,
+  "PAC order statistic per stratum; tau = max(tau_A, tau_N); flag if T > tau"
+ ],
+ "resumed_from_checkpoint": [],
+ "preflight_sets": 18,
+ "models": {
+  "random_forest": {
+   "checks": {
+    "checkpoint_sha_match": true,
+    "checkpoint_identity": true,
+    "checkpoint_scores_equal_thresholds_json": true,
+    "columns_ok": true,
+    "fit_ids_ok": true,
+    "cal_ids_ok": true,
+    "scores_in_unit_range": true,
+    "k_196": true,
+    "tau_recomputed_equal": true,
+    "deployed_is_max": true,
+    "degenerate_recomputed_equal": true,
+    "fit_sorted_equal": true,
+    "shap_unreliable_rows_zero": true,
+    "spot_rescore_identical": true
+   },
+   "thresholds": {
+    "A": {
+     "n": 199,
+     "k": 196,
+     "tau": 0.99
+    },
+    "N": {
+     "n": 199,
+     "k": 196,
+     "tau": 0.995
+    },
+    "deployed_tau": 0.995
+   },
+   "degenerate": [],
+   "max_shap_gap": 0.007499991229850567,
+   "cal_rows_above_tau": {
+    "A": 1,
+    "N": 1
+   },
+   "cal_rows_above_own_tau": {
+    "A": 2,
+    "N": 1
+   },
+   "score_means": {
+    "fit": {
+     "S1a": 0.1354,
+     "S1b": 0.0834,
+     "S2a": 0.467,
+     "S2b": 0.2375
+    },
+    "A": {
+     "S1a": 0.1324,
+     "S1b": 0.0798,
+     "S2a": 0.4097,
+     "S2b": 0.214
+    },
+    "N": {
+     "S1a": 0.1297,
+     "S1b": 0.0859,
+     "S2a": 0.5162,
+     "S2b": 0.2681
+    }
+   },
+   "timing": {
+    "screenings": 598,
+    "seconds": 859.9,
+    "seconds_per_screening": 1.438
+   }
+  },
+  "xgboost": {
+   "checks": {
+    "checkpoint_sha_match": true,
+    "checkpoint_identity": true,
+    "checkpoint_scores_equal_thresholds_json": true,
+    "columns_ok": true,
+    "fit_ids_ok": true,
+    "cal_ids_ok": true,
+    "scores_in_unit_range": true,
+    "k_196": true,
+    "tau_recomputed_equal": true,
+    "deployed_is_max": true,
+    "degenerate_recomputed_equal": true,
+    "fit_sorted_equal": true,
+    "shap_unreliable_rows_zero": true,
+    "spot_rescore_identical": true
+   },
+   "thresholds": {
+    "A": {
+     "n": 199,
+     "k": 196,
+     "tau": 1.0054945054945055
+    },
+    "N": {
+     "n": 199,
+     "k": 196,
+     "tau": 1.0158730158730158
+    },
+    "deployed_tau": 1.0158730158730158
+   },
+   "degenerate": [],
+   "max_shap_gap": 1.1954930743129921e-05,
+   "cal_rows_above_tau": {
+    "A": 1,
+    "N": 3
+   },
+   "cal_rows_above_own_tau": {
+    "A": 3,
+    "N": 3
+   },
+   "score_means": {
+    "fit": {
+     "S1a": 0.3591,
+     "S1b": 0.1929,
+     "S2a": 0.6325,
+     "S2b": 0.286
+    },
+    "A": {
+     "S1a": 0.3673,
+     "S1b": 0.1927,
+     "S2a": 0.6197,
+     "S2b": 0.2824
+    },
+    "N": {
+     "S1a": 0.3642,
+     "S1b": 0.1985,
+     "S2a": 0.6318,
+     "S2b": 0.2884
+    }
+   },
+   "timing": {
+    "screenings": 598,
+    "seconds": 330.2,
+    "seconds_per_screening": 0.552
+   }
+  },
+  "mlp": {
+   "checks": {
+    "checkpoint_sha_match": true,
+    "checkpoint_identity": true,
+    "checkpoint_scores_equal_thresholds_json": true,
+    "columns_ok": true,
+    "fit_ids_ok": true,
+    "cal_ids_ok": true,
+    "scores_in_unit_range": true,
+    "k_196": true,
+    "tau_recomputed_equal": true,
+    "deployed_is_max": true,
+    "degenerate_recomputed_equal": true,
+    "fit_sorted_equal": true,
+    "shap_unreliable_rows_zero": true,
+    "spot_rescore_identical": true
+   },
+   "thresholds": {
+    "A": {
+     "n": 199,
+     "k": 196,
+     "tau": 0.985
+    },
+    "N": {
+     "n": 199,
+     "k": 196,
+     "tau": 0.995
+    },
+    "deployed_tau": 0.995
+   },
+   "degenerate": [],
+   "max_shap_gap": null,
+   "cal_rows_above_tau": {
+    "A": 1,
+    "N": 2
+   },
+   "cal_rows_above_own_tau": {
+    "A": 3,
+    "N": 2
+   },
+   "score_means": {
+    "fit": {
+     "S1a": 0.2103,
+     "S1b": 0.0785
+    },
+    "A": {
+     "S1a": 0.2012,
+     "S1b": 0.0767
+    },
+    "N": {
+     "S1a": 0.2161,
+     "S1b": 0.0837
+    }
+   },
+   "timing": {
+    "screenings": 598,
+    "seconds": 162.8,
+    "seconds_per_screening": 0.272
+   }
+  }
+ },
+ "all_checks_pass": true
+}
+
+EXIT=0 END 2026-11-20T01:28:43.052427

@@ -1,0 +1,24 @@
+official-test guard active (identity lock: True)
+Traceback (most recent call last):
+  File "<repo>\experiments\run_guarded.py", line 26, in <module>
+    runpy.run_path(str(script), run_name="__main__")
+  File "<frozen runpy>", line 286, in run_path
+  File "<frozen runpy>", line 98, in _run_module_code
+  File "<frozen runpy>", line 88, in _run_code
+  File "<repo>\experiments\unsw_v3_def2.py", line 461, in <module>
+    main()
+  File "<repo>\experiments\unsw_v3_def2.py", line 453, in main
+    phase_calibrate(Path(a.run), alpha=ALPHA)
+  File "<repo>\experiments\unsw_v3_def2.py", line 341, in phase_calibrate
+    cal = {k.split("|")[1]: screen(m, model, lime, codec, tex, kind, Xall.loc[parts["parts"][k]["c_cal"]["ids"]]) for k in keys}
+                            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<repo>\experiments\unsw_v3_def2.py", line 231, in screen
+    w = [vx.lime_weights(lime, codec, model.pipeline, row, s) for s in SCREEN_SEEDS]
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<repo>\src\unsw\v3_explain.py", line 121, in lime_weights
+    data_row=codec.encode(row.to_frame().T)[0], predict_fn=make_predict_fn(pipeline, codec, row),
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<repo>\src\unsw\v3_explain.py", line 76, in encode
+    raise ValueError(f"{c} contains a value not seen in training")
+ValueError: proto contains a value not seen in training
+EXIT=0  

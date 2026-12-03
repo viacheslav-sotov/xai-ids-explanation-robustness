@@ -1,0 +1,16 @@
+START 2026-11-23T13:38:06.200832 <repo>\.venv\Scripts\python.exe experiments\run_guarded.py experiments\unsw_v3_g2.py --heldout <repo>\results\v3_runs_g2\g2_20261123_160123
+official-test guard active (identity lock: True)
+{
+ "state": "complete",
+ "tasks": 540,
+ "unique_candidates": 2130,
+ "d8_candidates": 348,
+ "confirmed_candidates": 148,
+ "objective_not_reproduced": 0,
+ "heldout_cache_entries": 16555,
+ "heldout_seconds": 4013.4,
+ "model_sha256_after_run": "abda2ca069cc6c9e1d6ce90f9bf5d2ee8e2e8f9374a7840c7c7c6bbf4d4ed757",
+ "official_test_used": false
+}
+
+EXIT=0 END 2026-11-23T14:45:32.932381

@@ -1,0 +1,96 @@
+{
+ "run": "results/v3_runs_g4/g4v3_secondary_20261119_182220",
+ "state": "complete",
+ "A1": {
+  "planned": 1620,
+  "files": 1620,
+  "extra": 0,
+  "rule_d": 0,
+  "failed_files": 0
+ },
+ "A2": {
+  "accounting_broken": 0,
+  "checkpoints_not_reproduced": 0
+ },
+ "A3": {
+  "search_calls_total": 162000,
+  "fresh_search_explanations": 162000,
+  "planned_max": 162000
+ },
+ "A4": {
+  "lines": 20248,
+  "dropped": 0,
+  "duplicate_keys": 0,
+  "sha256": "d176567cbbbd390cb253a10bc3b88dbb1415422f31b06561d5637d6ed67ae5ac"
+ },
+ "A5": {
+  "identity_differs_on": [],
+  "models_unchanged": true,
+  "official_test_used": false
+ },
+ "A6": {
+  "unique_candidates": {
+   "random_forest_no_ttl39": 1357,
+   "xgboost_no_ttl39": 1291,
+   "mlp_no_ttl39": 1303
+  },
+  "uid_not_rebuilt": 0,
+  "illegal_or_benign": 0,
+  "changes_outside_editable_set": 0,
+  "editable_features": {
+   "random_forest_no_ttl39": 32,
+   "xgboost_no_ttl39": 32,
+   "mlp_no_ttl39": 32
+  }
+ },
+ "A7": {
+  "per_variant": {
+   "random_forest_no_ttl39": {
+    "candidates_recomputed": 50,
+    "d8_in_set": 0,
+    "metric_mismatches": 0,
+    "max_abs_difference": 0.0,
+    "flag_mismatches": 0,
+    "d8_fresh": 0,
+    "d8_d14_fresh": 0
+   },
+   "xgboost_no_ttl39": {
+    "candidates_recomputed": 50,
+    "d8_in_set": 0,
+    "metric_mismatches": 0,
+    "max_abs_difference": 0.0,
+    "flag_mismatches": 0,
+    "d8_fresh": 0,
+    "d8_d14_fresh": 0
+   },
+   "mlp_no_ttl39": {
+    "candidates_recomputed": 64,
+    "d8_in_set": 16,
+    "metric_mismatches": 0,
+    "max_abs_difference": 0.0,
+    "flag_mismatches": 0,
+    "d8_fresh": 16,
+    "d8_d14_fresh": 0
+   }
+  },
+  "fresh_explanations": 1253,
+  "bit_identical": 1253,
+  "not_in_run_cache": 0,
+  "differ": 0
+ },
+ "A8": {
+  "random_forest_no_ttl39": {
+   "candidates": 50,
+   "mismatches": 0,
+   "max_abs_difference": 0.0
+  },
+  "xgboost_no_ttl39": {
+   "candidates": 50,
+   "mismatches": 0,
+   "max_abs_difference": 0.0
+  }
+ },
+ "problems": [],
+ "ok": true,
+ "audit_seconds": 274.0
+}

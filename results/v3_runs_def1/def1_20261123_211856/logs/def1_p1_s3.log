@@ -1,0 +1,10 @@
+START 2026-11-23T15:19:01.696642 .venv\Scripts\python.exe experiments/run_guarded.py experiments/unsw_def1.py --phase1 results\v3_runs_def1\def1_20261123_211856 --shard 3 --of 5
+official-test guard active (identity lock: True)
+[shard 3/5] 100/592 954s
+[shard 3/5] 200/592 1878s
+[shard 3/5] 300/592 2789s
+[shard 3/5] 400/592 3704s
+[shard 3/5] 500/592 4616s
+{'shard': 3, 'vectors': 592, 'new_lime_calls': 14900, 'median_seconds_per_lime': 0.36227724999480415, 'seconds': 5451.7}
+
+EXIT=0 END 2026-11-23T16:50:30.841835

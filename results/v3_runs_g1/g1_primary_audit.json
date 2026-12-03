@@ -1,0 +1,126 @@
+{
+ "tasks": 8262,
+ "searched_tasks": 8262,
+ "problems": [],
+ "heldout": {
+  "heldout_mlp_full42.csv.gz": {
+   "checkpoint_bests": 5022,
+   "objective_reproduced": 5022,
+   "max_score_gap": 0.0,
+   "exceeds_heldout_both": 0,
+   "lime_success": 0
+  },
+  "heldout_random_forest_full42.csv.gz": {
+   "checkpoint_bests": 5022,
+   "objective_reproduced": 5022,
+   "max_score_gap": 0.0,
+   "exceeds_heldout_both": 0,
+   "lime_success": 0
+  },
+  "heldout_xgboost_full42.csv.gz": {
+   "checkpoint_bests": 5022,
+   "objective_reproduced": 5022,
+   "max_score_gap": 0.0,
+   "exceeds_heldout_both": 0,
+   "lime_success": 0
+  }
+ },
+ "by_method": [
+  {
+   "budget": "A",
+   "method": "canonical",
+   "tasks": 81,
+   "charged_mean": 14.9506,
+   "charged_max": 28,
+   "fresh": 0,
+   "cached": 1211,
+   "stopped_early": 81,
+   "coverage_mean": 0.6671,
+   "best_score_mean": 0.0202
+  },
+  {
+   "budget": "A",
+   "method": "multistart",
+   "tasks": 2430,
+   "charged_mean": 16.1951,
+   "charged_max": 28,
+   "fresh": 0,
+   "cached": 39354,
+   "stopped_early": 2417,
+   "coverage_mean": 0.7216,
+   "best_score_mean": 0.0198
+  },
+  {
+   "budget": "A",
+   "method": "random",
+   "tasks": 810,
+   "charged_mean": 27.9012,
+   "charged_max": 100,
+   "fresh": 0,
+   "cached": 22600,
+   "stopped_early": 750,
+   "coverage_mean": 0.9988,
+   "best_score_mean": 0.0203
+  },
+  {
+   "budget": "A",
+   "method": "shuffled",
+   "tasks": 810,
+   "charged_mean": 13.921,
+   "charged_max": 28,
+   "fresh": 0,
+   "cached": 11276,
+   "stopped_early": 810,
+   "coverage_mean": 0.6211,
+   "best_score_mean": 0.019
+  },
+  {
+   "budget": "B",
+   "method": "canonical",
+   "tasks": 81,
+   "charged_mean": 36.8395,
+   "charged_max": 100,
+   "fresh": 1884,
+   "cached": 1100,
+   "stopped_early": 80,
+   "coverage_mean": 0.4668,
+   "best_score_mean": 0.0265
+  },
+  {
+   "budget": "B",
+   "method": "multistart",
+   "tasks": 2430,
+   "charged_mean": 36.0778,
+   "charged_max": 100,
+   "fresh": 0,
+   "cached": 87669,
+   "stopped_early": 1368,
+   "coverage_mean": 0.4744,
+   "best_score_mean": 0.027
+  },
+  {
+   "budget": "B",
+   "method": "random",
+   "tasks": 810,
+   "charged_mean": 75.3704,
+   "charged_max": 100,
+   "fresh": 4632,
+   "cached": 56418,
+   "stopped_early": 600,
+   "coverage_mean": 0.8768,
+   "best_score_mean": 0.0281
+  },
+  {
+   "budget": "B",
+   "method": "shuffled",
+   "tasks": 810,
+   "charged_mean": 33.7333,
+   "charged_max": 100,
+   "fresh": 798,
+   "cached": 26526,
+   "stopped_early": 808,
+   "coverage_mean": 0.4397,
+   "best_score_mean": 0.0271
+  }
+ ]
+}

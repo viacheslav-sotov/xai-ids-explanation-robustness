@@ -1,0 +1,28 @@
+{
+  "cache_entries": 6966,
+  "finished_utc": "2026-11-24T21:44:48.112023+00:00",
+  "median_seconds_per_lime": 0.3726365999900736,
+  "model_sha256_after_run": "abda2ca069cc6c9e1d6ce90f9bf5d2ee8e2e8f9374a7840c7c7c6bbf4d4ed757",
+  "new_lime_calls": 6966,
+  "official_test_used": false,
+  "primary": {
+    "candidates": 1317,
+    "confirmed": 27,
+    "d8": 42,
+    "flows_confirmed": [
+      57194,
+      64353,
+      80195,
+      128544,
+      139470
+    ]
+  },
+  "seconds": 2630.6,
+  "treatment": "T4",
+  "u1": {
+    "confirmed": 0,
+    "d8": 0,
+    "skipped_not_detected": [],
+    "units": 17
+  }
+}

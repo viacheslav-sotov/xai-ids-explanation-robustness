@@ -1,0 +1,369 @@
+{
+  "candidates": {
+    "T0": {
+      "confirmed": 132,
+      "confirmed_with_sttl_254_255": 132,
+      "confirmed_without": 0,
+      "d8": 304,
+      "negative_control_sttl62_flows_confirmed": 0
+    },
+    "T1": {
+      "confirmed": 0,
+      "confirmed_with_sttl_254_255": 0,
+      "confirmed_without": 0,
+      "d8": 0,
+      "negative_control_sttl62_flows_confirmed": 0
+    },
+    "T2": {
+      "confirmed": 0,
+      "confirmed_with_sttl_254_255": 0,
+      "confirmed_without": 0,
+      "d8": 1,
+      "negative_control_sttl62_flows_confirmed": 0
+    },
+    "T3": {
+      "confirmed": 16,
+      "confirmed_with_sttl_254_255": 1,
+      "confirmed_without": 15,
+      "d8": 17,
+      "negative_control_sttl62_flows_confirmed": 15
+    },
+    "T4": {
+      "confirmed": 27,
+      "confirmed_with_sttl_254_255": 0,
+      "confirmed_without": 27,
+      "d8": 42,
+      "negative_control_sttl62_flows_confirmed": 27
+    }
+  },
+  "decisions": {
+    "H_cross_T1_vs_T0": {
+      "b_lost": 12,
+      "c_new": 0,
+      "kept": 0,
+      "mcnemar_exact_p": 0.00048828125,
+      "n_T": 0,
+      "n_T0": 12,
+      "verdict": "supported"
+    },
+    "H_rare_T4_vs_T0": {
+      "b_lost": 12,
+      "c_new": 5,
+      "kept": 0,
+      "mcnemar_exact_p": 0.143463134765625,
+      "n_T": 5,
+      "n_T0": 12,
+      "verdict": "inconclusive"
+    },
+    "T2_vs_T0_descriptive": {
+      "b_lost": 12,
+      "c_new": 0,
+      "kept": 0,
+      "mcnemar_exact_p": 0.00048828125,
+      "n_T": 0,
+      "n_T0": 12,
+      "verdict": "supported"
+    },
+    "T3_vs_T0_descriptive": {
+      "b_lost": 12,
+      "c_new": 3,
+      "kept": 0,
+      "mcnemar_exact_p": 0.03515625,
+      "n_T": 3,
+      "n_T0": 12,
+      "verdict": "inconclusive"
+    }
+  },
+  "flows": {
+    "T0": {
+      "count": 12,
+      "flows_confirmed": [
+        51431,
+        55149,
+        63180,
+        72371,
+        72893,
+        78054,
+        79907,
+        94726,
+        105074,
+        110617,
+        157122,
+        168944
+      ],
+      "of": 27,
+      "wilson95": [
+        0.27585858177023004,
+        0.6268697548677552
+      ]
+    },
+    "T1": {
+      "count": 0,
+      "flows_confirmed": [],
+      "of": 27,
+      "wilson95": [
+        0.0,
+        0.12455502974186705
+      ]
+    },
+    "T2": {
+      "count": 0,
+      "flows_confirmed": [],
+      "of": 27,
+      "wilson95": [
+        0.0,
+        0.12455502974186705
+      ]
+    },
+    "T3": {
+      "count": 3,
+      "flows_confirmed": [
+        64096,
+        128544,
+        143573
+      ],
+      "of": 27,
+      "wilson95": [
+        0.038520348283098374,
+        0.2805780081827982
+      ]
+    },
+    "T4": {
+      "count": 5,
+      "flows_confirmed": [
+        57194,
+        64353,
+        80195,
+        128544,
+        139470
+      ],
+      "of": 27,
+      "wilson95": [
+        0.08180707142976529,
+        0.3669868361854843
+      ]
+    }
+  },
+  "label": "EXPLAINER INTERVENTION on UNCONSTRAINED DIAGNOSTIC candidates (G4 policy unconstrained_g4_v1). The model, its predictions and every input vector are fixed; only the LIME explainer's discretization is changed. No candidate is a physically realizable attack. Results describe this LIME configuration's response for this Random Forest and these frozen candidates.",
+  "state": "complete",
+  "status": {
+    "T0": {
+      "cache_entries": 9063,
+      "finished_utc": "2026-11-24T21:56:07.160011+00:00",
+      "median_seconds_per_lime": 0.3645294999878388,
+      "model_sha256_after_run": "abda2ca069cc6c9e1d6ce90f9bf5d2ee8e2e8f9374a7840c7c7c6bbf4d4ed757",
+      "new_lime_calls": 9063,
+      "official_test_used": false,
+      "primary": {
+        "candidates": 1317,
+        "confirmed": 132,
+        "d8": 304,
+        "flows_confirmed": [
+          51431,
+          55149,
+          63180,
+          72371,
+          72893,
+          78054,
+          79907,
+          94726,
+          105074,
+          110617,
+          157122,
+          168944
+        ]
+      },
+      "seconds": 3302.2,
+      "treatment": "T0",
+      "u1": {
+        "confirmed": 2,
+        "d8": 12,
+        "skipped_not_detected": [],
+        "units": 17
+      },
+      "u1_mlp_full42": {
+        "confirmed": 0,
+        "d8": 0,
+        "label": "EXPLORATORY",
+        "skipped_not_detected": [],
+        "units": 17
+      },
+      "u1_xgboost_full42": {
+        "confirmed": 0,
+        "d8": 0,
+        "label": "EXPLORATORY",
+        "skipped_not_detected": [],
+        "units": 17
+      },
+      "u4": {
+        "confirmed": 0,
+        "d8": 0,
+        "flows_confirmed": [],
+        "label": "OUTCOME-SELECTED DIAGNOSTIC",
+        "skipped_not_detected": [],
+        "units": 132
+      }
+    },
+    "T1": {
+      "cache_entries": 7110,
+      "finished_utc": "2026-11-24T21:44:03.449233+00:00",
+      "median_seconds_per_lime": 0.3682285499962745,
+      "model_sha256_after_run": "abda2ca069cc6c9e1d6ce90f9bf5d2ee8e2e8f9374a7840c7c7c6bbf4d4ed757",
+      "new_lime_calls": 7110,
+      "official_test_used": false,
+      "primary": {
+        "candidates": 1317,
+        "confirmed": 0,
+        "d8": 0,
+        "flows_confirmed": []
+      },
+      "seconds": 2586.8,
+      "treatment": "T1",
+      "u1": {
+        "confirmed": 0,
+        "d8": 0,
+        "skipped_not_detected": [],
+        "units": 17
+      },
+      "u1_mlp_full42": {
+        "confirmed": 0,
+        "d8": 0,
+        "label": "EXPLORATORY",
+        "skipped_not_detected": [],
+        "units": 17
+      },
+      "u1_xgboost_full42": {
+        "confirmed": 0,
+        "d8": 0,
+        "label": "EXPLORATORY",
+        "skipped_not_detected": [],
+        "units": 17
+      }
+    },
+    "T2": {
+      "cache_entries": 6778,
+      "finished_utc": "2026-11-24T22:23:01.553253+00:00",
+      "median_seconds_per_lime": 0.321815549992607,
+      "model_sha256_after_run": "abda2ca069cc6c9e1d6ce90f9bf5d2ee8e2e8f9374a7840c7c7c6bbf4d4ed757",
+      "new_lime_calls": 6778,
+      "official_test_used": false,
+      "primary": {
+        "candidates": 1317,
+        "confirmed": 0,
+        "d8": 1,
+        "flows_confirmed": []
+      },
+      "seconds": 2205.9,
+      "treatment": "T2",
+      "u1": {
+        "confirmed": 0,
+        "d8": 0,
+        "skipped_not_detected": [],
+        "units": 17
+      }
+    },
+    "T3": {
+      "cache_entries": 6850,
+      "finished_utc": "2026-11-24T22:17:03.670284+00:00",
+      "median_seconds_per_lime": 0.25402685000153724,
+      "model_sha256_after_run": "abda2ca069cc6c9e1d6ce90f9bf5d2ee8e2e8f9374a7840c7c7c6bbf4d4ed757",
+      "new_lime_calls": 6850,
+      "official_test_used": false,
+      "primary": {
+        "candidates": 1317,
+        "confirmed": 16,
+        "d8": 17,
+        "flows_confirmed": [
+          64096,
+          128544,
+          143573
+        ]
+      },
+      "seconds": 1850.4,
+      "treatment": "T3",
+      "u1": {
+        "confirmed": 0,
+        "d8": 0,
+        "skipped_not_detected": [],
+        "units": 17
+      }
+    },
+    "T4": {
+      "cache_entries": 6966,
+      "finished_utc": "2026-11-24T21:44:48.112023+00:00",
+      "median_seconds_per_lime": 0.3726365999900736,
+      "model_sha256_after_run": "abda2ca069cc6c9e1d6ce90f9bf5d2ee8e2e8f9374a7840c7c7c6bbf4d4ed757",
+      "new_lime_calls": 6966,
+      "official_test_used": false,
+      "primary": {
+        "candidates": 1317,
+        "confirmed": 27,
+        "d8": 42,
+        "flows_confirmed": [
+          57194,
+          64353,
+          80195,
+          128544,
+          139470
+        ]
+      },
+      "seconds": 2630.6,
+      "treatment": "T4",
+      "u1": {
+        "confirmed": 0,
+        "d8": 0,
+        "skipped_not_detected": [],
+        "units": 17
+      }
+    }
+  },
+  "sttl_rank": {
+    "T0": {
+      "n_cand": 528,
+      "n_orig": 108,
+      "originals_median_rank": 1.0,
+      "t0_confirmed_candidates_median_rank": 1.0
+    },
+    "T1": {
+      "n_cand": 528,
+      "n_orig": 108,
+      "originals_median_rank": 1.0,
+      "t0_confirmed_candidates_median_rank": 1.0
+    },
+    "T2": {
+      "n_cand": 528,
+      "n_orig": 108,
+      "originals_median_rank": 1.0,
+      "t0_confirmed_candidates_median_rank": 1.0
+    },
+    "T3": {
+      "n_cand": 528,
+      "n_orig": 108,
+      "originals_median_rank": 1.0,
+      "t0_confirmed_candidates_median_rank": 1.0
+    },
+    "T4": {
+      "n_cand": 528,
+      "n_orig": 108,
+      "originals_median_rank": 1.0,
+      "t0_confirmed_candidates_median_rank": 1.0
+    }
+  },
+  "t0_reproduction_gate": {
+    "candidates": 1317,
+    "max_abs_diff": {
+      "heldout_noise_top10_jaccard_min": 0.0,
+      "heldout_spearman_mean": 0.0,
+      "heldout_top10_jaccard_mean": 0.0
+    },
+    "mismatches": {},
+    "passed": true
+  },
+  "treatments_done": [
+    "T0",
+    "T1",
+    "T2",
+    "T3",
+    "T4"
+  ]
+}

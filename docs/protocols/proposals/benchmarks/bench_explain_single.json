@@ -1,0 +1,109 @@
+{
+ "mode": "explain",
+ "tag": "single",
+ "pid": 8216,
+ "flows": {
+  "lattice_size_B": {
+   "min": 14,
+   "median": 77.0,
+   "max": 675,
+   "total": 26597
+  },
+  "picked": {
+   "113117": 74,
+   "61360": 77,
+   "68521": 99
+  }
+ },
+ "n_candidates": 36,
+ "variants": {
+  "random_forest_full42": {
+   "lime_s": {
+    "median": 0.22180264999042265,
+    "mean": 0.22322713888812964,
+    "n": 36
+   },
+   "treeshap_s": {
+    "median": 0.5686673499876633,
+    "mean": 0.5410035083340416,
+    "n": 36
+   },
+   "rss_mb_after": 778.83203125
+  },
+  "xgboost_full42": {
+   "lime_s": {
+    "median": 0.1256031999946572,
+    "mean": 0.12565338333337828,
+    "n": 36
+   },
+   "treeshap_s": {
+    "median": 0.02388444999814965,
+    "mean": 0.02365888333507529,
+    "n": 36
+   },
+   "rss_mb_after": 572.20703125
+  },
+  "mlp_full42": {
+   "lime_s": {
+    "median": 0.06633144999796059,
+    "mean": 0.07119340555072995,
+    "n": 36
+   },
+   "rss_mb_after": 609.4921875
+  },
+  "logistic_regression_full42": {
+   "lime_s": {
+    "median": 0.05550719999882858,
+    "mean": 0.05922779444436957,
+    "n": 36
+   },
+   "rss_mb_after": 609.7578125
+  },
+  "random_forest_no_ttl39": {
+   "lime_s": {
+    "median": 0.2588478999969084,
+    "mean": 0.26435226944158785,
+    "n": 36
+   },
+   "treeshap_s": {
+    "median": 0.6771018999861553,
+    "mean": 0.6532128000011047,
+    "n": 36
+   },
+   "rss_mb_after": 1149.84375
+  },
+  "xgboost_no_ttl39": {
+   "lime_s": {
+    "median": 0.12506005000614095,
+    "mean": 0.1236566500002583,
+    "n": 36
+   },
+   "treeshap_s": {
+    "median": 0.020760899991728365,
+    "mean": 0.02261960833291394,
+    "n": 36
+   },
+   "rss_mb_after": 588.94140625
+  },
+  "mlp_no_ttl39": {
+   "lime_s": {
+    "median": 0.06169129999761935,
+    "mean": 0.0624561694429657,
+    "n": 36
+   },
+   "rss_mb_after": 612.25390625
+  },
+  "logistic_regression_no_ttl39": {
+   "lime_s": {
+    "median": 0.05202160000044387,
+    "mean": 0.0557356972195622,
+    "n": 36
+   },
+   "rss_mb_after": 612.23828125
+  }
+ },
+ "setup_s": 18.31329019999248,
+ "total_s": 132.24396789999446,
+ "rss_mb_end": 612.23828125,
+ "official_test_used": false
+}

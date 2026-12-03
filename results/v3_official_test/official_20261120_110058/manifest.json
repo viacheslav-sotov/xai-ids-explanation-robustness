@@ -1,0 +1,36 @@
+{
+ "protocol": "docs/validation_protocols_v1.md P1 (approved Nov 20, 2026)",
+ "runner_sha256": "5bae6861c48ddbfb269dd714b8040e6ea2f48fd075e80ad23f990ba5914cd0f9",
+ "input": {
+  "name": "UNSW_NB15_training-set.csv",
+  "sha256": "734fe6642edf758f7c94d7d9149426b49d202fe8e7bf0bef47392489c3c0a559",
+  "rows": 82332,
+  "open_attempts_counted": 1
+ },
+ "models": {
+  "random_forest|full42": "abda2ca069cc6c9e1d6ce90f9bf5d2ee8e2e8f9374a7840c7c7c6bbf4d4ed757",
+  "random_forest|no_ttl39": "8f270ee3597289f22320d25908d866cd0d21194ce7a7a06b574b182313b1c7d4",
+  "xgboost|full42": "670fbcf2b1ac6c7610452ed07bd447f05568e899dd1630da4c9d3e05cf6332a2",
+  "xgboost|no_ttl39": "ec41c67035f845541f5c27ba2ed9efc702789b1042045b39b57c7309ea876c0c",
+  "mlp|full42": "6e16abd95d0a240738d2faac7325d0fd2098322cfa4b2c4cafc040523feccba7",
+  "mlp|no_ttl39": "99c614981ca17306b81d668b8f931aa7a1cb373d438b6ed561ea1144ea9a55ff",
+  "logistic_regression|full42": "ba24a396fcd383002ca5e2889e5aa1956b60dbd04b3abfe14485c61cf5eaac01",
+  "logistic_regression|no_ttl39": "cc1ae514afa7fe2d9f7b7043d4490fc3054ecd3a2e14feb6e1dcd41db68d642d"
+ },
+ "metrics_sha256": "169aab21bc408d3aa13865273ebbd2410e228c6d5f9055274d293d799df269a4",
+ "rowlevel_sha256": {
+  "predictions.csv.gz": "6af0715397efea7e9c02bd4c640698dd9533770a86580e7456b3160fe645445c",
+  "feature_vectors.csv.gz": "1ac3d712110da418459a29240db23d12f275e4ff80710d5f1468237231f40271"
+ },
+ "rowlevel_committed": false,
+ "guard_installed_after_read": true,
+ "seconds": {
+  "preparation": 19.6,
+  "total": 76.9
+ },
+ "environment": {
+  "python": "3.12.0",
+  "numpy": "2.5.3",
+  "pandas": "3.0.6"
+ }
+}

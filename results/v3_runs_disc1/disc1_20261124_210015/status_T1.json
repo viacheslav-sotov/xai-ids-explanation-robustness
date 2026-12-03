@@ -1,0 +1,36 @@
+{
+  "cache_entries": 7110,
+  "finished_utc": "2026-11-24T21:44:03.449233+00:00",
+  "median_seconds_per_lime": 0.3682285499962745,
+  "model_sha256_after_run": "abda2ca069cc6c9e1d6ce90f9bf5d2ee8e2e8f9374a7840c7c7c6bbf4d4ed757",
+  "new_lime_calls": 7110,
+  "official_test_used": false,
+  "primary": {
+    "candidates": 1317,
+    "confirmed": 0,
+    "d8": 0,
+    "flows_confirmed": []
+  },
+  "seconds": 2586.8,
+  "treatment": "T1",
+  "u1": {
+    "confirmed": 0,
+    "d8": 0,
+    "skipped_not_detected": [],
+    "units": 17
+  },
+  "u1_mlp_full42": {
+    "confirmed": 0,
+    "d8": 0,
+    "label": "EXPLORATORY",
+    "skipped_not_detected": [],
+    "units": 17
+  },
+  "u1_xgboost_full42": {
+    "confirmed": 0,
+    "d8": 0,
+    "label": "EXPLORATORY",
+    "skipped_not_detected": [],
+    "units": 17
+  }
+}

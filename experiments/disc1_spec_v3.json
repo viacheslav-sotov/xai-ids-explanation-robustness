@@ -1,0 +1,88 @@
+{
+ "spec_version": "disc1-v3-1",
+ "status": "APPROVED (Nov 24, 2026, Viacheslav Sotov: 'TTL discretization experiment: APPROVED, subject to a final review of the frozen protocol. Run this first.'). FROZEN after the final protocol review and before any DISC-1 explanation or result exists. Changes after the first result go into a dated amendment; treatments, units, seeds, decision rules and thresholds are never changed after seeing results.",
+ "label": "EXPLAINER INTERVENTION on UNCONSTRAINED DIAGNOSTIC candidates (G4 policy unconstrained_g4_v1). The model, its predictions and every input vector are fixed; only the LIME explainer's discretization is changed. No candidate is a physically realizable attack. Results describe this LIME configuration's response for this Random Forest and these frozen candidates.",
+ "question": "Do the confirmed G4 Random Forest LIME changes require the sttl 254->255 crossing into LIME's almost empty top quartile bin (H-cross), and is it the bin's rarity rather than the crossing as such that matters (H-rare)?",
+ "pre_freeze_review": {
+  "date": "2026-11-24",
+  "changes_from_proposal_docs/proposals_nov30/DISC_PROTOCOL_PROPOSAL.md": [
+   "Primary unit set changed from the 304 outcome-selected D8 candidates to ALL 1,317 unique G4 RF checkpoint-best candidates (not selected on any explanation outcome), as instructed on Nov 24 ('distinguish the outcome-selected 132-candidate diagnostic from the primary experiment'). The 132 confirmed candidates are used only in the labelled diagnostic U4.",
+   "Decision thresholds made internally consistent: in the proposal, 'not supported if T1 keeps >= 6 flows' overlapped with 'McNemar p < 0.05' (which with 12 T0 flows and no new flows is reached once T1 keeps <= 6). Replaced by the three-way rule in decision_rules (supported / not supported / inconclusive) BEFORE any result exists.",
+   "The outcome-selected input ablation U4 is no longer part of the decision rule; it is reported as a diagnostic."
+  ]
+ },
+ "sources_sha256": {
+  "experiments/step6_g4_spec_v3.json": "72105e481711f5613a81aaf7c0e06ab06b786522c84eb66c7a753ac72a18ba4a",
+  "results/v3_runs_g4/g4_primary_file_manifest.json": "d1301e26b39a3c2226c6d85a2e31faf2509232ab29477a8579ffa1dc8452b450",
+  "experiments/unsw_targeted_heldout.py": "dea21c631c8850db765d50ed8737419e53eb88d45b6fe8be3de9591517c2405a"
+ },
+ "inputs": {
+  "model": "random_forest|full42 (pinned, SHA-256 abda2ca0...); exploratory U1 also xgboost|full42 and mlp|full42",
+  "flows": "the 27 official ids of experiments/step6_g4_spec_v3.json subsample.official_ids",
+  "g4_run": "results/v3_runs_g4/g4v3_primary_20261119_045238",
+  "g4_heldout_file": "heldout_random_forest_full42.csv.gz (hash-checked against g4_primary_file_manifest.json; read only)",
+  "candidate_rows": "original = the flow's official-training row (v3 loader, guard active); candidate = original with changes_json applied (experiments/unsw_step6_g4.apply_changes), as in DEF-1"
+ },
+ "lime_base": "v3 LIME unchanged except the named treatment item: src/unsw/v3_explain.py settings (5,000 samples, kernel width sqrt(42)*0.75, feature_selection none, sample_around_instance False, Ridge surrogate, explained label 1, one RandomState(seed) reset before every explanation, training statistics from the v3 training side)",
+ "treatments": {
+  "T0": {"name": "quartile (v3 control)", "definition": "src.unsw.v3_explain.build_lime_explainer, unchanged; cache settings hash identical to G4's"},
+  "T1": {"name": "sttl_merged", "definition": "LIME QuartileDiscretizer subclass whose bins for sttl drop every boundary >= 254 (sttl bins: <= 62, > 62); all other features' bins, and all per-bin statistics of other features, identical to T0"},
+  "T2": {"name": "decile", "definition": "LIME built-in DecileDiscretizer (discretizer='decile'); every feature's bins change; sttl keeps a top bin '> 254' (rare)"},
+  "T3": {"name": "continuous", "definition": "discretize_continuous=False (LIME's non-discretized representation); secondary, descriptive"},
+  "T4": {"name": "sttl_uniform_freq", "definition": "T0 explainer with explainer.feature_frequencies[sttl] set to 1/3 for each of sttl's three bins after construction; bins, means, stds, mins, maxs and every other feature identical to T0"}
+ },
+ "invariance_tests": "tests/test_disc1.py checks, on the real training statistics, that T1 and T4 differ from T0 only in the named item and that T2's sttl top bin is '> 254'",
+ "seeds": {
+  "search_seed_reported_only": 11,
+  "heldout": [22, 33, 44, 55],
+  "part_b": [11, 22, 33, 44, 55],
+  "confirmation": [401, 402, 403, 404],
+  "note": "identical to G4 on purpose so that T0 reproduces G4; the same seeds are used under every treatment"
+ },
+ "criteria": {
+  "d8": "experiments.unsw_targeted_heldout.evaluate_candidates unchanged: held-out mean top-10 Jaccard AND mean Spearman strictly below the ORIGINAL's held-out seed-pair minima, all computed under the same treatment (recalibrated band)",
+  "d14": "the same function on seeds 401-404 for D8 candidates, under the same treatment",
+  "confirmed": "d8 AND d14 (G4's confirmed_d8_diagnostic)",
+  "flow_success": "a flow succeeds under a treatment if at least one of its primary candidates is confirmed under that treatment"
+ },
+ "units": {
+  "primary": "ALL 1,317 unique RF checkpoint-best candidates of the frozen G4 held-out file (27 flows), regardless of any outcome. Subgroup reported: candidates of the 10 flows with sttl = 62 (negative control)",
+  "diagnostic_U4": "OUTCOME-SELECTED, diagnostic only: the T0-confirmed candidates (expected the 132 frozen confirmed) with sttl set back to the original flow's value and every other edit kept; evaluated under T0. Rows that are no longer detected (P < 0.5) are reported and not explained",
+  "mechanism_U1": "the 17 subsample flows with sttl = 254, changed in sttl only (-> 255), evaluated under T0-T4. Under T1 and T3 the shift is ~0 by construction (LIME sees the edit only through bin membership); reported as a mechanism check, not as evidence",
+  "exploratory_U1_other_models": "U1 for xgboost_full42 and mlp_full42 under T0 and T1 (each model's own LIME); exploratory"
+ },
+ "t0_reproduction_gate": "before any other treatment is analysed, T0 must reproduce the frozen G4 file for all 1,317 candidates: identical d8_diagnostic, confirmation_evaluated and confirmed_d8_diagnostic, and |difference| <= 1e-12 for heldout_top10_jaccard_mean, heldout_spearman_mean and heldout_noise_top10_jaccard_min. A failure stops the analysis; it is reported and never fixed by changing a threshold",
+ "decision_rules": {
+  "notation": "S0 = flows successful under T0; ST = under treatment T; b = |S0 minus ST|; c = |ST minus S0|; p = exact two-sided McNemar (binomial, b+c trials, 0.5)",
+  "H_cross_test": "T1 vs T0",
+  "H_rare_test": "T4 vs T0, with T2 as specificity control",
+  "supported": "p < 0.05 AND |S0 intersect ST| <= floor(|S0|/4) AND c <= 1",
+  "not_supported": "|S0 intersect ST| >= ceil(3*|S0|/4) OR |ST| >= |S0|",
+  "inconclusive": "neither of the above",
+  "H_rare_specificity": "if the T4 rule says 'supported', the result is called rarity-specific only if T2 keeps |S0 intersect S_T2| >= ceil(|S0|/2); otherwise 'supported, specificity unclear'",
+  "T3": "descriptive only",
+  "with_12_T0_flows": "supported: T1 keeps <= 3 of the 12 (and p < 0.05, c <= 1); not supported: keeps >= 9 or has >= 12 flows; else inconclusive"
+ },
+ "secondary_descriptive": [
+  "candidate-level confirmed counts per treatment, overall and for candidates with/without an sttl 254->255 edit",
+  "per-flow band minima per treatment",
+  "rank and weight of sttl in original and candidate explanations (held-out seeds) per treatment",
+  "U4 confirmed counts; U1 shifts per treatment; exploratory XGB/MLP U1",
+  "Wilson 95% intervals for flow counts"
+ ],
+ "execution": {
+  "processes": "one process per treatment (5), each with its own identity-keyed cache cache_<T>.jsonl in the run folder; then one analysis process",
+  "commands": [
+   "python experiments/run_guarded.py experiments/unsw_disc1.py --init",
+   "python experiments/run_guarded.py experiments/unsw_disc1.py --treatment T0 --run <run>",
+   "python experiments/run_guarded.py experiments/unsw_disc1.py --analyze --run <run>",
+   "python experiments/run_guarded.py experiments/unsw_disc1_audit.py <run>"
+  ],
+  "smoke": "--smoke: 2 flows x 3 candidates, T0 and T1, separate folder",
+  "resume": "a stopped treatment process is restarted with the same command; cached explanations are reused",
+  "estimated_cost": "about 9,000 LIME calls per treatment (1,317 x 5 + originals + confirmations), about 35 min single process; 5 processes in parallel about 1 h wall"
+ },
+ "audit": "experiments/unsw_disc1_audit.py (separate code): input hashes; treatment invariants rebuilt with its own construction code; bands, shifts, D8/D14 and flow tables recomputed from the cached weights with its own metric implementation; McNemar recomputed; 100 random cache entries re-explained bit-identical; T0 gate re-checked against the frozen G4 file",
+ "outputs": "results/v3_runs_disc1/<run>/ (new folder; no frozen file is written)",
+ "official_test_used": false
+}

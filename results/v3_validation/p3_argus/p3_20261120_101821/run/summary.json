@@ -1,0 +1,373 @@
+{
+ "measured_sha256": "a5899669176d6b4fd01e1da3d676cc5dbaa7758558810eda7e97445737054a1e",
+ "byte_convention": "frame",
+ "n_base": 24,
+ "n_edited": 216,
+ "base_formula_checks_B0": {
+  "smean=round(sbytes/spkts)": "24/24",
+  "rate formula = Argus Rate": "24/24",
+  "sload=(sbytes-smean)*8/dur": "24/24",
+  "tcprtt=synack+ackdat": "24/24"
+ },
+ "agreement": {
+  "B1": {
+   "sbytes": "24/24",
+   "spkts": "24/24",
+   "smean": "24/24",
+   "rate": "24/24",
+   "sload": "20/24",
+   "dur": "24/24",
+   "sinpkt": "24/24",
+   "sjit": "24/24",
+   "tcprtt": "24/24",
+   "synack": "24/24",
+   "ackdat": "24/24",
+   "dpkts": "24/24",
+   "dbytes": "24/24",
+   "sttl": "24/24"
+  },
+  "B5": {
+   "sbytes": "24/24",
+   "spkts": "24/24",
+   "smean": "24/24",
+   "rate": "24/24",
+   "sload": "14/24",
+   "dur": "24/24",
+   "sinpkt": "24/24",
+   "sjit": "24/24",
+   "tcprtt": "24/24",
+   "synack": "24/24",
+   "ackdat": "24/24",
+   "dpkts": "24/24",
+   "dbytes": "24/24",
+   "sttl": "24/24"
+  },
+  "B10": {
+   "sbytes": "24/24",
+   "spkts": "24/24",
+   "smean": "24/24",
+   "rate": "24/24",
+   "sload": "24/24",
+   "dur": "24/24",
+   "sinpkt": "24/24",
+   "sjit": "24/24",
+   "tcprtt": "24/24",
+   "synack": "24/24",
+   "ackdat": "24/24",
+   "dpkts": "24/24",
+   "dbytes": "24/24",
+   "sttl": "24/24"
+  },
+  "B25": {
+   "sbytes": "24/24",
+   "spkts": "24/24",
+   "smean": "24/24",
+   "rate": "24/24",
+   "sload": "12/24",
+   "dur": "24/24",
+   "sinpkt": "24/24",
+   "sjit": "24/24",
+   "tcprtt": "24/24",
+   "synack": "24/24",
+   "ackdat": "24/24",
+   "dpkts": "24/24",
+   "dbytes": "24/24",
+   "sttl": "24/24"
+  },
+  "P10a": {
+   "sbytes": "0/24",
+   "spkts": "24/24",
+   "smean": "0/24",
+   "rate": "0/24",
+   "sload": "0/24",
+   "dur": "0/24",
+   "sinpkt": "6/24",
+   "sjit": "6/24",
+   "tcprtt": "24/24",
+   "synack": "24/24",
+   "ackdat": "24/24",
+   "dpkts": "24/24",
+   "dbytes": "24/24",
+   "sttl": "24/24"
+  },
+  "P25a": {
+   "sbytes": "0/24",
+   "spkts": "24/24",
+   "smean": "0/24",
+   "rate": "0/24",
+   "sload": "0/24",
+   "dur": "0/24",
+   "sinpkt": "6/24",
+   "sjit": "6/24",
+   "tcprtt": "24/24",
+   "synack": "24/24",
+   "ackdat": "24/24",
+   "dpkts": "24/24",
+   "dbytes": "24/24",
+   "sttl": "24/24"
+  },
+  "P10i": {
+   "sbytes": "0/24",
+   "spkts": "24/24",
+   "smean": "0/24",
+   "rate": "24/24",
+   "sload": "0/24",
+   "dur": "24/24",
+   "sinpkt": "0/24",
+   "sjit": "0/24",
+   "tcprtt": "24/24",
+   "synack": "24/24",
+   "ackdat": "24/24",
+   "dpkts": "24/24",
+   "dbytes": "24/24",
+   "sttl": "24/24"
+  },
+  "P25i": {
+   "sbytes": "0/24",
+   "spkts": "24/24",
+   "smean": "0/24",
+   "rate": "24/24",
+   "sload": "0/24",
+   "dur": "24/24",
+   "sinpkt": "0/24",
+   "sjit": "0/24",
+   "tcprtt": "24/24",
+   "synack": "24/24",
+   "ackdat": "24/24",
+   "dpkts": "24/24",
+   "dbytes": "24/24",
+   "sttl": "24/24"
+  },
+  "C10": {
+   "sbytes": "24/24",
+   "spkts": "24/24",
+   "smean": "24/24",
+   "rate": "24/24",
+   "sload": "24/24",
+   "dur": "24/24",
+   "sinpkt": "0/24",
+   "sjit": "0/24",
+   "tcprtt": "24/24",
+   "synack": "24/24",
+   "ackdat": "24/24",
+   "dpkts": "24/24",
+   "dbytes": "24/24",
+   "sttl": "24/24"
+  }
+ },
+ "held_fixed_changes": {
+  "P10a": {
+   "dur": {
+    "n_changed": 24,
+    "median": 0.01899999999999999,
+    "min": 0.007999999999999993,
+    "max": 0.040000000000000036
+   },
+   "sinpkt": {
+    "n_changed": 18,
+    "median": -0.0293215,
+    "min": -0.21446700000000085,
+    "max": 0.05104299999999995
+   },
+   "sjit": {
+    "n_changed": 18,
+    "median": -2.5813549999999736,
+    "min": -9.433752999999967,
+    "max": -0.11743900000000007
+   }
+  },
+  "P25a": {
+   "dur": {
+    "n_changed": 24,
+    "median": 0.04899999999999999,
+    "min": 0.017999999999999988,
+    "max": 0.10000000000000003
+   },
+   "sinpkt": {
+    "n_changed": 18,
+    "median": -0.06432750000000009,
+    "min": -0.38993900000000004,
+    "max": 0.11165500000000073
+   },
+   "sjit": {
+    "n_changed": 18,
+    "median": -5.679789499999998,
+    "min": -17.31555499999996,
+    "max": -0.26643700000000026
+   }
+  },
+  "P10i": {
+   "sinpkt": {
+    "n_changed": 24,
+    "median": -0.9690824999999998,
+    "min": -1.2144670000000009,
+    "max": -0.9013390000000001
+   },
+   "sjit": {
+    "n_changed": 24,
+    "median": -11.8878715,
+    "min": -35.55791499999998,
+    "max": 2.0
+   }
+  },
+  "P25i": {
+   "sinpkt": {
+    "n_changed": 24,
+    "median": -2.0778990000000004,
+    "min": -2.286174000000001,
+    "max": -1.7650110000000003
+   },
+   "sjit": {
+    "n_changed": 24,
+    "median": -24.5742765,
+    "min": -65.33192599999995,
+    "max": 2.465034
+   }
+  },
+  "C10": {
+   "sinpkt": {
+    "n_changed": 24,
+    "median": -0.9690824999999998,
+    "min": -1.2144670000000009,
+    "max": -0.9013390000000001
+   },
+   "sjit": {
+    "n_changed": 24,
+    "median": -11.8878715,
+    "min": -35.55791499999998,
+    "max": 2.0
+   }
+  }
+ },
+ "achieved_change_ranges": {
+  "B1": {
+   "spkts_change_pct": [
+    0.0,
+    0.0
+   ],
+   "sbytes_change_pct": [
+    0.965,
+    1.007
+   ],
+   "sbytes_target_pct": [
+    0.965,
+    1.007
+   ]
+  },
+  "B5": {
+   "spkts_change_pct": [
+    0.0,
+    0.0
+   ],
+   "sbytes_change_pct": [
+    5.0,
+    5.0
+   ],
+   "sbytes_target_pct": [
+    5.0,
+    5.0
+   ]
+  },
+  "B10": {
+   "spkts_change_pct": [
+    0.0,
+    0.0
+   ],
+   "sbytes_change_pct": [
+    10.0,
+    10.0
+   ],
+   "sbytes_target_pct": [
+    10.0,
+    10.0
+   ]
+  },
+  "B25": {
+   "spkts_change_pct": [
+    0.0,
+    0.0
+   ],
+   "sbytes_change_pct": [
+    25.0,
+    25.0
+   ],
+   "sbytes_target_pct": [
+    25.0,
+    25.0
+   ]
+  },
+  "P10a": {
+   "spkts_change_pct": [
+    10.0,
+    10.0
+   ],
+   "sbytes_change_pct": [
+    0.403,
+    4.737
+   ],
+   "sbytes_target_pct": [
+    0.0,
+    0.0
+   ]
+  },
+  "P25a": {
+   "spkts_change_pct": [
+    20.0,
+    25.0
+   ],
+   "sbytes_change_pct": [
+    0.806,
+    10.075
+   ],
+   "sbytes_target_pct": [
+    0.0,
+    0.0
+   ]
+  },
+  "P10i": {
+   "spkts_change_pct": [
+    10.0,
+    10.0
+   ],
+   "sbytes_change_pct": [
+    0.403,
+    4.737
+   ],
+   "sbytes_target_pct": [
+    0.0,
+    0.0
+   ]
+  },
+  "P25i": {
+   "spkts_change_pct": [
+    20.0,
+    25.0
+   ],
+   "sbytes_change_pct": [
+    0.806,
+    10.075
+   ],
+   "sbytes_target_pct": [
+    0.0,
+    0.0
+   ]
+  },
+  "C10": {
+   "spkts_change_pct": [
+    10.0,
+    10.0
+   ],
+   "sbytes_change_pct": [
+    10.0,
+    10.0
+   ],
+   "sbytes_target_pct": [
+    10.0,
+    10.0
+   ]
+  }
+ },
+ "comparison_sha256": "786c808e9b413d38f50c456a4b993d29b1cc7ad66b0b078b142bb0fe9ecc59a7",
+ "repair_module_sha256": "2ad4e68e4fe2f0031203ef9b31b259e773e8f051a54ef2344d75fee49155d30a",
+ "unsw_records_in_comparison": false
+}

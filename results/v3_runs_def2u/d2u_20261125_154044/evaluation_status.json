@@ -1,0 +1,31 @@
+{
+  "confirmed_candidates": 0,
+  "d8_candidates": 0,
+  "deployed_flagged": 8,
+  "deployed_screen_seconds": 2945.7,
+  "evaluation_accounting": {
+    "deployed_lime_calls": 8132,
+    "deployed_screenings": 2033,
+    "deployed_treeshap_calls": 2033,
+    "heldout_cache_entries": 10300
+  },
+  "finished_utc": "2026-11-25T23:54:22.522308+00:00",
+  "heldout_seconds": 2817.9,
+  "model_sha256_after_run": "abda2ca069cc6c9e1d6ce90f9bf5d2ee8e2e8f9374a7840c7c7c6bbf4d4ed757",
+  "objective_not_reproduced": 0,
+  "official_test_used": false,
+  "screen_identity_max_diff": 0.0,
+  "search_accounting": {
+    "lime_calls": 267840,
+    "lime_objective": 54000,
+    "lime_substitute_screen": 213840,
+    "model_queries_detection_check": 54548,
+    "substitute_screenings": 53460,
+    "treeshap_calls": 0
+  },
+  "search_manifest_sha256": "6f3e938684f3dd40490934d76ee1c1cdb4dd2aa38fc768f60a7d1b6cf163cc9e",
+  "state": "complete",
+  "tasks": 540,
+  "transfer_success_candidates": 0,
+  "unique_candidates": 2033
+}

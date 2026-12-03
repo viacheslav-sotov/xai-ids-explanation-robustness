@@ -1,0 +1,24 @@
+% P1: development (grouped nested-CV) vs official-test F1 and FPR for the eight pinned models.
+% Values typed from Table 3 (frozen report docs/p1_official_test_report.md).
+\begin{tikzpicture}
+\begin{axis}[
+  name=f1, width=\columnwidth, height=4.2cm, font=\scriptsize, ybar=0.6pt, bar width=3.2pt,
+  ylabel={F1}, ymin=0.80, ymax=1.0, ytick={0.80,0.85,0.90,0.95,1.0},
+  symbolic x coords={RF42,RF39,XGB42,XGB39,MLP42,MLP39,LR42,LR39}, xtick=data, xticklabels={},
+  enlarge x limits=0.08, grid=major, grid style={black!12},
+  legend style={font=\scriptsize, at={(0.5,1.03)}, anchor=south, legend columns=2, draw=none}]
+\addplot[fill=black!25, draw=black] coordinates {(RF42,0.9686) (RF39,0.9684) (XGB42,0.9699) (XGB39,0.9693) (MLP42,0.9620) (MLP39,0.9620) (LR42,0.9559) (LR39,0.9478)};
+\addlegendentry{Development (nested CV)}
+\addplot[fill=black!75, draw=black] coordinates {(RF42,0.8937) (RF39,0.8923) (XGB42,0.8914) (XGB39,0.8913) (MLP42,0.8848) (MLP39,0.8814) (LR42,0.8502) (LR39,0.8414)};
+\addlegendentry{Official test (P1)}
+\end{axis}
+\begin{axis}[
+  at={(f1.south west)}, anchor=north west, yshift=-2mm, width=\columnwidth, height=4.2cm, font=\scriptsize,
+  ybar=0.6pt, bar width=3.2pt, ylabel={FPR (\%)}, ymin=0, ymax=45, ytick={0,10,20,30,40},
+  symbolic x coords={RF42,RF39,XGB42,XGB39,MLP42,MLP39,LR42,LR39}, xtick=data,
+  xticklabels={RF\\full42,RF\\no\_ttl39,XGB\\full42,XGB\\no\_ttl39,MLP\\full42,MLP\\no\_ttl39,LR\\full42,LR\\no\_ttl39},
+  xticklabel style={align=center, font=\tiny}, enlarge x limits=0.08, grid=major, grid style={black!12}]
+\addplot[fill=black!25, draw=black] coordinates {(RF42,8.9) (RF39,8.9) (XGB42,7.9) (XGB39,8.2) (MLP42,10.2) (MLP39,9.7) (LR42,16.9) (LR39,18.1)};
+\addplot[fill=black!75, draw=black] coordinates {(RF42,27.3) (RF39,27.5) (XGB42,26.8) (XGB39,26.5) (MLP42,27.2) (MLP39,27.6) (LR42,38.7) (LR39,39.1)};
+\end{axis}
+\end{tikzpicture}

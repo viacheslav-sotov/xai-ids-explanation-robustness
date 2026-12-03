@@ -1,0 +1,72 @@
+{
+ "mode": "explain",
+ "tag": "p6_1",
+ "pid": 12460,
+ "flows": {
+  "lattice_size_B": {
+   "min": 14,
+   "median": 77.0,
+   "max": 675,
+   "total": 26597
+  },
+  "picked": {
+   "113117": 74,
+   "61360": 77,
+   "68521": 99
+  }
+ },
+ "n_candidates": 36,
+ "variants": {
+  "random_forest_full42": {
+   "lime_s": {
+    "median": 0.4648410500085447,
+    "mean": 0.45950198333594017,
+    "n": 36
+   },
+   "treeshap_s": {
+    "median": 1.257645549980225,
+    "mean": 1.1895364555554504,
+    "n": 36
+   },
+   "rss_mb_after": 778.98046875
+  },
+  "xgboost_full42": {
+   "lime_s": {
+    "median": 0.22166700000525452,
+    "mean": 0.21858946388884862,
+    "n": 36
+   },
+   "treeshap_s": {
+    "median": 0.03207124999607913,
+    "mean": 0.032713772220530596,
+    "n": 36
+   },
+   "rss_mb_after": 572.0078125
+  },
+  "mlp_full42": {
+   "lime_s": {
+    "median": 0.15198250001412816,
+    "mean": 0.15736217222325244,
+    "n": 36
+   },
+   "rss_mb_after": 609.30078125
+  },
+  "random_forest_no_ttl39": {
+   "lime_s": {
+    "median": 0.4607819499797188,
+    "mean": 0.4723919249986971,
+    "n": 36
+   },
+   "treeshap_s": {
+    "median": 1.3947814499988453,
+    "mean": 1.3331191444441275,
+    "n": 36
+   },
+   "rss_mb_after": 967.12109375
+  }
+ },
+ "setup_s": 43.8456831999938,
+ "total_s": 252.64115579999634,
+ "rss_mb_end": 708.5390625,
+ "official_test_used": false
+}

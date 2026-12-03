@@ -1,0 +1,174 @@
+{
+ "thresholds_sha256": "342d5ffff6f2aebc444d235c72ca232b26275b0e06844287487927213191e860",
+ "results": {
+  "random_forest": {
+   "deployed_tau": 1.0,
+   "V_A": {
+    "n": 10,
+    "flagged": 0,
+    "rate": 0.0,
+    "wilson95": [
+     0.0,
+     0.27753
+    ],
+    "clopper_pearson95": [
+     0.0,
+     0.3085
+    ]
+   },
+   "V_N": {
+    "n": 10,
+    "flagged": 1,
+    "rate": 0.1,
+    "wilson95": [
+     0.01788,
+     0.40415
+    ],
+    "clopper_pearson95": [
+     0.00253,
+     0.44502
+    ]
+   },
+   "original_27_flows": {
+    "n": 5,
+    "flagged": 0
+   },
+   "g4_rf_d14_confirmed": {
+    "candidates": 1,
+    "flagged": 1,
+    "wilson95": [
+     0.20655,
+     1.0
+    ],
+    "clopper_pearson95": [
+     0.025,
+     1.0
+    ],
+    "note": "descriptive: candidates cluster within flows",
+    "flows_with_confirmed": 1,
+    "flows_with_an_unflagged_confirmed_candidate": 0,
+    "residual_success_rate_of_27": 0.0,
+    "residual_wilson95": [
+     0.0,
+     0.12456
+    ],
+    "residual_clopper_pearson95": [
+     0.0,
+     0.1277
+    ],
+    "without_defense": {
+     "flows": 12,
+     "of": 27,
+     "wilson95": [
+      0.27586,
+      0.62687
+     ]
+    }
+   },
+   "g4_rf_d8_only": {
+    "candidates": 5,
+    "flagged": 5,
+    "wilson95": [
+     0.56552,
+     1.0
+    ],
+    "clopper_pearson95": [
+     0.47818,
+     1.0
+    ],
+    "note": "separate group; not successful attacks"
+   }
+  },
+  "xgboost": {
+   "deployed_tau": 1.0055100883234747,
+   "V_A": {
+    "n": 10,
+    "flagged": 1,
+    "rate": 0.1,
+    "wilson95": [
+     0.01788,
+     0.40415
+    ],
+    "clopper_pearson95": [
+     0.00253,
+     0.44502
+    ]
+   },
+   "V_N": {
+    "n": 10,
+    "flagged": 0,
+    "rate": 0.0,
+    "wilson95": [
+     0.0,
+     0.27753
+    ],
+    "clopper_pearson95": [
+     0.0,
+     0.3085
+    ]
+   },
+   "original_27_flows": {
+    "n": 5,
+    "flagged": 1
+   }
+  },
+  "mlp": {
+   "deployed_tau": 1.0028090646354968,
+   "V_A": {
+    "n": 10,
+    "flagged": 1,
+    "rate": 0.1,
+    "wilson95": [
+     0.01788,
+     0.40415
+    ],
+    "clopper_pearson95": [
+     0.00253,
+     0.44502
+    ]
+   },
+   "V_N": {
+    "n": 10,
+    "flagged": 1,
+    "rate": 0.1,
+    "wilson95": [
+     0.01788,
+     0.40415
+    ],
+    "clopper_pearson95": [
+     0.00253,
+     0.44502
+    ]
+   },
+   "original_27_flows": {
+    "n": 5,
+    "flagged": 0
+   }
+  }
+ },
+ "timing": {
+  "random_forest": {
+   "screenings": 31,
+   "seconds": 45.2,
+   "seconds_per_screening": 1.457
+  },
+  "xgboost": {
+   "screenings": 25,
+   "seconds": 14.2,
+   "seconds_per_screening": 0.566
+  },
+  "mlp": {
+   "screenings": 25,
+   "seconds": 7.0,
+   "seconds_per_screening": 0.28
+  }
+ },
+ "runner_sha256": "1001910f63051456d447fb8d617c1b6e4a718ef2d9afd9dea95de6462f420d44",
+ "not_screened": {
+  "mlp_no_ttl39_d8_candidates": "separate model; needs its own calibration (decision I-6)",
+  "g1_near_misses": "not stored as feature vectors; not reconstructed (decision I-5)"
+ },
+ "statement": "Non-adaptive evaluation: candidates were found without knowledge of the screen. These results do not establish robustness against an adaptive, threshold-aware attacker, and no candidate is physically valid at packet level.",
+ "official_test_used": false,
+ "smoke": true
+}

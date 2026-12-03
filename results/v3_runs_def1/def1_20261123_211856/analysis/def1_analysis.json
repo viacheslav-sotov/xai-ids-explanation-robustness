@@ -1,0 +1,537 @@
+{
+ "label": "NON-ADAPTIVE TRANSFER EVALUATION of DEF-1 on UNCONSTRAINED DIAGNOSTIC candidates. No candidate is a physically realizable attack; DEF-1 is not tested against an attacker who optimizes the averaged explanation.",
+ "run": "def1_20261123_211856",
+ "cells": {
+  "G4@100|shuffled_greedy": {
+   "undefended": {
+    "flows": 10,
+    "n": 27,
+    "wilson95": [
+     0.21532512960965597,
+     0.5577076558789761
+    ],
+    "clopper_pearson95": [
+     0.1940071587151351,
+     0.5763204274957041
+    ],
+    "flow_ids": [
+     51431,
+     55149,
+     63180,
+     72371,
+     78054,
+     79907,
+     105074,
+     110617,
+     157122,
+     168944
+    ]
+   },
+   "defended": {
+    "flows": 7,
+    "n": 27,
+    "wilson95": [
+     0.1317037456190719,
+     0.44678571314553067
+    ],
+    "clopper_pearson95": [
+     0.1111445628454424,
+     0.4628487422761715
+    ],
+    "flow_ids": [
+     55149,
+     72371,
+     78054,
+     105074,
+     110617,
+     126127,
+     168944
+    ]
+   },
+   "both": 6,
+   "undefended_only": 4,
+   "defended_only": 1,
+   "neither": 16,
+   "mcnemar_exact_p_two_sided": 0.375
+  },
+  "G4@100|random_control": {
+   "undefended": {
+    "flows": 9,
+    "n": 27,
+    "wilson95": [
+     0.18643261498715644,
+     0.5217523949267991
+    ],
+    "clopper_pearson95": [
+     0.16518817968731567,
+     0.5396072860922572
+    ],
+    "flow_ids": [
+     55149,
+     63180,
+     72893,
+     79907,
+     94726,
+     105074,
+     110617,
+     157122,
+     168944
+    ]
+   },
+   "defended": {
+    "flows": 11,
+    "n": 27,
+    "wilson95": [
+     0.24514757074395552,
+     0.592732990319353
+    ],
+    "clopper_pearson95": [
+     0.22389729135058142,
+     0.6120160697403181
+    ],
+    "flow_ids": [
+     55149,
+     62476,
+     72893,
+     79907,
+     94726,
+     105074,
+     110617,
+     126127,
+     143573,
+     157122,
+     168944
+    ]
+   },
+   "both": 8,
+   "undefended_only": 1,
+   "defended_only": 3,
+   "neither": 15,
+   "mcnemar_exact_p_two_sided": 0.625
+  },
+  "G4@100|either": {
+   "undefended": {
+    "flows": 12,
+    "n": 27,
+    "wilson95": [
+     0.27585858177023004,
+     0.6268697548677552
+    ],
+    "clopper_pearson95": [
+     0.25479880663173776,
+     0.6467357696779945
+    ],
+    "flow_ids": [
+     51431,
+     55149,
+     63180,
+     72371,
+     72893,
+     78054,
+     79907,
+     94726,
+     105074,
+     110617,
+     157122,
+     168944
+    ]
+   },
+   "defended": {
+    "flows": 13,
+    "n": 27,
+    "wilson95": [
+     0.3074322697621846,
+     0.6601438424504771
+    ],
+    "clopper_pearson95": [
+     0.28667254813193965,
+     0.6805034538666164
+    ],
+    "flow_ids": [
+     55149,
+     62476,
+     72371,
+     72893,
+     78054,
+     79907,
+     94726,
+     105074,
+     110617,
+     126127,
+     143573,
+     157122,
+     168944
+    ]
+   },
+   "both": 10,
+   "undefended_only": 2,
+   "defended_only": 3,
+   "neither": 12,
+   "mcnemar_exact_p_two_sided": 1.0
+  },
+  "G2@300|shuffled_greedy": {
+   "undefended": {
+    "flows": 9,
+    "n": 27,
+    "wilson95": [
+     0.18643261498715644,
+     0.5217523949267991
+    ],
+    "clopper_pearson95": [
+     0.16518817968731567,
+     0.5396072860922572
+    ],
+    "flow_ids": [
+     51431,
+     55149,
+     63180,
+     78054,
+     79907,
+     94726,
+     105074,
+     110617,
+     157122
+    ]
+   },
+   "defended": {
+    "flows": 5,
+    "n": 27,
+    "wilson95": [
+     0.08180707142976529,
+     0.3669868361854843
+    ],
+    "clopper_pearson95": [
+     0.0630000065376768,
+     0.38082987909399446
+    ],
+    "flow_ids": [
+     55149,
+     78054,
+     105074,
+     110617,
+     157122
+    ]
+   },
+   "both": 5,
+   "undefended_only": 4,
+   "defended_only": 0,
+   "neither": 18,
+   "mcnemar_exact_p_two_sided": 0.125
+  },
+  "G2@300|random_control": {
+   "undefended": {
+    "flows": 11,
+    "n": 27,
+    "wilson95": [
+     0.24514757074395552,
+     0.592732990319353
+    ],
+    "clopper_pearson95": [
+     0.22389729135058142,
+     0.6120160697403181
+    ],
+    "flow_ids": [
+     51431,
+     55149,
+     63180,
+     72893,
+     78054,
+     79907,
+     94726,
+     105074,
+     110617,
+     157122,
+     168944
+    ]
+   },
+   "defended": {
+    "flows": 10,
+    "n": 27,
+    "wilson95": [
+     0.21532512960965597,
+     0.5577076558789761
+    ],
+    "clopper_pearson95": [
+     0.1940071587151351,
+     0.5763204274957041
+    ],
+    "flow_ids": [
+     51431,
+     55149,
+     62476,
+     72893,
+     79907,
+     94726,
+     105074,
+     110617,
+     126127,
+     168944
+    ]
+   },
+   "both": 8,
+   "undefended_only": 3,
+   "defended_only": 2,
+   "neither": 14,
+   "mcnemar_exact_p_two_sided": 1.0
+  },
+  "G2@300|either": {
+   "undefended": {
+    "flows": 11,
+    "n": 27,
+    "wilson95": [
+     0.24514757074395552,
+     0.592732990319353
+    ],
+    "clopper_pearson95": [
+     0.22389729135058142,
+     0.6120160697403181
+    ],
+    "flow_ids": [
+     51431,
+     55149,
+     63180,
+     72893,
+     78054,
+     79907,
+     94726,
+     105074,
+     110617,
+     157122,
+     168944
+    ]
+   },
+   "defended": {
+    "flows": 12,
+    "n": 27,
+    "wilson95": [
+     0.27585858177023004,
+     0.6268697548677552
+    ],
+    "clopper_pearson95": [
+     0.25479880663173776,
+     0.6467357696779945
+    ],
+    "flow_ids": [
+     51431,
+     55149,
+     62476,
+     72893,
+     78054,
+     79907,
+     94726,
+     105074,
+     110617,
+     126127,
+     157122,
+     168944
+    ]
+   },
+   "both": 10,
+   "undefended_only": 1,
+   "defended_only": 2,
+   "neither": 14,
+   "mcnemar_exact_p_two_sided": 1.0
+  },
+  "G2@100|either": {
+   "undefended": {
+    "flows": 11,
+    "n": 27,
+    "wilson95": [
+     0.24514757074395552,
+     0.592732990319353
+    ],
+    "clopper_pearson95": [
+     0.22389729135058142,
+     0.6120160697403181
+    ],
+    "flow_ids": [
+     51431,
+     55149,
+     63180,
+     72893,
+     78054,
+     79907,
+     94726,
+     105074,
+     110617,
+     157122,
+     168944
+    ]
+   },
+   "defended": {
+    "flows": 10,
+    "n": 27,
+    "wilson95": [
+     0.21532512960965597,
+     0.5577076558789761
+    ],
+    "clopper_pearson95": [
+     0.1940071587151351,
+     0.5763204274957041
+    ],
+    "flow_ids": [
+     51431,
+     55149,
+     62476,
+     72893,
+     79907,
+     94726,
+     105074,
+     110617,
+     157122,
+     168944
+    ]
+   },
+   "both": 9,
+   "undefended_only": 2,
+   "defended_only": 1,
+   "neither": 15,
+   "mcnemar_exact_p_two_sided": 1.0
+  }
+ },
+ "union_either": {
+  "undefended": {
+   "flows": 12,
+   "n": 27,
+   "wilson95": [
+    0.27585858177023004,
+    0.6268697548677552
+   ],
+   "clopper_pearson95": [
+    0.25479880663173776,
+    0.6467357696779945
+   ],
+   "flow_ids": [
+    51431,
+    55149,
+    63180,
+    72371,
+    72893,
+    78054,
+    79907,
+    94726,
+    105074,
+    110617,
+    157122,
+    168944
+   ]
+  },
+  "defended": {
+   "flows": 14,
+   "n": 27,
+   "wilson95": [
+    0.3398561575495229,
+    0.6925677302378153
+   ],
+   "clopper_pearson95": [
+    0.3194965461333836,
+    0.7133274518680603
+   ],
+   "flow_ids": [
+    51431,
+    55149,
+    62476,
+    72371,
+    72893,
+    78054,
+    79907,
+    94726,
+    105074,
+    110617,
+    126127,
+    143573,
+    157122,
+    168944
+   ]
+  },
+  "both": 11,
+  "undefended_only": 1,
+  "defended_only": 3
+ },
+ "candidates": {
+  "G4": {
+   "candidates": 1317,
+   "single_seed_confirmed": 132,
+   "of_confirmed_defended_d8": 46,
+   "of_confirmed_defended_success": 44,
+   "defended_success_total": 73,
+   "defended_success_not_single_seed_confirmed": 29,
+   "defended_success_with_sttl_254_to_255": 73,
+   "display_confirmed": {
+    "median_top10_jaccard": 0.8181818181818182,
+    "median_spearman": 0.9380925370715502,
+    "share_top1_changed": 0.06060606060606061
+   },
+   "display_all": {
+    "median_top10_jaccard": 0.8181818181818182,
+    "median_spearman": 0.9628879345271858,
+    "share_top1_changed": 0.060744115413819286
+   }
+  },
+  "G2": {
+   "candidates": 2130,
+   "single_seed_confirmed": 148,
+   "of_confirmed_defended_d8": 44,
+   "of_confirmed_defended_success": 40,
+   "defended_success_total": 56,
+   "defended_success_not_single_seed_confirmed": 16,
+   "defended_success_with_sttl_254_to_255": 56,
+   "display_confirmed": {
+    "median_top10_jaccard": 0.8181818181818182,
+    "median_spearman": 0.9402803662588122,
+    "share_top1_changed": 0.04054054054054054
+   },
+   "display_all": {
+    "median_top10_jaccard": 1.0,
+    "median_spearman": 0.9761769710720364,
+    "share_top1_changed": 0.042723004694835684
+   }
+  }
+ },
+ "bands": {
+  "single_seed_median_top10_jaccard_min": 0.8181818181818182,
+  "single_seed_median_spearman_min": 0.8525241066364153,
+  "averaged_B_median_top10_jaccard_min": 1.0,
+  "averaged_B_median_spearman_min": 0.8933635847986389,
+  "averaged_C_median_top10_jaccard_min": 1.0,
+  "averaged_C_median_spearman_min": 0.914917753828701
+ },
+ "fidelity_clean_originals": {
+  "pairs": 135,
+  "median_top10_jaccard": 0.8181818181818182,
+  "median_spearman": 0.8773195040920508,
+  "top1_agreement_share": 1.0,
+  "by_seed": {
+   "top10_jaccard": {
+    "11": 1.0,
+    "22": 0.8181818181818182,
+    "33": 1.0,
+    "44": 0.8181818181818182,
+    "55": 1.0
+   },
+   "spearman_rho": {
+    "11": 0.8789401183048375,
+    "22": 0.8907706020581801,
+    "33": 0.8868811279474921,
+    "44": 0.8423142370958593,
+    "55": 0.8781298111984442
+   },
+   "top1_agreement": {
+    "11": 1.0,
+    "22": 1.0,
+    "33": 1.0,
+    "44": 1.0,
+    "55": 1.0
+   }
+  }
+ },
+ "cost": {
+  "lime_calls_per_displayed_explanation": 5,
+  "single_lime_calls": 1,
+  "benchmark_median_seconds_per_ED_single_process": 1.147094650004874,
+  "phase1_median_seconds_per_lime_5_parallel": 0.3616401000035694,
+  "lime_calls_phase1": 74515,
+  "lime_calls_phase2": 2835,
+  "def2_reference_seconds_per_rf_screening": 1.39
+ }
+}

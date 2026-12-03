@@ -1,0 +1,8 @@
+{
+ "metrics_hash_ok": true,
+ "rowlevel_hashes_ok": true,
+ "point_mismatches": [],
+ "bootstrap_mismatches": [],
+ "models_checked": 8,
+ "all_checks_pass": true
+}

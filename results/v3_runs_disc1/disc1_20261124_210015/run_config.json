@@ -1,0 +1,56 @@
+{
+  "header": {
+    "code_sha256": {
+      "experiments/disc1_spec_v3.json": "713bd60c9a704e515cbd5542e0d289af8d72c2df30cbb69e4305802bbe5b354a",
+      "experiments/unsw_disc1.py": "7493accccc6292b95f48161346eb2f42f8b895cf4e2028dac6762ccba759b0e6",
+      "experiments/unsw_step6_g4.py": "05430bf475858f679d02544dcac67d75a6c1cc62192fb1d927165f2dde4652d7",
+      "experiments/unsw_targeted_heldout.py": "dea21c631c8850db765d50ed8737419e53eb88d45b6fe8be3de9591517c2405a",
+      "src/unsw/v3_explain.py": "c13351f35b33af797107ad3d9d99a306cf23ce45fbb37da06c759aaed15b4fe9"
+    },
+    "flows": [
+      48130,
+      51431,
+      55149,
+      57194,
+      62476,
+      63180,
+      64096,
+      64353,
+      72371,
+      72893,
+      78054,
+      79907,
+      80195,
+      94726,
+      105074,
+      108593,
+      110617,
+      113117,
+      114574,
+      126127,
+      126194,
+      128544,
+      139470,
+      143573,
+      157122,
+      168944,
+      169358
+    ],
+    "inputs_sha256": {
+      "g4_run": "results/v3_runs_g4/g4v3_primary_20261119_045238",
+      "heldout_random_forest_full42.csv.gz": "5d328cb522ee394b0e84be354d65a74c17d432169b3e8b82e83aef627fc19b3c"
+    },
+    "model_sha256": "abda2ca069cc6c9e1d6ce90f9bf5d2ee8e2e8f9374a7840c7c7c6bbf4d4ed757",
+    "settings_hash": {
+      "T0": "2c1559787c277ff0beeddfa7c572886ccdb5b4915b9fbb8711d9aedb14de4c68",
+      "T1": "c887b5c906dd2329a5d91ecbfa489e45a267ac516b90643225e8a6905aa7a221",
+      "T2": "3276fb37f1166420578d505773f6d65edcfe627b86b6771d786829a30ecdd5ac",
+      "T3": "5ea13ab6a6588011395b50a9f87e1d89a639b099beef6ca67aad9c6aed972e25",
+      "T4": "ad47a9f25d28cc73aee1af806c6df08f93e98ad66e1da049819d72ccd547a9c2"
+    },
+    "smoke": false,
+    "spec_sha256": "713bd60c9a704e515cbd5542e0d289af8d72c2df30cbb69e4305802bbe5b354a"
+  },
+  "label": "EXPLAINER INTERVENTION on UNCONSTRAINED DIAGNOSTIC candidates (G4 policy unconstrained_g4_v1). The model, its predictions and every input vector are fixed; only the LIME explainer's discretization is changed. No candidate is a physically realizable attack. Results describe this LIME configuration's response for this Random Forest and these frozen candidates.",
+  "official_test_used": false
+}

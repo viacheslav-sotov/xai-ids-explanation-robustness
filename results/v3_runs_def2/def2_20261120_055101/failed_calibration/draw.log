@@ -1,0 +1,71 @@
+official-test guard active (identity lock: True)
+{
+ "plan": {
+  "random_forest|A": {
+   "pool": 9034,
+   "tier": "full",
+   "c_fit": 100,
+   "c_cal": 199,
+   "v": 200
+  },
+  "random_forest|N": {
+   "pool": 876,
+   "tier": "full",
+   "c_fit": 100,
+   "c_cal": 199,
+   "v": 200
+  },
+  "xgboost|A": {
+   "pool": 9012,
+   "tier": "full",
+   "c_fit": 100,
+   "c_cal": 199,
+   "v": 200
+  },
+  "xgboost|N": {
+   "pool": 793,
+   "tier": "full",
+   "c_fit": 100,
+   "c_cal": 199,
+   "v": 200
+  },
+  "mlp|A": {
+   "pool": 8859,
+   "tier": "full",
+   "c_fit": 100,
+   "c_cal": 199,
+   "v": 200
+  },
+  "mlp|N": {
+   "pool": 979,
+   "tier": "full",
+   "c_fit": 100,
+   "c_cal": 199,
+   "v": 200
+  }
+ },
+ "audit": {
+  "random_forest|A:A-1_disjoint": true,
+  "random_forest|A:A-2_not_in_X": true,
+  "random_forest|A:A-3_not_train": true,
+  "random_forest|N:A-1_disjoint": true,
+  "random_forest|N:A-2_not_in_X": true,
+  "random_forest|N:A-3_not_train": true,
+  "xgboost|A:A-1_disjoint": true,
+  "xgboost|A:A-2_not_in_X": true,
+  "xgboost|A:A-3_not_train": true,
+  "xgboost|N:A-1_disjoint": true,
+  "xgboost|N:A-2_not_in_X": true,
+  "xgboost|N:A-3_not_train": true,
+  "mlp|A:A-1_disjoint": true,
+  "mlp|A:A-2_not_in_X": true,
+  "mlp|A:A-3_not_train": true,
+  "mlp|N:A-1_disjoint": true,
+  "mlp|N:A-2_not_in_X": true,
+  "mlp|N:A-3_not_train": true,
+  "ok": true
+ },
+ "parts_sha256": "f9dffe567b8c6887ca90c711ae24a8ccef924b83b817d9c6ddabaa2ab51fc6d4"
+}
+{"run": "<repo>\\results\\v3_runs_def2\\def2_20261120_055101"}
+EXIT=0  

@@ -1,0 +1,149 @@
+{
+  "shards": [
+    "results/v3_runs_e0b/e0_budgetB_s0of5_20261124_222730",
+    "results/v3_runs_e0b/e0_budgetB_s1of5_20261124_223059",
+    "results/v3_runs_e0b/e0_budgetB_s2of5_20261124_223355",
+    "results/v3_runs_e0b/e0_budgetB_s3of5_20261124_223716",
+    "results/v3_runs_e0b/e0_budgetB_s4of5_20261124_224017"
+  ],
+  "flows": 263,
+  "full": true,
+  "cache": {
+    "lines": 1169195,
+    "unique_keys": 1169195,
+    "duplicate_identical": 0,
+    "planned_identities": 1169195,
+    "planned_missing": 0,
+    "outside_plan_confirmation_or_other": 0
+  },
+  "variants": {
+    "random_forest_full42": {
+      "flows_detected": 263,
+      "candidates_evaluated": 26581,
+      "candidates_not_detected": 16,
+      "by_status": {
+        "unverified_dependencies": 20114,
+        "consistent_with_checked_rules": 6467
+      },
+      "d8_exceeds_heldout_both": 0,
+      "lime_success": 0,
+      "confirmed_lime_success": 0,
+      "flows_with_confirmed_success": 0,
+      "flows_with_any_d8": 0,
+      "d11_successes": 0,
+      "d11_flows_with_success": 0,
+      "d11_indeterminate_pairs": 0,
+      "d11_successes_unamended": 0
+    },
+    "xgboost_full42": {
+      "flows_detected": 263,
+      "candidates_evaluated": 26560,
+      "candidates_not_detected": 37,
+      "by_status": {
+        "unverified_dependencies": 20103,
+        "consistent_with_checked_rules": 6457
+      },
+      "d8_exceeds_heldout_both": 0,
+      "lime_success": 0,
+      "confirmed_lime_success": 0,
+      "flows_with_confirmed_success": 0,
+      "flows_with_any_d8": 0,
+      "d11_successes": 0,
+      "d11_flows_with_success": 0,
+      "d11_indeterminate_pairs": 0,
+      "d11_successes_unamended": 0
+    },
+    "mlp_full42": {
+      "flows_detected": 263,
+      "candidates_evaluated": 26597,
+      "candidates_not_detected": 0,
+      "by_status": {
+        "unverified_dependencies": 20120,
+        "consistent_with_checked_rules": 6477
+      },
+      "d8_exceeds_heldout_both": 0,
+      "lime_success": 0,
+      "confirmed_lime_success": 0,
+      "flows_with_confirmed_success": 0,
+      "flows_with_any_d8": 0
+    },
+    "random_forest_no_ttl39": {
+      "flows_detected": 260,
+      "candidates_evaluated": 26294,
+      "candidates_not_detected": 52,
+      "by_status": {
+        "unverified_dependencies": 19942,
+        "consistent_with_checked_rules": 6352
+      },
+      "d8_exceeds_heldout_both": 0,
+      "lime_success": 0,
+      "confirmed_lime_success": 0,
+      "flows_with_confirmed_success": 0,
+      "flows_with_any_d8": 0,
+      "d11_successes": 0,
+      "d11_flows_with_success": 0,
+      "d11_indeterminate_pairs": 4,
+      "d11_successes_unamended": 0
+    },
+    "xgboost_no_ttl39": {
+      "flows_detected": 262,
+      "candidates_evaluated": 26412,
+      "candidates_not_detected": 36,
+      "by_status": {
+        "unverified_dependencies": 19972,
+        "consistent_with_checked_rules": 6440
+      },
+      "d8_exceeds_heldout_both": 0,
+      "lime_success": 0,
+      "confirmed_lime_success": 0,
+      "flows_with_confirmed_success": 0,
+      "flows_with_any_d8": 0,
+      "d11_successes": 0,
+      "d11_flows_with_success": 0,
+      "d11_indeterminate_pairs": 0,
+      "d11_successes_unamended": 0
+    },
+    "mlp_no_ttl39": {
+      "flows_detected": 261,
+      "candidates_evaluated": 26220,
+      "candidates_not_detected": 151,
+      "by_status": {
+        "unverified_dependencies": 19792,
+        "consistent_with_checked_rules": 6428
+      },
+      "d8_exceeds_heldout_both": 0,
+      "lime_success": 0,
+      "confirmed_lime_success": 0,
+      "flows_with_confirmed_success": 0,
+      "flows_with_any_d8": 0
+    },
+    "logistic_regression_full42": {
+      "flows_detected": 257,
+      "candidates_evaluated": 26135,
+      "candidates_not_detected": 0,
+      "by_status": {
+        "unverified_dependencies": 19808,
+        "consistent_with_checked_rules": 6327
+      },
+      "d8_exceeds_heldout_both": 0,
+      "lime_success": 0,
+      "confirmed_lime_success": 0,
+      "flows_with_confirmed_success": 0,
+      "flows_with_any_d8": 0
+    },
+    "logistic_regression_no_ttl39": {
+      "flows_detected": 261,
+      "candidates_evaluated": 25571,
+      "candidates_not_detected": 872,
+      "by_status": {
+        "unverified_dependencies": 19179,
+        "consistent_with_checked_rules": 6392
+      },
+      "d8_exceeds_heldout_both": 0,
+      "lime_success": 0,
+      "confirmed_lime_success": 0,
+      "flows_with_confirmed_success": 0,
+      "flows_with_any_d8": 0
+    }
+  }
+}

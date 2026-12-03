@@ -1,0 +1,178 @@
+START 2026-11-20T02:39:26.065574 <repo>\.venv\Scripts\python.exe -u experiments\run_guarded.py experiments\unsw_v3_def2.py --phase evaluate --run results\v3_runs_def2\def2_20261120_065635
+official-test guard active (identity lock: True)
+{
+ "thresholds_sha256": "5e40bd7381f0e51e67369d40530fd17456fc9f5dff18dd34a08192c79982d11c",
+ "results": {
+  "random_forest": {
+   "deployed_tau": 0.995,
+   "V_A": {
+    "n": 200,
+    "flagged": 2,
+    "rate": 0.01,
+    "wilson95": [
+     0.00275,
+     0.03572
+    ],
+    "clopper_pearson95": [
+     0.00121,
+     0.03565
+    ]
+   },
+   "V_N": {
+    "n": 200,
+    "flagged": 1,
+    "rate": 0.005,
+    "wilson95": [
+     0.00088,
+     0.02777
+    ],
+    "clopper_pearson95": [
+     0.00013,
+     0.02754
+    ]
+   },
+   "original_27_flows": {
+    "n": 27,
+    "flagged": 0
+   },
+   "g4_rf_d14_confirmed": {
+    "candidates": 132,
+    "flagged": 100,
+    "wilson95": [
+     0.67786,
+     0.82273
+    ],
+    "clopper_pearson95": [
+     0.67534,
+     0.82789
+    ],
+    "note": "descriptive: candidates cluster within flows",
+    "flows_with_confirmed": 12,
+    "flows_with_an_unflagged_confirmed_candidate": 6,
+    "residual_success_rate_of_27": 0.22222,
+    "residual_wilson95": [
+     0.10607,
+     0.40757
+    ],
+    "residual_clopper_pearson95": [
+     0.08622,
+     0.42258
+    ],
+    "without_defense": {
+     "flows": 12,
+     "of": 27,
+     "wilson95": [
+      0.27586,
+      0.62687
+     ]
+    }
+   },
+   "g4_rf_d8_only": {
+    "candidates": 172,
+    "flagged": 158,
+    "wilson95": [
+     0.86802,
+     0.9509
+    ],
+    "clopper_pearson95": [
+     0.8672,
+     0.95479
+    ],
+    "note": "separate group; not successful attacks"
+   }
+  },
+  "xgboost": {
+   "deployed_tau": 1.0158730158730158,
+   "V_A": {
+    "n": 200,
+    "flagged": 3,
+    "rate": 0.015,
+    "wilson95": [
+     0.00511,
+     0.04317
+    ],
+    "clopper_pearson95": [
+     0.0031,
+     0.04321
+    ]
+   },
+   "V_N": {
+    "n": 200,
+    "flagged": 4,
+    "rate": 0.02,
+    "wilson95": [
+     0.0078,
+     0.05029
+    ],
+    "clopper_pearson95": [
+     0.00548,
+     0.05041
+    ]
+   },
+   "original_27_flows": {
+    "n": 27,
+    "flagged": 0
+   }
+  },
+  "mlp": {
+   "deployed_tau": 0.995,
+   "V_A": {
+    "n": 200,
+    "flagged": 1,
+    "rate": 0.005,
+    "wilson95": [
+     0.00088,
+     0.02777
+    ],
+    "clopper_pearson95": [
+     0.00013,
+     0.02754
+    ]
+   },
+   "V_N": {
+    "n": 200,
+    "flagged": 3,
+    "rate": 0.015,
+    "wilson95": [
+     0.00511,
+     0.04317
+    ],
+    "clopper_pearson95": [
+     0.0031,
+     0.04321
+    ]
+   },
+   "original_27_flows": {
+    "n": 27,
+    "flagged": 2
+   }
+  }
+ },
+ "timing": {
+  "random_forest": {
+   "screenings": 731,
+   "seconds": 1012.2,
+   "seconds_per_screening": 1.385
+  },
+  "xgboost": {
+   "screenings": 427,
+   "seconds": 235.1,
+   "seconds_per_screening": 0.551
+  },
+  "mlp": {
+   "screenings": 427,
+   "seconds": 120.1,
+   "seconds_per_screening": 0.281
+  }
+ },
+ "runner_sha256": "34577cb97d6f5f63feef20fe43671539f79bd44bc825bc02af23067c66553cbc",
+ "not_screened": {
+  "mlp_no_ttl39_d8_candidates": "separate model; needs its own calibration (decision I-6)",
+  "g1_near_misses": "not stored as feature vectors; not reconstructed (decision I-5)"
+ },
+ "statement": "Non-adaptive evaluation: candidates were found without knowledge of the screen. These results do not establish robustness against an adaptive, threshold-aware attacker, and no candidate is physically valid at packet level.",
+ "official_test_used": false,
+ "smoke": false
+}
+
+EXIT=0 END 2026-11-20T03:02:53.867833

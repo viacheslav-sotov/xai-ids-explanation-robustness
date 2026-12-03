@@ -1,0 +1,26 @@
+START 2026-11-23T18:02:08.817327 .venv\Scripts\python.exe experiments/run_guarded.py experiments/unsw_def2_adaptive.py --search <repo>\results\v3_runs_def2_adaptive\d2a_20261124_000207 --shard 4 --of 5
+official-test guard active (identity lock: True)
+[shard 4/5] 5/108 d2a_random_forest_full42_s64353_shuffled_o105 1529s
+[shard 4/5] 10/108 d2a_random_forest_full42_s126194_shuffled_o110 3046s
+[shard 4/5] 15/108 d2a_random_forest_full42_s51431_random_c205 4396s
+[shard 4/5] 20/108 d2a_random_forest_full42_s80195_random_c210 5750s
+[shard 4/5] 25/108 d2a_random_forest_full42_s79907_shuffled_o105 7005s
+[shard 4/5] 30/108 d2a_random_forest_full42_s113117_shuffled_o110 8406s
+[shard 4/5] 35/108 d2a_random_forest_full42_s169358_random_c205 9866s
+[shard 4/5] 40/108 d2a_random_forest_full42_s64096_random_c210 11281s
+[shard 4/5] 45/108 d2a_random_forest_full42_s139470_shuffled_o105 12641s
+[shard 4/5] 50/108 d2a_random_forest_full42_s62476_shuffled_o110 13971s
+[shard 4/5] 55/108 d2a_random_forest_full42_s72371_random_c205 15365s
+[shard 4/5] 60/108 d2a_random_forest_full42_s108593_random_c210 16707s
+[shard 4/5] 65/108 d2a_random_forest_full42_s157122_shuffled_o105 18073s
+[shard 4/5] 70/108 d2a_random_forest_full42_s143573_shuffled_o110 19456s
+[shard 4/5] 75/108 d2a_random_forest_full42_s63180_random_c205 20845s
+[shard 4/5] 80/108 d2a_random_forest_full42_s105074_random_c210 22159s
+[shard 4/5] 85/108 d2a_random_forest_full42_s94726_shuffled_o105 23488s
+[shard 4/5] 90/108 d2a_random_forest_full42_s110617_shuffled_o110 24779s
+[shard 4/5] 95/108 d2a_random_forest_full42_s78054_random_c205 26058s
+[shard 4/5] 100/108 d2a_random_forest_full42_s55149_random_c210 27308s
+[shard 4/5] 105/108 d2a_random_forest_full42_s168944_shuffled_o105 28747s
+{'shard': 4, 'tasks': 108, 'ran': 108, 'seconds': 29487.3, 'screen_median_seconds': 2.3075497999961954}
+
+EXIT=0 END 2026-11-24T02:14:20.247702

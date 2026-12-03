@@ -1,0 +1,16 @@
+{
+ "measured_hash_ok": true,
+ "comparison_hash_ok": true,
+ "prediction_mismatches_vs_repair": 0,
+ "agreement_flag_mismatches": 0,
+ "summary_recount_matches": true,
+ "n_edited": 216,
+ "rerun_determinism": {
+  "measured_csv_identical": true,
+  "pcaps_identical": "240/240 SHA-256 identical",
+  "measured_sha256": "a5899669176d6b4fd01e1da3d676cc5dbaa7758558810eda7e97445737054a1e"
+ },
+ "post_hoc_observation": {
+  "argus_srcload_floor_mean_formula": "(sbytes - floor(sbytes/spkts))*8/dur reproduces Argus SrcLoad on 240/240 flows; the round(sbytes/spkts) version on 190/240. Descriptive only; no formula was changed."
+ }
+}

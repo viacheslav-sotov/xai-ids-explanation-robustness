@@ -1,0 +1,37 @@
+START 2026-11-23T17:21:15.999130 .venv\Scripts\python.exe -m pytest -q -p no:cacheprovider
+........................................................................ [ 15%]
+........................................................................ [ 30%]
+........................................................................ [ 45%]
+........................................................................ [ 61%]
+........................................................................ [ 76%]
+........................................................................ [ 91%]
+......................................                                   [100%]
+============================== warnings summary ===============================
+.venv\Lib\site-packages\shap\plots\colors\_colors.py:47
+  <repo>\.venv\Lib\site-packages\shap\plots\colors\_colors.py:47: PendingDeprecationWarning: The set_bad function will be deprecated in a future version. Use cmap.with_extremes(bad=...) or Colormap(bad=...) instead.
+    red_blue.set_bad(gray_rgb.tolist(), 1.0)
+
+.venv\Lib\site-packages\shap\plots\colors\_colors.py:48
+  <repo>\.venv\Lib\site-packages\shap\plots\colors\_colors.py:48: PendingDeprecationWarning: The set_over function will be deprecated in a future version. Use cmap.with_extremes(over=...) or Colormap(over=...) instead.
+    red_blue.set_over(gray_rgb.tolist(), 1.0)
+
+.venv\Lib\site-packages\shap\plots\colors\_colors.py:49
+  <repo>\.venv\Lib\site-packages\shap\plots\colors\_colors.py:49: PendingDeprecationWarning: The set_under function will be deprecated in a future version. Use cmap.with_extremes(under=...) or Colormap(under=...) instead.
+    red_blue.set_under(gray_rgb.tolist(), 1.0)  # "under" is incorrectly used instead of "bad" in the scatter plot
+
+tests/test_nested_cv.py: 17 warnings
+  <repo>\.venv\Lib\site-packages\sklearn\model_selection\_split.py:1036: UserWarning: The least populated class in y has only 4 members, which is less than n_splits=5.
+    warnings.warn(
+
+tests/test_v3_def2.py::test_screenable_rule_rejects_unseen_categories_and_non_finite_values
+  <repo>\src\unsw\v3_explain.py:74: Pandas4Warning: Constructing a Categorical with a dtype and values containing non-null entries not in that dtype's categories is deprecated and will raise in a future version.
+    codes = pd.Categorical(X[c].astype(str), categories=self.categories[c]).codes
+
+tests/test_v3_pipelines.py::test_scaled_mlp_fits_and_params_are_set
+  <repo>\.venv\Lib\site-packages\sklearn\neural_network\_multilayer_perceptron.py:785: ConvergenceWarning: Stochastic Optimizer: Maximum iterations (30) reached and the optimization hasn't converged yet.
+    warnings.warn(
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+470 passed, 22 warnings in 486.27s (0:08:06)
+
+EXIT=0 END 2026-11-23T17:29:25.292827

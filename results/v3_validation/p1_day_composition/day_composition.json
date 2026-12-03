@@ -1,0 +1,262 @@
+{
+ "label": "post-hoc descriptive check; not predeclared; no causal interpretation",
+ "p1_run": "official_20261120_110058",
+ "p1_rowlevel_hashes_verified": true,
+ "official_test_file_opened": false,
+ "raw_sha256": {
+  "UNSW-NB15_1.csv": "7d851bbeabd27894ce39c8e78835c73341fc946652fb7743b9eff193b55eb511",
+  "UNSW-NB15_2.csv": "6130ad02873cc6069ae695cf2844f2e8c2e9a9a1b7532dd82ab8f202757cacf8",
+  "UNSW-NB15_3.csv": "ae990a96c3dfcd425ce2801aadb1727a34d5e0ae6d8215dbcdae60dedfaef640",
+  "UNSW-NB15_4.csv": "cdf563692d51d405541dd659ddcdad9fa01f001f05fe9fc4b67f00ca12fbc96a"
+ },
+ "rows": 82332,
+ "match_status": {
+  "multiple": 43396,
+  "unique": 38936
+ },
+ "unique_match_agreement": {
+  "dur": 1.0,
+  "proto": 1.0,
+  "service": 1.0,
+  "state": 1.0,
+  "spkts": 1.0,
+  "dpkts": 1.0,
+  "sbytes": 1.0,
+  "dbytes": 1.0,
+  "rate": 0.999897,
+  "sttl": 1.0,
+  "dttl": 1.0,
+  "sload": 1.0,
+  "dload": 1.0,
+  "sloss": 1.0,
+  "dloss": 1.0,
+  "sinpkt": 1.0,
+  "dinpkt": 1.0,
+  "sjit": 1.0,
+  "djit": 1.0,
+  "swin": 1.0,
+  "stcpb": 1.0,
+  "dtcpb": 1.0,
+  "dwin": 1.0,
+  "tcprtt": 1.0,
+  "synack": 1.0,
+  "ackdat": 1.0,
+  "smean": 1.0,
+  "dmean": 1.0,
+  "trans_depth": 1.0,
+  "response_body_len": 1.0,
+  "ct_srv_src": 1.0,
+  "ct_state_ttl": 1.0,
+  "ct_dst_ltm": 1.0,
+  "ct_src_dport_ltm": 1.0,
+  "ct_dst_sport_ltm": 1.0,
+  "ct_dst_src_ltm": 1.0,
+  "is_ftp_login": 1.0,
+  "ct_ftp_cmd": 1.0,
+  "ct_flw_http_mthd": 1.0,
+  "ct_src_ltm": 1.0,
+  "ct_srv_dst": 1.0,
+  "is_sm_ips_ports": 1.0,
+  "label": 1.0,
+  "attack_cat": 1.0
+ },
+ "reliable": true,
+ "runner_sha256": "0207aeef48d65af0c9b283ff2ef2b04e14a714008e85a1c8c4c3531a187d2be5",
+ "day_composition": {
+  "Feb18": {
+   "normal": 15577,
+   "attack": 8971
+  },
+  "Jan22": {
+   "normal": 12871,
+   "attack": 12046
+  },
+  "ambiguous (both days)": {
+   "normal": 8552,
+   "attack": 24315
+  }
+ },
+ "day_composition_by_status": {
+  "multiple|ambiguous (both days)": 32867,
+  "unique|Jan22": 20798,
+  "unique|Feb18": 18138,
+  "multiple|Feb18": 6410,
+  "multiple|Jan22": 4119
+ },
+ "categories_by_day": {
+  "Feb18": {
+   "Analysis": 119,
+   "Backdoor": 46,
+   "DoS": 1862,
+   "Exploits": 4788,
+   "Fuzzers": 826,
+   "Generic": 138,
+   "Normal": 15577,
+   "Reconnaissance": 1028,
+   "Shellcode": 144,
+   "Worms": 20
+  },
+  "Jan22": {
+   "Analysis": 264,
+   "Backdoor": 272,
+   "DoS": 895,
+   "Exploits": 4855,
+   "Fuzzers": 3931,
+   "Generic": 571,
+   "Normal": 12871,
+   "Reconnaissance": 1061,
+   "Shellcode": 174,
+   "Worms": 23
+  },
+  "ambiguous (both days)": {
+   "Analysis": 294,
+   "Backdoor": 265,
+   "DoS": 1332,
+   "Exploits": 1489,
+   "Fuzzers": 1305,
+   "Generic": 18162,
+   "Normal": 8552,
+   "Reconnaissance": 1407,
+   "Shellcode": 60,
+   "Worms": 1
+  }
+ },
+ "false_positives_by_day": {
+  "random_forest|full42": {
+   "Feb18": {
+    "normals": 15577,
+    "false_positives": 8213,
+    "fpr": 0.5273
+   },
+   "Jan22": {
+    "normals": 12871,
+    "false_positives": 7,
+    "fpr": 0.0005
+   },
+   "ambiguous (both days)": {
+    "normals": 8552,
+    "false_positives": 1881,
+    "fpr": 0.2199
+   }
+  },
+  "random_forest|no_ttl39": {
+   "Feb18": {
+    "normals": 15577,
+    "false_positives": 8218,
+    "fpr": 0.5276
+   },
+   "Jan22": {
+    "normals": 12871,
+    "false_positives": 49,
+    "fpr": 0.0038
+   },
+   "ambiguous (both days)": {
+    "normals": 8552,
+    "false_positives": 1893,
+    "fpr": 0.2214
+   }
+  },
+  "xgboost|full42": {
+   "Feb18": {
+    "normals": 15577,
+    "false_positives": 7954,
+    "fpr": 0.5106
+   },
+   "Jan22": {
+    "normals": 12871,
+    "false_positives": 5,
+    "fpr": 0.0004
+   },
+   "ambiguous (both days)": {
+    "normals": 8552,
+    "false_positives": 1959,
+    "fpr": 0.2291
+   }
+  },
+  "xgboost|no_ttl39": {
+   "Feb18": {
+    "normals": 15577,
+    "false_positives": 7884,
+    "fpr": 0.5061
+   },
+   "Jan22": {
+    "normals": 12871,
+    "false_positives": 38,
+    "fpr": 0.003
+   },
+   "ambiguous (both days)": {
+    "normals": 8552,
+    "false_positives": 1880,
+    "fpr": 0.2198
+   }
+  },
+  "mlp|full42": {
+   "Feb18": {
+    "normals": 15577,
+    "false_positives": 8299,
+    "fpr": 0.5328
+   },
+   "Jan22": {
+    "normals": 12871,
+    "false_positives": 15,
+    "fpr": 0.0012
+   },
+   "ambiguous (both days)": {
+    "normals": 8552,
+    "false_positives": 1739,
+    "fpr": 0.2033
+   }
+  },
+  "mlp|no_ttl39": {
+   "Feb18": {
+    "normals": 15577,
+    "false_positives": 8449,
+    "fpr": 0.5424
+   },
+   "Jan22": {
+    "normals": 12871,
+    "false_positives": 50,
+    "fpr": 0.0039
+   },
+   "ambiguous (both days)": {
+    "normals": 8552,
+    "false_positives": 1721,
+    "fpr": 0.2012
+   }
+  },
+  "logistic_regression|full42": {
+   "Feb18": {
+    "normals": 15577,
+    "false_positives": 12324,
+    "fpr": 0.7912
+   },
+   "Jan22": {
+    "normals": 12871,
+    "false_positives": 10,
+    "fpr": 0.0008
+   },
+   "ambiguous (both days)": {
+    "normals": 8552,
+    "false_positives": 1999,
+    "fpr": 0.2337
+   }
+  },
+  "logistic_regression|no_ttl39": {
+   "Feb18": {
+    "normals": 15577,
+    "false_positives": 12404,
+    "fpr": 0.7963
+   },
+   "Jan22": {
+    "normals": 12871,
+    "false_positives": 64,
+    "fpr": 0.005
+   },
+   "ambiguous (both days)": {
+    "normals": 8552,
+    "false_positives": 2004,
+    "fpr": 0.2343
+   }
+  }
+ }
+}

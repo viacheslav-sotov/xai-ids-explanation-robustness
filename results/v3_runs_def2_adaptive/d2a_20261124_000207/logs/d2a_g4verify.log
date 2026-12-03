@@ -1,0 +1,50 @@
+START 2026-11-24T03:41:51.205297 .venv\Scripts\python.exe <local-helpers>\g4s_final_verify.py <repo>
+{
+ "secondary": [
+  1635,
+  0,
+  [],
+  1635
+ ],
+ "g1": [
+  16533,
+  0,
+  []
+ ],
+ "g4_primary": [
+  1635,
+  0,
+  []
+ ],
+ "e0": {
+  "e0_budgetA_20261118_091053": [
+   6,
+   0,
+   []
+  ],
+  "e0_budgetA_20261118_145439": [
+   12,
+   0,
+   []
+  ],
+  "e0_budgetA_20261118_204015": [
+   27,
+   0,
+   []
+  ]
+ },
+ "audit_cache_sha_matches_manifest": true,
+ "audit_ok": true,
+ "analysis_status_matches": true,
+ "analysis_unique_matches_status": {
+  "mlp_no_ttl39": true,
+  "random_forest_no_ttl39": true,
+  "xgboost_no_ttl39": true
+ },
+ "analysis.json": "2f721f4dbf141791",
+ "full42_vs_no_ttl39.json": "02c43062db628202",
+ "g4_secondary_20261119_182220_audit.json": "91d9bb2321edbd46",
+ "g4_secondary_file_manifest.json": "2129ec9dcb451eee"
+}
+
+EXIT=0 END 2026-11-24T03:46:45.301604

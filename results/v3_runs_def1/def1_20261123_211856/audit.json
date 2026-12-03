@@ -1,0 +1,18 @@
+{
+ "run": "def1_20261123_211856",
+ "checks": {
+  "C1_hashes_ok": true,
+  "C1_g2_g4_files_checked": 2194,
+  "C7_seeds_disjoint": true,
+  "C2_vectors": 2959,
+  "C2_identical": true,
+  "C3_candidates": 2932,
+  "C3_flag_mismatches": 0,
+  "C3_max_abs_diff": 4.440892098500626e-16,
+  "C4_fresh_max_abs_diff": 0.0,
+  "C5_fidelity_rows": 135,
+  "C5_max_abs_diff": 3.3306690738754696e-16,
+  "C6_mismatches": 0
+ },
+ "ok": true
+}

@@ -1,0 +1,27 @@
+{
+  "candidates": 2932,
+  "header": {
+    "code_sha256": {
+      "experiments/def1_spec_v3.json": "d94174600243ca009e0592bab3c8cd5bfa101a20e7cc56edcb788d17f4f4e81b",
+      "experiments/unsw_def1.py": "1f0f2390cbd2b3a8c9a84b2b6b0e452f852af1be6dec957baa64ac523a099008",
+      "experiments/unsw_step6_g4.py": "05430bf475858f679d02544dcac67d75a6c1cc62192fb1d927165f2dde4652d7",
+      "experiments/unsw_v3_g4.py": "75e36665f669a86717c668ee983ba5bdafa3702bf7784135c4b64e4142f6dab2",
+      "src/unsw/v3_explain.py": "c13351f35b33af797107ad3d9d99a306cf23ce45fbb37da06c759aaed15b4fe9"
+    },
+    "inputs_sha256": {
+      "G2/checkpoints_random_forest_full42.csv.gz": "f0acbc64b16e024295686a5e2c93181d276edee18a6d67e5b8d0152792cbb83e",
+      "G2/heldout_random_forest_full42.csv.gz": "e9769e673d0696cf5a9a56c279b509296b3fc533a10c43e31c06b7f4791d6173",
+      "G4/checkpoints_random_forest_full42.csv.gz": "c2ce06abb67643568df7657a50bbd2143e8f91c4fd0efb45e9fb6f497b3a8076",
+      "G4/heldout_random_forest_full42.csv.gz": "5d328cb522ee394b0e84be354d65a74c17d432169b3e8b82e83aef627fc19b3c"
+    },
+    "lime_settings_sha256": "2c1559787c277ff0beeddfa7c572886ccdb5b4915b9fbb8711d9aedb14de4c68",
+    "model_sha256": "abda2ca069cc6c9e1d6ce90f9bf5d2ee8e2e8f9374a7840c7c7c6bbf4d4ed757",
+    "smoke": false,
+    "spec_sha256": "d94174600243ca009e0592bab3c8cd5bfa101a20e7cc56edcb788d17f4f4e81b",
+    "vectors_sha256": "65f128baca6c9859b922168854ae41a3e221f38256a46e482f1bcfa786c6c9e3"
+  },
+  "label": "NON-ADAPTIVE TRANSFER EVALUATION of DEF-1 on UNCONSTRAINED DIAGNOSTIC candidates. No candidate is a physically realizable attack; DEF-1 is not tested against an attacker who optimizes the averaged explanation.",
+  "official_test_used": false,
+  "originals": 27,
+  "vectors": 2959
+}

@@ -1,0 +1,62 @@
+{
+ "runner_sha256": "156f66b24fbeeb2880e5c8a19bdac3f0c085892a3669a7f34d6b7c7469f712eb",
+ "build_manifest_sha256": "871f81e589c31d2f1a615746108901c40e6b1c58277fc953b3e0bedd86a161ba",
+ "metrics_sha256": "ac94fc5b1ee6c2baa2005e7996d06e0ea99a383b724ece7ad2814eb04fcbb371",
+ "rowlevel_sha256": {
+  "predictions_T.csv.gz": "67b5e5d8fcf15b3639f68fda1b5161e92f79802f78cbf19c88539fb12bf98fe4",
+  "predictions_R.csv.gz": "6db35de73c25d49537c111b224b33ddf43677a7f56e07543727a1b933951e75d"
+ },
+ "configs": {
+  "random_forest|full42": {
+   "pinned_sha256": "abda2ca069cc6c9e1d6ce90f9bf5d2ee8e2e8f9374a7840c7c7c6bbf4d4ed757",
+   "params_sha256": "3be0c055c2ad9d38080b42cee18c49caf7c1d2cae782b8c4536b816047e7b065"
+  },
+  "random_forest|no_ttl39": {
+   "pinned_sha256": "8f270ee3597289f22320d25908d866cd0d21194ce7a7a06b574b182313b1c7d4",
+   "params_sha256": "484da019f1ea763dd63e069c296110eb4df6bb72e9361f933f4bc9b0209ce50f"
+  },
+  "xgboost|full42": {
+   "pinned_sha256": "670fbcf2b1ac6c7610452ed07bd447f05568e899dd1630da4c9d3e05cf6332a2",
+   "params_sha256": "21e89c578d942946120f058364fbf094f77ae2ba7cef67c54392f62a1281903b"
+  },
+  "xgboost|no_ttl39": {
+   "pinned_sha256": "ec41c67035f845541f5c27ba2ed9efc702789b1042045b39b57c7309ea876c0c",
+   "params_sha256": "88c4dc36e0611a61683e3890f68a1a19af958825c674370c0dbb535497141dd9"
+  },
+  "mlp|full42": {
+   "pinned_sha256": "6e16abd95d0a240738d2faac7325d0fd2098322cfa4b2c4cafc040523feccba7",
+   "params_sha256": "3958ccaade893e311118b79d0ca5d8452b6b51bc482e9b6a132e4170eca71ca6"
+  },
+  "mlp|no_ttl39": {
+   "pinned_sha256": "99c614981ca17306b81d668b8f931aa7a1cb373d438b6ed561ea1144ea9a55ff",
+   "params_sha256": "9ed60b6b830e414896a4a8dbe1adde3c70e10b2eee9e2c0659a1c27fe0a41f13"
+  },
+  "logistic_regression|full42": {
+   "pinned_sha256": "ba24a396fcd383002ca5e2889e5aa1956b60dbd04b3abfe14485c61cf5eaac01",
+   "params_sha256": "9d22cc26afe76353cb52143c08cc8bb187847d17d37947a56f1c86da0e68eb56"
+  },
+  "logistic_regression|no_ttl39": {
+   "pinned_sha256": "cc1ae514afa7fe2d9f7b7043d4490fc3054ecd3a2e14feb6e1dcd41db68d642d",
+   "params_sha256": "a020923ca3c4e939cbc4982cec588084bf34268b267ab3550946b4361f27a0dc"
+  }
+ },
+ "fit_seconds": {
+  "random_forest|full42|T": 120.4,
+  "random_forest|full42|R": 122.8,
+  "random_forest|no_ttl39|T": 156.9,
+  "random_forest|no_ttl39|R": 162.3,
+  "xgboost|full42|T": 9.3,
+  "xgboost|full42|R": 8.5,
+  "xgboost|no_ttl39|T": 10.3,
+  "xgboost|no_ttl39|R": 9.4,
+  "mlp|full42|T": 51.3,
+  "mlp|full42|R": 36.2,
+  "mlp|no_ttl39|T": 51.2,
+  "mlp|no_ttl39|R": 46.8,
+  "logistic_regression|full42|T": 3.6,
+  "logistic_regression|full42|R": 4.5,
+  "logistic_regression|no_ttl39|T": 7.5,
+  "logistic_regression|no_ttl39|R": 7.7
+ },
+ "official_test_file_opened": false
+}

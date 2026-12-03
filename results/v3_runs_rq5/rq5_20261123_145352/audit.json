@@ -1,0 +1,20 @@
+{
+ "run": "rq5_20261123_145352",
+ "checks": {
+  "A1_hashes": true,
+  "A2_cache_conflicts": 0,
+  "A3_candidate_uids_not_reproduced": 0,
+  "A4_values_over_tol": 0,
+  "A4_max_abs_diff": 4.440892098500626e-16,
+  "A4_candidates": 23648,
+  "A5_values_over_tol": 0,
+  "A5_max_abs_diff": 2.957703526540456e-16
+ },
+ "candidates_checked": {
+  "random_forest_full42": 5939,
+  "xgboost_full42": 5939,
+  "random_forest_no_ttl39": 5869,
+  "xgboost_no_ttl39": 5901
+ },
+ "ok": true
+}

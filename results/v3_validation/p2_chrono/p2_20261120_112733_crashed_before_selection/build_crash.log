@@ -1,0 +1,22 @@
+START 2026-11-20T05:27:32.011670 <repo>\.venv\Scripts\python.exe -u experiments\run_guarded.py experiments\unsw_p2_chrono.py build
+official-test guard active (identity lock: True)
+Traceback (most recent call last):
+  File "<repo>\experiments\run_guarded.py", line 26, in <module>
+    runpy.run_path(str(script), run_name="__main__")
+  File "<frozen runpy>", line 286, in run_path
+  File "<frozen runpy>", line 98, in _run_module_code
+  File "<frozen runpy>", line 88, in _run_code
+  File "<repo>\experiments\unsw_p2_chrono.py", line 406, in <module>
+    main()
+  File "<repo>\experiments\unsw_p2_chrono.py", line 397, in main
+    out = build(run)
+          ^^^^^^^^^^
+  File "<repo>\experiments\unsw_p2_chrono.py", line 266, in build
+    r_train, r_test, discarded, shortfall = r_select(pool, T_train["label"].to_numpy(), T_test["label"].to_numpy())
+                                            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<repo>\experiments\unsw_p2_chrono.py", line 123, in r_select
+    members = sorted(int(x) for x in groups[k])
+                                     ~~~~~~^^^
+KeyError: np.float64(4.473529089104809e+18)
+
+EXIT=1 END 2026-11-20T05:27:58.172795

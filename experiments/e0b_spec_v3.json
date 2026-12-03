@@ -1,0 +1,73 @@
+{
+ "spec_version": "e0b-v3-1",
+ "status": "APPROVED (Nov 24, 2026, Viacheslav Sotov: 'Exhaustive Budget B: APPROVED CONDITIONALLY' - execution only after the preflight in this spec passes: candidate and reuse accounting, identity of reused explanations, five resumable shards without overlapping heavy jobs, frozen hashes and definitions, a small preflight run, and an independent audit plan). FROZEN before any Budget-B explanation exists. Changes after the first Budget-B result go into a dated amendment.",
+ "label": "E0 Budget B: exhaustive evaluation of the physical_v1 Budget-B lattice on the 263 frozen flows for the 8 pinned model variants. Feature-space only; no candidate is claimed to be physically or packet-level valid.",
+ "base_protocol": {
+  "file": "experiments/step6_protocol_v3.json",
+  "sha256": "6e8e0c3075d771df461a6482b675aa4f46c9731e143c68e9b2c8f1f093dee5da",
+  "not_edited": "the protocol's own approved_budgets stays ['A']; this spec is the approval of Budget B"
+ },
+ "pinned_files_sha256": {
+  "experiments/step6_protocol_v3.json": "6e8e0c3075d771df461a6482b675aa4f46c9731e143c68e9b2c8f1f093dee5da",
+  "experiments/unsw_v3_e0.py": "7516d1f3da0ed7fbb838da5c2fb469fa3caf6b5aa5a4f73805595485de82eb5d",
+  "experiments/unsw_v3_e0_analysis.py": "308ef47ffc0de168777a77388e47fd151a8a9099bc57926d35f39e8100abb26c",
+  "src/unsw/v3_explain.py": "c13351f35b33af797107ad3d9d99a306cf23ce45fbb37da06c759aaed15b4fe9",
+  "src/unsw/physical_repair.py": "2ad4e68e4fe2f0031203ef9b31b259e773e8f051a54ef2344d75fee49155d30a",
+  "src/unsw/constraints.py": "d6077ca8f5c1c8d35100dba116b009a481c16082803066cfa79d1805b94ec12a",
+  "experiments/unsw_targeted_heldout.py": "dea21c631c8850db765d50ed8737419e53eb88d45b6fe8be3de9591517c2405a",
+  "experiments/unsw_step6_shap.py": "04fdaa9bc7b97b7d909f49b7e76048a8566c127f4ccee35509faab9dfa5e0426",
+  "experiments/unsw_spoofing_explanations.py": "9362d66c4e5e74496c51c631384430d28e1919f27c88fdd1a36bfa0d0257ea2a",
+  "src/unsw/v3_final_models.py": "cea9e9e1bf021825b629f2b7e111058a62fc9dd716973b159ea5399850657c00",
+  "src/unsw/v3_sample.py": "fa1bff395d755346bd20601167bf29a80aa7aecd3d549f5413313219eacae9f8",
+  "src/unsw/v3_data.py": "a50a43c71aebfcd1cc3dc271c3df0c1d89b6527714ed1f594fac1151926f8fc3",
+  "experiments/unsw_nested_cv.py": "5ee4e1e987e3883764731ed4b361927a86a409b5c3a323c28a557a5f09deb427",
+  "results/v3_prep/attack_sample/sample_manifest.csv": "51c4d8728ee678cf49b4b457350e15bd81bd5af387aa97e2edc346b4161dcaa7"
+ },
+ "frozen_identities": {
+  "sample_sha256": "0ac83281b7e75be19742e8879a8647e14e25ebae2e3879bd0b056609bcac954f",
+  "split_digest": "1d4c347dd1334ebbca2d16e8d725ef14ad460ca8a7704beb50ce059de03a40a6",
+  "models": "the 8 PINNED_SHA256 values of src/unsw/v3_final_models.py (checked before and after every shard)",
+  "treeshap_background": "protocol v3 explanations.treeshap_background pins (official ids and per-model matrices), checked as in E0-A"
+ },
+ "budget_a_reuse": {
+  "source_run": "results/v3_runs_e0/e0_budgetA_20261118_204015",
+  "cache": "results/v3_runs_e0/e0_budgetA_20261118_204015/explanations_cache.jsonl",
+  "cache_sha256": "7f2140ac831baffed21b14e92e0562f403e1c870237a4ff358fbadc0c1a3be66",
+  "cache_bytes": 417213199,
+  "run_config_sha256": "5c9dc0bb7cac8f7c59b208055092c228d932be3af57ce4208b0e999717899797",
+  "status_sha256": "bd1934fcf12edff467d404e7f9f49e1b165bfa4fa6304dcc1ff9270b02d354e9",
+  "rule": "an E0-A entry is reused only if (1) its identity key (explainer, model SHA-256, feature set, settings hash or TreeSHAP output kind, seed, vector hash) is a planned Budget-B identity of the same shard's flows, (2) experiments.unsw_v3_e0.seed_decision keeps it (amendment v3-A1 rules), and (3) the E0-A run header has the same v3_explain, physical_repair, protocol and runner SHA-256 as pinned here. The E0-A folder is read only; nothing in it is written.",
+  "verification": "preflight re-explains a random sample of reused entries (40 LIME, 10 RF TreeSHAP, 10 XGBoost TreeSHAP) with the current code and requires bit-identical weights"
+ },
+ "unchanged_from_e0a": {
+  "policy": "physical_v1, Budget B (src/unsw/physical_repair.py: MAX_RELATIVE 0.25, MAX_CHANGED 10, AGGREGATE_CAP 1.5, GRID_STEP 0.01; editable sbytes, spkts; increase-only; derived features recomputed)",
+  "rule_d": "as protocol v3 E0 rule_d",
+  "seeds": {"search": 11, "heldout": [22, 33, 44, 55], "part_b": [11, 22, 33, 44, 55], "confirmation": [401, 402, 403, 404], "d11_reference": [22, 33, 44, 55]},
+  "d8": "experiments.unsw_targeted_heldout.evaluate_candidates (held-out band, both measures); lime_success = D8 AND physical_status consistent_with_checked_rules",
+  "d14": "the same function on 401-404 for every candidate beyond the held-out band",
+  "d11": "experiments.unsw_step6_shap shap_pair / d11_reference / d11_flags with amendment v3-A1 (TreeSHAP gap > 1e-2 makes a pair indeterminate)",
+  "treeshap": "random_forest and xgboost only; MLP and LR get no SHAP value (KernelSHAP is deferred and would never be labelled TreeSHAP)",
+  "rq5": "src.unsw.v3_explain.rq5_matched, descriptive",
+  "intervals": "flow-level Wilson 95% primary, Clopper-Pearson 95% two-sided secondary, per variant; candidate counts descriptive"
+ },
+ "expected_plan": {
+  "source": "experiments/unsw_v3_e0.py --budget B --plan-only, Nov 24, 2026 (unchanged code)",
+  "unique_candidates": 26597,
+  "lime_calls_total": 1062300,
+  "treeshap_total": 106895,
+  "check": "the preflight must reproduce these numbers exactly, else stop"
+ },
+ "execution": {
+  "shards": 5,
+  "partition": "deterministic longest-processing-time assignment of the 263 flows by planned cost (sum over variants of (detected candidates + 1) x (5 x LIME seconds + TreeSHAP seconds), constants experiments.unsw_v3_e0.SECONDS), ties by flow id; written to the preflight folder before any shard starts",
+  "one_heavy_job": "the 5 shards are the only heavy job on the laptop; no other experiment runs at the same time",
+  "process": "each shard: python experiments/run_guarded.py experiments/unsw_v3_e0b.py --shard i --of 5 --preflight <dir>; BelowNormal priority; keep-awake while running",
+  "checkpoint_resume": "identity-keyed explanations_cache.jsonl per shard (append + flush per explanation); --resume <shard dir> refuses a different header",
+  "resource_stops": "every 500 new explanations a shard checks free RAM >= 1.0 GB and free disk >= 10 GB; otherwise it stops resumably (status 'interrupted'). Any exception stops the shard. Thermal and power state are checked by the operator before launch and during polling (stop if on battery or a thermal zone above 90 C)",
+  "preflight_run": "before the full run: (1) --preflight checks; (2) a 2-flow smoke in 2 shards compared byte for byte with the same 2 flows in 1 shard",
+  "merge": "--merge <preflight dir> <shard dirs...>: all shards complete; identical headers apart from shard fields; flows disjoint and their union = the 263 frozen flows; every planned identity present; per-variant files concatenated; file manifest with SHA-256"
+ },
+ "audit": "experiments/unsw_v3_e0b_audit.py (separate code): re-enumerates the lattice and recounts 26,597 candidates; recomputes detection-preserving candidates per variant with the pinned models; checks every planned explanation identity and the reused/new split; recomputes D8, D14 and D11 flags and per-flow success for all candidates from cached weights with its own metric code; checks that every Budget-A candidate's results equal the frozen E0-A summaries; re-explains 300 random new entries bit-identically; re-hashes models and pinned files",
+ "outputs": "results/v3_runs_e0b/ (new). E0-A results are never written.",
+ "official_test_used": false
+}

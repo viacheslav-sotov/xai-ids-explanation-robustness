@@ -1,0 +1,107 @@
+{
+ "pools": {
+  "random_forest|A": {
+   "pool": 9034,
+   "tier": "full",
+   "all_screenable": true
+  },
+  "random_forest|N": {
+   "pool": 875,
+   "tier": "full",
+   "all_screenable": true
+  },
+  "xgboost|A": {
+   "pool": 9012,
+   "tier": "full",
+   "all_screenable": true
+  },
+  "xgboost|N": {
+   "pool": 792,
+   "tier": "full",
+   "all_screenable": true
+  },
+  "mlp|A": {
+   "pool": 8859,
+   "tier": "full",
+   "all_screenable": true
+  },
+  "mlp|N": {
+   "pool": 978,
+   "tier": "full",
+   "all_screenable": true
+  }
+ },
+ "unencodable_excluded": {
+  "random_forest|A": {
+   "rows": 0,
+   "groups": 0,
+   "ids": []
+  },
+  "random_forest|N": {
+   "rows": 1,
+   "groups": 1,
+   "ids": [
+    23252
+   ]
+  },
+  "xgboost|A": {
+   "rows": 0,
+   "groups": 0,
+   "ids": []
+  },
+  "xgboost|N": {
+   "rows": 1,
+   "groups": 1,
+   "ids": [
+    23252
+   ]
+  },
+  "mlp|A": {
+   "rows": 0,
+   "groups": 0,
+   "ids": []
+  },
+  "mlp|N": {
+   "rows": 1,
+   "groups": 1,
+   "ids": [
+    23252
+   ]
+  }
+ },
+ "probes_screenable": {
+  "proto=zz_unseen": {
+   "random_forest": false,
+   "xgboost": false,
+   "mlp": false
+  },
+  "service=zz_unseen": {
+   "random_forest": false,
+   "xgboost": false,
+   "mlp": false
+  },
+  "state=zz_unseen": {
+   "random_forest": false,
+   "xgboost": false,
+   "mlp": false
+  },
+  "sbytes=nan": {
+   "random_forest": false,
+   "xgboost": false,
+   "mlp": false
+  },
+  "dur=inf": {
+   "random_forest": false,
+   "xgboost": false,
+   "mlp": false
+  }
+ },
+ "probe_base_screenable": {
+  "random_forest": true,
+  "xgboost": true,
+  "mlp": true
+ },
+ "failed_draw_preflight": "EncodingStop: xgboost|N:c_cal: 1 row(s) cannot be encoded by the frozen pipeline: ['23252']; stopping before scoring (DEF2-A1)",
+ "rows_scored": 0,
+ "ok": true
+}

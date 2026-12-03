@@ -1,0 +1,36 @@
+{
+ "run": "d2a_20261124_000207",
+ "checks": {
+  "A1_pins_and_earlier_runs_unchanged": true,
+  "A1_manifest_files_checked": {
+   "g4": 1635,
+   "g2": 559,
+   "def1": 31
+  },
+  "A2_tasks": 540,
+  "A2_accounting_errors": 0,
+  "A3_checkpoint_mismatches": 0,
+  "A3_flagged_bests": 0,
+  "A4_policy_or_attack_violations": 0,
+  "A5_random_evaluations_compared": 26730,
+  "A5_tasks_differing_from_g4": 0,
+  "A6_greedy_prefix_evaluations_compared": 23419,
+  "A6_tasks_differing_from_g4": 0,
+  "A7_T_or_flag_mismatches": 0,
+  "A8_fresh_max_abs_diff": 0.020000000000000018,
+  "A9_candidates": 2031,
+  "A9_rescreened": 105,
+  "A9_mismatches": 0,
+  "A10_band_mismatches": 0,
+  "A10_flows_compared": 27,
+  "A11_mismatches": 0,
+  "A11_g4_undefended_at_100": {
+   "shuffled_greedy": 10,
+   "random_control": 9,
+   "either": 12
+  },
+  "A11_g4_matches_report_10_9_12": true,
+  "A11_def2_non_adaptive_flags_reproduce_report_100_of_132": true
+ },
+ "ok": false
+}

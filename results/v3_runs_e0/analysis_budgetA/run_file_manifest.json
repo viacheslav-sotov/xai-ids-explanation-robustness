@@ -1,0 +1,188 @@
+﻿{
+    "e0_budgetA_20261118_091053":  {
+                                       "explanations_cache.jsonl":  {
+                                                                        "bytes":  110963834,
+                                                                        "sha256":  "5821e9b5a01a57968a813e27b063356e463cd355e95051d0148b283552d84566"
+                                                                    },
+                                       "noise_bands_random_forest_full42.csv":  {
+                                                                                    "bytes":  152103,
+                                                                                    "sha256":  "95f599e9248d6f1e6f8cdc85136420a870632bc6d38546bcc687fb4cdadbd2e9"
+                                                                                },
+                                       "per_seed_random_forest_full42.csv":  {
+                                                                                 "bytes":  3350142,
+                                                                                 "sha256":  "3eba590fbc89b396130342d0f42a2571d222a7872a379ff64998d3eb1c28e7cb"
+                                                                             },
+                                       "run_config.json":  {
+                                                               "bytes":  7204,
+                                                               "sha256":  "608ab8c1f85d5ec452ec57c578004cb94d7f0569b4e2fc1b3c61d66baef868a9"
+                                                           },
+                                       "status.json":  {
+                                                           "bytes":  173,
+                                                           "sha256":  "7cedbf3de1490ca424aa4f6c9ac4d8b2db5d6d755860bfc086e87ad7209812d0"
+                                                       },
+                                       "summary_random_forest_full42.csv":  {
+                                                                                "bytes":  5236130,
+                                                                                "sha256":  "8e858239837a409c511ee90606f8a15d40e495b027d765e18c6cd8432fb0cb99"
+                                                                            }
+                                   },
+    "e0_budgetA_20261118_145439":  {
+                                       "explanations_cache.jsonl":  {
+                                                                        "bytes":  221489920,
+                                                                        "sha256":  "7a1b699f16aaa35e1ca3ff4b2fd91e8523a2f97d8df8802e8cd2b8a59acd47d8"
+                                                                    },
+                                       "noise_bands_mlp_full42.csv":  {
+                                                                          "bytes":  154212,
+                                                                          "sha256":  "3aa45ee3ed2b5893a1d8bb02bca6794a64277ce534537cdf31aeff32dbccb9b7"
+                                                                      },
+                                       "noise_bands_random_forest_full42.csv":  {
+                                                                                    "bytes":  152103,
+                                                                                    "sha256":  "95f599e9248d6f1e6f8cdc85136420a870632bc6d38546bcc687fb4cdadbd2e9"
+                                                                                },
+                                       "noise_bands_xgboost_full42.csv":  {
+                                                                              "bytes":  177504,
+                                                                              "sha256":  "b642bee959d4352842d06ffa6d39452eec06ec4eb884cb6a3d7aec9e0b9f4c5d"
+                                                                          },
+                                       "per_seed_mlp_full42.csv":  {
+                                                                       "bytes":  2862275,
+                                                                       "sha256":  "f0ecc5a2373c8fc9f1ca15b1f87db14238efbc29b33453885887eee839706f6f"
+                                                                   },
+                                       "per_seed_random_forest_full42.csv":  {
+                                                                                 "bytes":  3350142,
+                                                                                 "sha256":  "3eba590fbc89b396130342d0f42a2571d222a7872a379ff64998d3eb1c28e7cb"
+                                                                             },
+                                       "per_seed_xgboost_full42.csv":  {
+                                                                           "bytes":  3145073,
+                                                                           "sha256":  "85eb1017b61ee9cd77d0516a20515a1299dd2d9d3f138d06f4fa8bf7b845a698"
+                                                                       },
+                                       "run_config.json":  {
+                                                               "bytes":  7585,
+                                                               "sha256":  "ef5394e1f59ec79572ac2342bbaad4d50231ba1149a320ed1ddefbb3f896b90f"
+                                                           },
+                                       "status.json":  {
+                                                           "bytes":  680,
+                                                           "sha256":  "77adc3616f0335a344815d991490b6393cb483efe8b0ff16a41175cb1cbd544e"
+                                                       },
+                                       "summary_mlp_full42.csv":  {
+                                                                      "bytes":  3189092,
+                                                                      "sha256":  "e0e07c285319020d05ecef02329d17f62a6d13e8a8e563b280cb6c4bae141b82"
+                                                                  },
+                                       "summary_random_forest_full42.csv":  {
+                                                                                "bytes":  5236130,
+                                                                                "sha256":  "8e858239837a409c511ee90606f8a15d40e495b027d765e18c6cd8432fb0cb99"
+                                                                            },
+                                       "summary_xgboost_full42.csv":  {
+                                                                          "bytes":  5316083,
+                                                                          "sha256":  "3e40fe62956e25f1b31f69aefd478e2b937124c65456aea2fb99451d7db53282"
+                                                                      }
+                                   },
+    "e0_budgetA_20261118_204015":  {
+                                       "explanations_cache.jsonl":  {
+                                                                        "bytes":  417213199,
+                                                                        "sha256":  "7f2140ac831baffed21b14e92e0562f403e1c870237a4ff358fbadc0c1a3be66"
+                                                                    },
+                                       "noise_bands_logistic_regression_full42.csv":  {
+                                                                                          "bytes":  153943,
+                                                                                          "sha256":  "1f081fa6ddca62c43f772feb46d62b415ee3e8dae1f77f4f3628099d16406dfa"
+                                                                                      },
+                                       "noise_bands_logistic_regression_no_ttl39.csv":  {
+                                                                                            "bytes":  167259,
+                                                                                            "sha256":  "77909b6cec28f5a95795c142e97586ea54a03b41c5e3e7fe848ee016eda74b48"
+                                                                                        },
+                                       "noise_bands_mlp_full42.csv":  {
+                                                                          "bytes":  154212,
+                                                                          "sha256":  "3aa45ee3ed2b5893a1d8bb02bca6794a64277ce534537cdf31aeff32dbccb9b7"
+                                                                      },
+                                       "noise_bands_mlp_no_ttl39.csv":  {
+                                                                            "bytes":  148824,
+                                                                            "sha256":  "eb86ea97bb205a4da3ee89a68babcb35a6277579aaef703f4ba59508ceb1773f"
+                                                                        },
+                                       "noise_bands_random_forest_full42.csv":  {
+                                                                                    "bytes":  152103,
+                                                                                    "sha256":  "95f599e9248d6f1e6f8cdc85136420a870632bc6d38546bcc687fb4cdadbd2e9"
+                                                                                },
+                                       "noise_bands_random_forest_no_ttl39.csv":  {
+                                                                                      "bytes":  152563,
+                                                                                      "sha256":  "d76b39cfcbe5fb096e3f0402753bf384a981f18a8156ec8608192201b0fcadb2"
+                                                                                  },
+                                       "noise_bands_xgboost_full42.csv":  {
+                                                                              "bytes":  177504,
+                                                                              "sha256":  "b642bee959d4352842d06ffa6d39452eec06ec4eb884cb6a3d7aec9e0b9f4c5d"
+                                                                          },
+                                       "noise_bands_xgboost_no_ttl39.csv":  {
+                                                                                "bytes":  176247,
+                                                                                "sha256":  "4eedbb4c68ba9c293a35061e6b1159a71ce13bcd2845d51668b051f6aa31ba93"
+                                                                            },
+                                       "per_seed_logistic_regression_full42.csv":  {
+                                                                                       "bytes":  3267542,
+                                                                                       "sha256":  "9763e44529c7462e9b93ebbb257cf0a52986652b112dbb756df78ea04ba4dd7b"
+                                                                                   },
+                                       "per_seed_logistic_regression_no_ttl39.csv":  {
+                                                                                         "bytes":  4014973,
+                                                                                         "sha256":  "97bc6284e10195729584eece241736fddb8ae6e56ee5ac22249cdc8ca9dcb125"
+                                                                                     },
+                                       "per_seed_mlp_full42.csv":  {
+                                                                       "bytes":  2862275,
+                                                                       "sha256":  "f0ecc5a2373c8fc9f1ca15b1f87db14238efbc29b33453885887eee839706f6f"
+                                                                   },
+                                       "per_seed_mlp_no_ttl39.csv":  {
+                                                                         "bytes":  3431523,
+                                                                         "sha256":  "6227f0ad54b3ac1c35a0cc0b3fe11a16c4a34018abb7255132032fd608c74b47"
+                                                                     },
+                                       "per_seed_random_forest_full42.csv":  {
+                                                                                 "bytes":  3350142,
+                                                                                 "sha256":  "3eba590fbc89b396130342d0f42a2571d222a7872a379ff64998d3eb1c28e7cb"
+                                                                             },
+                                       "per_seed_random_forest_no_ttl39.csv":  {
+                                                                                   "bytes":  3794065,
+                                                                                   "sha256":  "c382eacc4d890b4a9baf0b1c285d605d3936f9b95d8bf9305973686b09d75c2f"
+                                                                               },
+                                       "per_seed_xgboost_full42.csv":  {
+                                                                           "bytes":  3145073,
+                                                                           "sha256":  "85eb1017b61ee9cd77d0516a20515a1299dd2d9d3f138d06f4fa8bf7b845a698"
+                                                                       },
+                                       "per_seed_xgboost_no_ttl39.csv":  {
+                                                                             "bytes":  3234875,
+                                                                             "sha256":  "46f8f2451414af8e1651450ef0e2355b0366bc158764e2ab9300d504e95c16a5"
+                                                                         },
+                                       "run_config.json":  {
+                                                               "bytes":  8040,
+                                                               "sha256":  "5c9dc0bb7cac8f7c59b208055092c228d932be3af57ce4208b0e999717899797"
+                                                           },
+                                       "status.json":  {
+                                                           "bytes":  8062,
+                                                           "sha256":  "bd1934fcf12edff467d404e7f9f49e1b165bfa4fa6304dcc1ff9270b02d354e9"
+                                                       },
+                                       "summary_logistic_regression_full42.csv":  {
+                                                                                      "bytes":  3236249,
+                                                                                      "sha256":  "ee23a5be55c868c29472589f4210735cbc98245aac68580b22c025eed53452c6"
+                                                                                  },
+                                       "summary_logistic_regression_no_ttl39.csv":  {
+                                                                                        "bytes":  3262642,
+                                                                                        "sha256":  "2169b8787488552c584f14c6991323e76097b1f311a131b93bfb62598c301913"
+                                                                                    },
+                                       "summary_mlp_full42.csv":  {
+                                                                      "bytes":  3189092,
+                                                                      "sha256":  "e0e07c285319020d05ecef02329d17f62a6d13e8a8e563b280cb6c4bae141b82"
+                                                                  },
+                                       "summary_mlp_no_ttl39.csv":  {
+                                                                        "bytes":  3162308,
+                                                                        "sha256":  "5ec7b4074938573b3d9773609d98f42a45cdac21b78c267ba51af6cd8832bdda"
+                                                                    },
+                                       "summary_random_forest_full42.csv":  {
+                                                                                "bytes":  5432218,
+                                                                                "sha256":  "62bc8b9ef4c0588d1db2c9a72ffb2b7e8c11c88043842325d597a2bbb651fdf0"
+                                                                            },
+                                       "summary_random_forest_no_ttl39.csv":  {
+                                                                                  "bytes":  5335304,
+                                                                                  "sha256":  "b7d51012c9d758f9e0fa09f5edafa478bd865e2d6cc46c35c7aeb772d346eca9"
+                                                                              },
+                                       "summary_xgboost_full42.csv":  {
+                                                                          "bytes":  5512171,
+                                                                          "sha256":  "0387911809a99dd0793561b110f713d0f7e8622307854b20b3cb2fbb679a3077"
+                                                                      },
+                                       "summary_xgboost_no_ttl39.csv":  {
+                                                                            "bytes":  5490865,
+                                                                            "sha256":  "cf811d03639866d41fbbdbd2b45af3e801a0aad9816459c567d5dad1ecefeeb4"
+                                                                        }
+                                   }
+}

@@ -1,0 +1,53 @@
+START 2026-11-20T05:52:03.786980 <repo>\.venv\Scripts\python.exe -u experiments\run_guarded.py experiments\unsw_p2_chrono_audit.py results\v3_validation\p2_chrono\p2_20261120_113113
+official-test guard active (identity lock: True)
+{
+ "build_manifest_hash_ok": true,
+ "selection_hash_ok": true,
+ "raw_hashes_ok": true,
+ "mapping_check_passed_in_manifest": true,
+ "selection_checks": {
+  "t_c_equal": true,
+  "feb18_count_equal": true,
+  "conflict_rows_equal": true,
+  "cross_cut_removed_equal": true,
+  "all_selected_in_feb18": true,
+  "no_selected_in_conflict_groups": true,
+  "T_train_before_cut": true,
+  "T_test_after_cut": true,
+  "T_train_in_E": true,
+  "T_test_in_L": true,
+  "T_train_label_counts": true,
+  "T_train_category_allocation": true,
+  "T_test_label_counts": true,
+  "T_test_category_allocation": true,
+  "T_train_T_test_ids_disjoint": true,
+  "T_train_T_test_vectors_disjoint": true,
+  "R_train_R_test_ids_disjoint": true,
+  "R_train_R_test_vectors_disjoint": true,
+  "R_train_within_T_pool": true,
+  "R_test_within_T_pool": true,
+  "R_train_matches_T_train_size_and_labels": true,
+  "R_test_matches_T_test_labels_minus_shortfall": true,
+  "T_sample_reproduced": true,
+  "R_selection_reproduced": true,
+  "rowlevel_ids_match_selection": true
+ },
+ "selection_all_pass": true,
+ "metrics_hash_ok": true,
+ "rowlevel_hashes_ok": true,
+ "configs_equal_pinned": {
+  "random_forest|full42": true,
+  "random_forest|no_ttl39": true,
+  "xgboost|full42": true,
+  "xgboost|no_ttl39": true,
+  "mlp|full42": true,
+  "mlp|no_ttl39": true,
+  "logistic_regression|full42": true,
+  "logistic_regression|no_ttl39": true
+ },
+ "point_mismatches": [],
+ "bootstrap_mismatches": [],
+ "all_checks_pass": true
+}
+
+EXIT=0 END 2026-11-20T05:58:49.313217

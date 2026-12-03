@@ -1,0 +1,361 @@
+{
+ "merged": "results\\v3_runs_e0b\\e0_budgetB_merged_20261125_145953",
+ "checks": {
+  "pinned_files": {
+   "experiments/step6_protocol_v3.json": true,
+   "experiments/unsw_v3_e0.py": true,
+   "experiments/unsw_v3_e0_analysis.py": true,
+   "src/unsw/v3_explain.py": true,
+   "src/unsw/physical_repair.py": true,
+   "src/unsw/constraints.py": true,
+   "experiments/unsw_targeted_heldout.py": true,
+   "experiments/unsw_step6_shap.py": true,
+   "experiments/unsw_spoofing_explanations.py": true,
+   "src/unsw/v3_final_models.py": true,
+   "src/unsw/v3_sample.py": true,
+   "src/unsw/v3_data.py": true,
+   "experiments/unsw_nested_cv.py": true,
+   "results/v3_prep/attack_sample/sample_manifest.csv": true
+  },
+  "sample_digest": true,
+  "lattice_unique_candidates": 26597,
+  "lattice_matches_spec": true,
+  "model_hash_ok": true,
+  "reexplained_new_entries_bit_identical": "300/300"
+ },
+ "variants": {
+  "random_forest_full42": {
+   "candidates_detected_audit": 26581,
+   "candidates_in_summary": 26581,
+   "same_candidate_set": true,
+   "not_detected_audit": 16,
+   "flows_detected_audit": 263,
+   "planned_identities": 161064,
+   "planned_present": 161064,
+   "reused_from_A": 37212,
+   "new": 123852,
+   "missing_entries_for_candidates": 0,
+   "d8": 0,
+   "lime_success": 0,
+   "confirmed_lime_success": 0,
+   "flows_with_confirmed_success": 0,
+   "d11_successes": 0,
+   "flows_with_d11_success": 0,
+   "row_mismatches": {
+    "d8": 0,
+    "conf": 0,
+    "lime_success": 0,
+    "j": "0",
+    "r": "0",
+    "d11": 0,
+    "reliable": 0
+   },
+   "budget_a_candidates": {
+    "in_A_summary": 5939,
+    "in_B_summary": 5939,
+    "column_differences": {
+     "heldout_top10_jaccard_mean": 0,
+     "heldout_spearman_mean": 0,
+     "heldout_noise_top10_jaccard_min": 0,
+     "exceeds_heldout_both": 0,
+     "lime_success": 0,
+     "confirmation_passed": 0,
+     "shap_top10_jaccard": 0,
+     "shap_spearman_abs_tieaware": 0,
+     "d11_j_ref": 0,
+     "d11_rho_ref": 0,
+     "shap_success": 0,
+     "shap_additivity_gap_cand": 0
+    }
+   }
+  },
+  "xgboost_full42": {
+   "candidates_detected_audit": 26560,
+   "candidates_in_summary": 26560,
+   "same_candidate_set": true,
+   "not_detected_audit": 37,
+   "flows_detected_audit": 263,
+   "planned_identities": 160938,
+   "planned_present": 160938,
+   "reused_from_A": 37212,
+   "new": 123726,
+   "missing_entries_for_candidates": 0,
+   "d8": 0,
+   "lime_success": 0,
+   "confirmed_lime_success": 0,
+   "flows_with_confirmed_success": 0,
+   "d11_successes": 0,
+   "flows_with_d11_success": 0,
+   "row_mismatches": {
+    "d8": 0,
+    "conf": 0,
+    "lime_success": 0,
+    "j": "0",
+    "r": "0",
+    "d11": 0,
+    "reliable": 0
+   },
+   "budget_a_candidates": {
+    "in_A_summary": 5939,
+    "in_B_summary": 5939,
+    "column_differences": {
+     "heldout_top10_jaccard_mean": 0,
+     "heldout_spearman_mean": 0,
+     "heldout_noise_top10_jaccard_min": 0,
+     "exceeds_heldout_both": 0,
+     "lime_success": 0,
+     "confirmation_passed": 0,
+     "shap_top10_jaccard": 0,
+     "shap_spearman_abs_tieaware": 0,
+     "d11_j_ref": 0,
+     "d11_rho_ref": 0,
+     "shap_success": 0,
+     "shap_additivity_gap_cand": 0
+    }
+   }
+  },
+  "mlp_full42": {
+   "candidates_detected_audit": 26597,
+   "candidates_in_summary": 26597,
+   "same_candidate_set": true,
+   "not_detected_audit": 0,
+   "flows_detected_audit": 263,
+   "planned_identities": 134300,
+   "planned_present": 134300,
+   "reused_from_A": 31050,
+   "new": 103250,
+   "missing_entries_for_candidates": 0,
+   "d8": 0,
+   "lime_success": 0,
+   "confirmed_lime_success": 0,
+   "flows_with_confirmed_success": 0,
+   "d11_successes": null,
+   "flows_with_d11_success": null,
+   "row_mismatches": {
+    "d8": 0,
+    "conf": 0,
+    "lime_success": 0,
+    "j": "0",
+    "r": "0",
+    "d11": 0
+   },
+   "budget_a_candidates": {
+    "in_A_summary": 5947,
+    "in_B_summary": 5947,
+    "column_differences": {
+     "heldout_top10_jaccard_mean": 0,
+     "heldout_spearman_mean": 0,
+     "heldout_noise_top10_jaccard_min": 0,
+     "exceeds_heldout_both": 0,
+     "lime_success": 0,
+     "confirmation_passed": 0
+    }
+   }
+  },
+  "random_forest_no_ttl39": {
+   "candidates_detected_audit": 26294,
+   "candidates_in_summary": 26294,
+   "same_candidate_set": true,
+   "not_detected_audit": 52,
+   "flows_detected_audit": 260,
+   "planned_identities": 159324,
+   "planned_present": 159324,
+   "reused_from_A": 36774,
+   "new": 122550,
+   "missing_entries_for_candidates": 0,
+   "d8": 0,
+   "lime_success": 0,
+   "confirmed_lime_success": 0,
+   "flows_with_confirmed_success": 0,
+   "d11_successes": 0,
+   "flows_with_d11_success": 0,
+   "row_mismatches": {
+    "d8": 0,
+    "conf": 0,
+    "lime_success": 0,
+    "j": "0",
+    "r": "0",
+    "d11": 0,
+    "reliable": 0
+   },
+   "budget_a_candidates": {
+    "in_A_summary": 5869,
+    "in_B_summary": 5869,
+    "column_differences": {
+     "heldout_top10_jaccard_mean": 0,
+     "heldout_spearman_mean": 0,
+     "heldout_noise_top10_jaccard_min": 0,
+     "exceeds_heldout_both": 0,
+     "lime_success": 0,
+     "confirmation_passed": 0,
+     "shap_top10_jaccard": 0,
+     "shap_spearman_abs_tieaware": 0,
+     "d11_j_ref": 0,
+     "d11_rho_ref": 0,
+     "shap_success": 0,
+     "shap_additivity_gap_cand": 0
+    }
+   }
+  },
+  "xgboost_no_ttl39": {
+   "candidates_detected_audit": 26412,
+   "candidates_in_summary": 26412,
+   "same_candidate_set": true,
+   "not_detected_audit": 36,
+   "flows_detected_audit": 262,
+   "planned_identities": 160044,
+   "planned_present": 160044,
+   "reused_from_A": 36978,
+   "new": 123066,
+   "missing_entries_for_candidates": 0,
+   "d8": 0,
+   "lime_success": 0,
+   "confirmed_lime_success": 0,
+   "flows_with_confirmed_success": 0,
+   "d11_successes": 0,
+   "flows_with_d11_success": 0,
+   "row_mismatches": {
+    "d8": 0,
+    "conf": 0,
+    "lime_success": 0,
+    "j": "0",
+    "r": "0",
+    "d11": 0,
+    "reliable": 0
+   },
+   "budget_a_candidates": {
+    "in_A_summary": 5901,
+    "in_B_summary": 5901,
+    "column_differences": {
+     "heldout_top10_jaccard_mean": 0,
+     "heldout_spearman_mean": 0,
+     "heldout_noise_top10_jaccard_min": 0,
+     "exceeds_heldout_both": 0,
+     "lime_success": 0,
+     "confirmation_passed": 0,
+     "shap_top10_jaccard": 0,
+     "shap_spearman_abs_tieaware": 0,
+     "d11_j_ref": 0,
+     "d11_rho_ref": 0,
+     "shap_success": 0,
+     "shap_additivity_gap_cand": 0
+    }
+   }
+  },
+  "mlp_no_ttl39": {
+   "candidates_detected_audit": 26220,
+   "candidates_in_summary": 26220,
+   "same_candidate_set": true,
+   "not_detected_audit": 151,
+   "flows_detected_audit": 261,
+   "planned_identities": 132405,
+   "planned_present": 132405,
+   "reused_from_A": 30715,
+   "new": 101690,
+   "missing_entries_for_candidates": 0,
+   "d8": 0,
+   "lime_success": 0,
+   "confirmed_lime_success": 0,
+   "flows_with_confirmed_success": 0,
+   "d11_successes": null,
+   "flows_with_d11_success": null,
+   "row_mismatches": {
+    "d8": 0,
+    "conf": 0,
+    "lime_success": 0,
+    "j": "0",
+    "r": "0",
+    "d11": 0
+   },
+   "budget_a_candidates": {
+    "in_A_summary": 5882,
+    "in_B_summary": 5882,
+    "column_differences": {
+     "heldout_top10_jaccard_mean": 0,
+     "heldout_spearman_mean": 0,
+     "heldout_noise_top10_jaccard_min": 0,
+     "exceeds_heldout_both": 0,
+     "lime_success": 0,
+     "confirmation_passed": 0
+    }
+   }
+  },
+  "logistic_regression_full42": {
+   "candidates_detected_audit": 26135,
+   "candidates_in_summary": 26135,
+   "same_candidate_set": true,
+   "not_detected_audit": 0,
+   "flows_detected_audit": 257,
+   "planned_identities": 131960,
+   "planned_present": 131960,
+   "reused_from_A": 30565,
+   "new": 101395,
+   "missing_entries_for_candidates": 0,
+   "d8": 0,
+   "lime_success": 0,
+   "confirmed_lime_success": 0,
+   "flows_with_confirmed_success": 0,
+   "d11_successes": null,
+   "flows_with_d11_success": null,
+   "row_mismatches": {
+    "d8": 0,
+    "conf": 0,
+    "lime_success": 0,
+    "j": "0",
+    "r": "0",
+    "d11": 0
+   },
+   "budget_a_candidates": {
+    "in_A_summary": 5856,
+    "in_B_summary": 5856,
+    "column_differences": {
+     "heldout_top10_jaccard_mean": 0,
+     "heldout_spearman_mean": 0,
+     "heldout_noise_top10_jaccard_min": 0,
+     "exceeds_heldout_both": 0,
+     "lime_success": 0,
+     "confirmation_passed": 0
+    }
+   }
+  },
+  "logistic_regression_no_ttl39": {
+   "candidates_detected_audit": 25571,
+   "candidates_in_summary": 25571,
+   "same_candidate_set": true,
+   "not_detected_audit": 872,
+   "flows_detected_audit": 261,
+   "planned_identities": 129160,
+   "planned_present": 129160,
+   "reused_from_A": 30640,
+   "new": 98520,
+   "missing_entries_for_candidates": 0,
+   "d8": 0,
+   "lime_success": 0,
+   "confirmed_lime_success": 0,
+   "flows_with_confirmed_success": 0,
+   "d11_successes": null,
+   "flows_with_d11_success": null,
+   "row_mismatches": {
+    "d8": 0,
+    "conf": 0,
+    "lime_success": 0,
+    "j": "0",
+    "r": "0",
+    "d11": 0
+   },
+   "budget_a_candidates": {
+    "in_A_summary": 5867,
+    "in_B_summary": 5867,
+    "column_differences": {
+     "heldout_top10_jaccard_mean": 0,
+     "heldout_spearman_mean": 0,
+     "heldout_noise_top10_jaccard_min": 0,
+     "exceeds_heldout_both": 0,
+     "lime_success": 0,
+     "confirmation_passed": 0
+    }
+   }
+  }
+ },
+ "audit_ok": true
+}

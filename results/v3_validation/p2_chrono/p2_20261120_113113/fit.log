@@ -1,0 +1,5 @@
+START 2026-11-20T05:35:44.873941 <repo>\.venv\Scripts\python.exe -u experiments\run_guarded.py experiments\unsw_p2_chrono.py fit --run results\v3_validation\p2_chrono\p2_20261120_113113
+official-test guard active (identity lock: True)
+{"fitted": "results\\v3_validation\\p2_chrono\\p2_20261120_113113"}
+
+EXIT=0 END 2026-11-20T05:50:05.357509

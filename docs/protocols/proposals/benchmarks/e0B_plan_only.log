@@ -1,0 +1,123 @@
+START 2026-11-24T13:44:57.628334 <repo>\.venv\Scripts\python.exe experiments/run_guarded.py experiments/unsw_v3_e0.py --budget B --plan-only
+official-test guard active (identity lock: True)
+{
+ "plan": {
+  "per_variant": {
+   "random_forest_full42": {
+    "flows_detected": 263,
+    "flows_not_detected": [],
+    "candidates_evaluated": 26581,
+    "candidates_not_detected": 16,
+    "candidates_of_undetected_flows": 0,
+    "lime_calls": 134220,
+    "treeshap_evaluations": 26844,
+    "confirmation_lime_calls_worst_case": 107376,
+    "estimated_hours": 14.35
+   },
+   "xgboost_full42": {
+    "flows_detected": 263,
+    "flows_not_detected": [],
+    "candidates_evaluated": 26560,
+    "candidates_not_detected": 37,
+    "candidates_of_undetected_flows": 0,
+    "lime_calls": 134115,
+    "treeshap_evaluations": 26823,
+    "confirmation_lime_calls_worst_case": 107292,
+    "estimated_hours": 5.06
+   },
+   "mlp_full42": {
+    "flows_detected": 263,
+    "flows_not_detected": [],
+    "candidates_evaluated": 26597,
+    "candidates_not_detected": 0,
+    "candidates_of_undetected_flows": 0,
+    "lime_calls": 134300,
+    "treeshap_evaluations": 0,
+    "confirmation_lime_calls_worst_case": 107440,
+    "estimated_hours": 2.46
+   },
+   "random_forest_no_ttl39": {
+    "flows_detected": 260,
+    "flows_not_detected": [
+     112351,
+     132198,
+     135210
+    ],
+    "candidates_evaluated": 26294,
+    "candidates_not_detected": 52,
+    "candidates_of_undetected_flows": 251,
+    "lime_calls": 132770,
+    "treeshap_evaluations": 26554,
+    "confirmation_lime_calls_worst_case": 106216,
+    "estimated_hours": 14.19
+   },
+   "xgboost_no_ttl39": {
+    "flows_detected": 262,
+    "flows_not_detected": [
+     135210
+    ],
+    "candidates_evaluated": 26412,
+    "candidates_not_detected": 36,
+    "candidates_of_undetected_flows": 149,
+    "lime_calls": 133370,
+    "treeshap_evaluations": 26674,
+    "confirmation_lime_calls_worst_case": 106696,
+    "estimated_hours": 5.03
+   },
+   "mlp_no_ttl39": {
+    "flows_detected": 261,
+    "flows_not_detected": [
+     99866,
+     135210
+    ],
+    "candidates_evaluated": 26220,
+    "candidates_not_detected": 151,
+    "candidates_of_undetected_flows": 226,
+    "lime_calls": 132405,
+    "treeshap_evaluations": 0,
+    "confirmation_lime_calls_worst_case": 105924,
+    "estimated_hours": 2.43
+   },
+   "logistic_regression_full42": {
+    "flows_detected": 257,
+    "flows_not_detected": [
+     51776,
+     80121,
+     82152,
+     82691,
+     92855,
+     113687
+    ],
+    "candidates_evaluated": 26135,
+    "candidates_not_detected": 0,
+    "candidates_of_undetected_flows": 462,
+    "lime_calls": 131960,
+    "treeshap_evaluations": 0,
+    "confirmation_lime_calls_worst_case": 105568,
+    "estimated_hours": 2.05
+   },
+   "logistic_regression_no_ttl39": {
+    "flows_detected": 261,
+    "flows_not_detected": [
+     70829,
+     92855
+    ],
+    "candidates_evaluated": 25571,
+    "candidates_not_detected": 872,
+    "candidates_of_undetected_flows": 154,
+    "lime_calls": 129160,
+    "treeshap_evaluations": 0,
+    "confirmation_lime_calls_worst_case": 103328,
+    "estimated_hours": 2.01
+   }
+  },
+  "lime_calls_total": 1062300,
+  "treeshap_total": 106895,
+  "candidates_total_unique": 26597,
+  "estimated_hours_total": 47.58,
+  "flows": 263,
+  "enumeration_seconds": 25.8
+ }
+}
+
+EXIT=0 END 2026-11-24T13:45:54.695545

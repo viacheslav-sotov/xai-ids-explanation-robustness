@@ -1,0 +1,1563 @@
+{
+ "data": {
+  "rows": 82332,
+  "attacks": 45332,
+  "normals": 37000,
+  "rows_seen_in_training_side": 6803,
+  "rows_in_label_conflict_groups": 14,
+  "attack_categories": {
+   "Analysis": 677,
+   "Backdoor": 583,
+   "DoS": 4089,
+   "Exploits": 11132,
+   "Fuzzers": 6062,
+   "Generic": 18871,
+   "Normal": 37000,
+   "Reconnaissance": 3496,
+   "Shellcode": 378,
+   "Worms": 44
+  }
+ },
+ "models": {
+  "random_forest|full42": {
+   "f1": 0.893685,
+   "precision": 0.815944,
+   "recall": 0.987801,
+   "fpr": 0.273,
+   "accuracy": 0.870597,
+   "balanced_accuracy": 0.857401,
+   "roc_auc": 0.980677,
+   "pr_auc": 0.985073,
+   "confusion": {
+    "tp": 44779,
+    "fp": 10101,
+    "fn": 553,
+    "tn": 26899
+   },
+   "recall_wilson95": [
+    0.986748,
+    0.988771
+   ],
+   "precision_wilson95": [
+    0.81268,
+    0.819164
+   ],
+   "fpr_wilson95": [
+    0.268484,
+    0.277563
+   ],
+   "accuracy_wilson95": [
+    0.868287,
+    0.872873
+   ],
+   "recall_by_category": {
+    "Analysis": {
+     "n": 677,
+     "detected": 673,
+     "recall": 0.994092,
+     "wilson95": [
+      0.984908,
+      0.9977
+     ]
+    },
+    "Backdoor": {
+     "n": 583,
+     "detected": 583,
+     "recall": 1.0,
+     "wilson95": [
+      0.993454,
+      1.0
+     ]
+    },
+    "DoS": {
+     "n": 4089,
+     "detected": 4088,
+     "recall": 0.999755,
+     "wilson95": [
+      0.998616,
+      0.999957
+     ]
+    },
+    "Exploits": {
+     "n": 11132,
+     "detected": 11098,
+     "recall": 0.996946,
+     "wilson95": [
+      0.995735,
+      0.997813
+     ]
+    },
+    "Fuzzers": {
+     "n": 6062,
+     "detected": 5556,
+     "recall": 0.916529,
+     "wilson95": [
+      0.9093,
+      0.923231
+     ]
+    },
+    "Generic": {
+     "n": 18871,
+     "detected": 18869,
+     "recall": 0.999894,
+     "wilson95": [
+      0.999614,
+      0.999971
+     ]
+    },
+    "Reconnaissance": {
+     "n": 3496,
+     "detected": 3493,
+     "recall": 0.999142,
+     "wilson95": [
+      0.99748,
+      0.999708
+     ]
+    },
+    "Shellcode": {
+     "n": 378,
+     "detected": 376,
+     "recall": 0.994709,
+     "wilson95": [
+      0.980916,
+      0.998548
+     ]
+    },
+    "Worms": {
+     "n": 44,
+     "detected": 43,
+     "recall": 0.977273,
+     "wilson95": [
+      0.881923,
+      0.995977
+     ]
+    }
+   },
+   "by_duplicate_status": {
+    "seen": {
+     "rows": 6803,
+     "f1": 0.978156,
+     "precision": 0.958988,
+     "recall": 0.998107,
+     "fpr": 0.249748,
+     "accuracy": 0.961929,
+     "balanced_accuracy": 0.874179,
+     "confusion": {
+      "tp": 5799,
+      "fp": 248,
+      "fn": 11,
+      "tn": 745
+     },
+     "recall_wilson95": [
+      0.996613,
+      0.998942
+     ],
+     "fpr_wilson95": [
+      0.223824,
+      0.277601
+     ]
+    },
+    "unseen": {
+     "rows": 75529,
+     "f1": 0.88235,
+     "precision": 0.798231,
+     "recall": 0.986286,
+     "fpr": 0.273641,
+     "accuracy": 0.862371,
+     "balanced_accuracy": 0.856322,
+     "confusion": {
+      "tp": 38980,
+      "fp": 9853,
+      "fn": 542,
+      "tn": 26154
+     },
+     "recall_wilson95": [
+      0.985091,
+      0.987386
+     ],
+     "fpr_wilson95": [
+      0.269061,
+      0.27827
+     ]
+    }
+   },
+   "bootstrap95": {
+    "f1": [
+     0.89166,
+     0.895614
+    ],
+    "roc_auc": [
+     0.97999,
+     0.981321
+    ],
+    "pr_auc": [
+     0.984504,
+     0.985613
+    ]
+   }
+  },
+  "random_forest|no_ttl39": {
+   "f1": 0.892254,
+   "precision": 0.814791,
+   "recall": 0.985992,
+   "fpr": 0.274595,
+   "accuracy": 0.868885,
+   "balanced_accuracy": 0.855699,
+   "roc_auc": 0.976877,
+   "pr_auc": 0.980702,
+   "confusion": {
+    "tp": 44697,
+    "fp": 10160,
+    "fn": 635,
+    "tn": 26840
+   },
+   "recall_wilson95": [
+    0.984868,
+    0.987034
+   ],
+   "precision_wilson95": [
+    0.811518,
+    0.81802
+   ],
+   "fpr_wilson95": [
+    0.270071,
+    0.279165
+   ],
+   "accuracy_wilson95": [
+    0.866562,
+    0.871173
+   ],
+   "recall_by_category": {
+    "Analysis": {
+     "n": 677,
+     "detected": 673,
+     "recall": 0.994092,
+     "wilson95": [
+      0.984908,
+      0.9977
+     ]
+    },
+    "Backdoor": {
+     "n": 583,
+     "detected": 583,
+     "recall": 1.0,
+     "wilson95": [
+      0.993454,
+      1.0
+     ]
+    },
+    "DoS": {
+     "n": 4089,
+     "detected": 4080,
+     "recall": 0.997799,
+     "wilson95": [
+      0.995822,
+      0.998842
+     ]
+    },
+    "Exploits": {
+     "n": 11132,
+     "detected": 11046,
+     "recall": 0.992275,
+     "wilson95": [
+      0.99047,
+      0.99374
+     ]
+    },
+    "Fuzzers": {
+     "n": 6062,
+     "detected": 5535,
+     "recall": 0.913065,
+     "wilson95": [
+      0.905709,
+      0.919898
+     ]
+    },
+    "Generic": {
+     "n": 18871,
+     "detected": 18867,
+     "recall": 0.999788,
+     "wilson95": [
+      0.999455,
+      0.999918
+     ]
+    },
+    "Reconnaissance": {
+     "n": 3496,
+     "detected": 3493,
+     "recall": 0.999142,
+     "wilson95": [
+      0.99748,
+      0.999708
+     ]
+    },
+    "Shellcode": {
+     "n": 378,
+     "detected": 376,
+     "recall": 0.994709,
+     "wilson95": [
+      0.980916,
+      0.998548
+     ]
+    },
+    "Worms": {
+     "n": 44,
+     "detected": 44,
+     "recall": 1.0,
+     "wilson95": [
+      0.919704,
+      1.0
+     ]
+    }
+   },
+   "by_duplicate_status": {
+    "seen": {
+     "rows": 6803,
+     "f1": 0.979554,
+     "precision": 0.961998,
+     "recall": 0.997762,
+     "fpr": 0.230614,
+     "accuracy": 0.964427,
+     "balanced_accuracy": 0.883574,
+     "confusion": {
+      "tp": 5797,
+      "fp": 229,
+      "fn": 13,
+      "tn": 764
+     },
+     "recall_wilson95": [
+      0.996175,
+      0.998692
+     ],
+     "fpr_wilson95": [
+      0.205483,
+      0.257822
+     ]
+    },
+    "unseen": {
+     "rows": 75529,
+     "f1": 0.880559,
+     "precision": 0.796625,
+     "recall": 0.984262,
+     "fpr": 0.275807,
+     "accuracy": 0.860279,
+     "balanced_accuracy": 0.854227,
+     "confusion": {
+      "tp": 38900,
+      "fp": 9931,
+      "fn": 622,
+      "tn": 26076
+     },
+     "recall_wilson95": [
+      0.982987,
+      0.985443
+     ],
+     "fpr_wilson95": [
+      0.271215,
+      0.280447
+     ]
+    }
+   },
+   "bootstrap95": {
+    "f1": [
+     0.890243,
+     0.894157
+    ],
+    "roc_auc": [
+     0.976069,
+     0.977623
+    ],
+    "pr_auc": [
+     0.979879,
+     0.981483
+    ]
+   }
+  },
+  "xgboost|full42": {
+   "f1": 0.891442,
+   "precision": 0.817506,
+   "recall": 0.98008,
+   "fpr": 0.268054,
+   "accuracy": 0.868569,
+   "balanced_accuracy": 0.856013,
+   "roc_auc": 0.981386,
+   "pr_auc": 0.986432,
+   "confusion": {
+    "tp": 44429,
+    "fp": 9918,
+    "fn": 903,
+    "tn": 27082
+   },
+   "recall_wilson95": [
+    0.978753,
+    0.981326
+   ],
+   "precision_wilson95": [
+    0.814236,
+    0.820731
+   ],
+   "fpr_wilson95": [
+    0.263565,
+    0.272591
+   ],
+   "accuracy_wilson95": [
+    0.866244,
+    0.870859
+   ],
+   "recall_by_category": {
+    "Analysis": {
+     "n": 677,
+     "detected": 651,
+     "recall": 0.961595,
+     "wilson95": [
+      0.944323,
+      0.973659
+     ]
+    },
+    "Backdoor": {
+     "n": 583,
+     "detected": 583,
+     "recall": 1.0,
+     "wilson95": [
+      0.993454,
+      1.0
+     ]
+    },
+    "DoS": {
+     "n": 4089,
+     "detected": 4085,
+     "recall": 0.999022,
+     "wilson95": [
+      0.997487,
+      0.99962
+     ]
+    },
+    "Exploits": {
+     "n": 11132,
+     "detected": 11065,
+     "recall": 0.993981,
+     "wilson95": [
+      0.992364,
+      0.995258
+     ]
+    },
+    "Fuzzers": {
+     "n": 6062,
+     "detected": 5267,
+     "recall": 0.868855,
+     "wilson95": [
+      0.860124,
+      0.87712
+     ]
+    },
+    "Generic": {
+     "n": 18871,
+     "detected": 18869,
+     "recall": 0.999894,
+     "wilson95": [
+      0.999614,
+      0.999971
+     ]
+    },
+    "Reconnaissance": {
+     "n": 3496,
+     "detected": 3492,
+     "recall": 0.998856,
+     "wilson95": [
+      0.997062,
+      0.999555
+     ]
+    },
+    "Shellcode": {
+     "n": 378,
+     "detected": 373,
+     "recall": 0.986772,
+     "wilson95": [
+      0.969414,
+      0.994337
+     ]
+    },
+    "Worms": {
+     "n": 44,
+     "detected": 44,
+     "recall": 1.0,
+     "wilson95": [
+      0.919704,
+      1.0
+     ]
+    }
+   },
+   "by_duplicate_status": {
+    "seen": {
+     "rows": 6803,
+     "f1": 0.977913,
+     "precision": 0.958361,
+     "recall": 0.998279,
+     "fpr": 0.253776,
+     "accuracy": 0.961488,
+     "balanced_accuracy": 0.872251,
+     "confusion": {
+      "tp": 5800,
+      "fp": 252,
+      "fn": 10,
+      "tn": 741
+     },
+     "recall_wilson95": [
+      0.996834,
+      0.999065
+     ],
+     "fpr_wilson95": [
+      0.227694,
+      0.281756
+     ]
+    },
+    "unseen": {
+     "rows": 75529,
+     "f1": 0.879761,
+     "precision": 0.799855,
+     "recall": 0.977405,
+     "fpr": 0.268448,
+     "accuracy": 0.860199,
+     "balanced_accuracy": 0.854479,
+     "confusion": {
+      "tp": 38629,
+      "fp": 9666,
+      "fn": 893,
+      "tn": 26341
+     },
+     "recall_wilson95": [
+      0.975893,
+      0.978824
+     ],
+     "fpr_wilson95": [
+      0.263895,
+      0.27305
+     ]
+    }
+   },
+   "bootstrap95": {
+    "f1": [
+     0.889464,
+     0.893448
+    ],
+    "roc_auc": [
+     0.980729,
+     0.982033
+    ],
+    "pr_auc": [
+     0.985916,
+     0.986931
+    ]
+   }
+  },
+  "xgboost|no_ttl39": {
+   "f1": 0.8913,
+   "precision": 0.818901,
+   "recall": 0.977742,
+   "fpr": 0.264919,
+   "accuracy": 0.86869,
+   "balanced_accuracy": 0.856412,
+   "roc_auc": 0.980942,
+   "pr_auc": 0.986157,
+   "confusion": {
+    "tp": 44323,
+    "fp": 9802,
+    "fn": 1009,
+    "tn": 27198
+   },
+   "recall_wilson95": [
+    0.976343,
+    0.97906
+   ],
+   "precision_wilson95": [
+    0.815634,
+    0.822122
+   ],
+   "fpr_wilson95": [
+    0.260447,
+    0.26944
+   ],
+   "accuracy_wilson95": [
+    0.866366,
+    0.87098
+   ],
+   "recall_by_category": {
+    "Analysis": {
+     "n": 677,
+     "detected": 643,
+     "recall": 0.949778,
+     "wilson95": [
+      0.93064,
+      0.963841
+     ]
+    },
+    "Backdoor": {
+     "n": 583,
+     "detected": 583,
+     "recall": 1.0,
+     "wilson95": [
+      0.993454,
+      1.0
+     ]
+    },
+    "DoS": {
+     "n": 4089,
+     "detected": 4078,
+     "recall": 0.99731,
+     "wilson95": [
+      0.995189,
+      0.998497
+     ]
+    },
+    "Exploits": {
+     "n": 11132,
+     "detected": 11024,
+     "recall": 0.990298,
+     "wilson95": [
+      0.988301,
+      0.991957
+     ]
+    },
+    "Fuzzers": {
+     "n": 6062,
+     "detected": 5220,
+     "recall": 0.861102,
+     "wilson95": [
+      0.852167,
+      0.869579
+     ]
+    },
+    "Generic": {
+     "n": 18871,
+     "detected": 18866,
+     "recall": 0.999735,
+     "wilson95": [
+      0.99938,
+      0.999887
+     ]
+    },
+    "Reconnaissance": {
+     "n": 3496,
+     "detected": 3490,
+     "recall": 0.998284,
+     "wilson95": [
+      0.99626,
+      0.999213
+     ]
+    },
+    "Shellcode": {
+     "n": 378,
+     "detected": 375,
+     "recall": 0.992063,
+     "wilson95": [
+      0.976929,
+      0.997297
+     ]
+    },
+    "Worms": {
+     "n": 44,
+     "detected": 44,
+     "recall": 1.0,
+     "wilson95": [
+      0.919704,
+      1.0
+     ]
+    }
+   },
+   "by_duplicate_status": {
+    "seen": {
+     "rows": 6803,
+     "f1": 0.98156,
+     "precision": 0.96507,
+     "recall": 0.998623,
+     "fpr": 0.21148,
+     "accuracy": 0.967955,
+     "balanced_accuracy": 0.893571,
+     "confusion": {
+      "tp": 5802,
+      "fp": 210,
+      "fn": 8,
+      "tn": 783
+     },
+     "recall_wilson95": [
+      0.997285,
+      0.999302
+     ],
+     "fpr_wilson95": [
+      0.187218,
+      0.237966
+     ]
+    },
+    "unseen": {
+     "rows": 75529,
+     "f1": 0.879124,
+     "precision": 0.800636,
+     "recall": 0.974672,
+     "fpr": 0.266393,
+     "accuracy": 0.859749,
+     "balanced_accuracy": 0.85414,
+     "confusion": {
+      "tp": 38521,
+      "fp": 9592,
+      "fn": 1001,
+      "tn": 26415
+     },
+     "recall_wilson95": [
+      0.973077,
+      0.976176
+     ],
+     "fpr_wilson95": [
+      0.261852,
+      0.270984
+     ]
+    }
+   },
+   "bootstrap95": {
+    "f1": [
+     0.889278,
+     0.893254
+    ],
+    "roc_auc": [
+     0.980272,
+     0.981587
+    ],
+    "pr_auc": [
+     0.985655,
+     0.986657
+    ]
+   }
+  },
+  "mlp|full42": {
+   "f1": 0.884772,
+   "precision": 0.813809,
+   "recall": 0.969293,
+   "fpr": 0.271703,
+   "accuracy": 0.86099,
+   "balanced_accuracy": 0.848795,
+   "roc_auc": 0.973808,
+   "pr_auc": 0.980793,
+   "confusion": {
+    "tp": 43940,
+    "fp": 10053,
+    "fn": 1392,
+    "tn": 26947
+   },
+   "recall_wilson95": [
+    0.967665,
+    0.970842
+   ],
+   "precision_wilson95": [
+    0.810504,
+    0.81707
+   ],
+   "fpr_wilson95": [
+    0.267194,
+    0.276259
+   ],
+   "accuracy_wilson95": [
+    0.85861,
+    0.863336
+   ],
+   "recall_by_category": {
+    "Analysis": {
+     "n": 677,
+     "detected": 676,
+     "recall": 0.998523,
+     "wilson95": [
+      0.991681,
+      0.999739
+     ]
+    },
+    "Backdoor": {
+     "n": 583,
+     "detected": 581,
+     "recall": 0.996569,
+     "wilson95": [
+      0.987579,
+      0.999059
+     ]
+    },
+    "DoS": {
+     "n": 4089,
+     "detected": 4071,
+     "recall": 0.995598,
+     "wilson95": [
+      0.993052,
+      0.997214
+     ]
+    },
+    "Exploits": {
+     "n": 11132,
+     "detected": 11068,
+     "recall": 0.994251,
+     "wilson95": [
+      0.992666,
+      0.995495
+     ]
+    },
+    "Fuzzers": {
+     "n": 6062,
+     "detected": 4785,
+     "recall": 0.789343,
+     "wilson95": [
+      0.778897,
+      0.799424
+     ]
+    },
+    "Generic": {
+     "n": 18871,
+     "detected": 18865,
+     "recall": 0.999682,
+     "wilson95": [
+      0.999306,
+      0.999854
+     ]
+    },
+    "Reconnaissance": {
+     "n": 3496,
+     "detected": 3477,
+     "recall": 0.994565,
+     "wilson95": [
+      0.991527,
+      0.996518
+     ]
+    },
+    "Shellcode": {
+     "n": 378,
+     "detected": 373,
+     "recall": 0.986772,
+     "wilson95": [
+      0.969414,
+      0.994337
+     ]
+    },
+    "Worms": {
+     "n": 44,
+     "detected": 44,
+     "recall": 1.0,
+     "wilson95": [
+      0.919704,
+      1.0
+     ]
+    }
+   },
+   "by_duplicate_status": {
+    "seen": {
+     "rows": 6803,
+     "f1": 0.981231,
+     "precision": 0.964274,
+     "recall": 0.998795,
+     "fpr": 0.216516,
+     "accuracy": 0.967367,
+     "balanced_accuracy": 0.89114,
+     "confusion": {
+      "tp": 5803,
+      "fp": 215,
+      "fn": 7,
+      "tn": 778
+     },
+     "recall_wilson95": [
+      0.997515,
+      0.999416
+     ],
+     "fpr_wilson95": [
+      0.192017,
+      0.243199
+     ]
+    },
+    "unseen": {
+     "rows": 75529,
+     "f1": 0.871733,
+     "precision": 0.794935,
+     "recall": 0.964956,
+     "fpr": 0.273225,
+     "accuracy": 0.851408,
+     "balanced_accuracy": 0.845866,
+     "confusion": {
+      "tp": 38137,
+      "fp": 9838,
+      "fn": 1385,
+      "tn": 26169
+     },
+     "recall_wilson95": [
+      0.963098,
+      0.966724
+     ],
+     "fpr_wilson95": [
+      0.268646,
+      0.277851
+     ]
+    }
+   },
+   "bootstrap95": {
+    "f1": [
+     0.882694,
+     0.886866
+    ],
+    "roc_auc": [
+     0.972953,
+     0.974645
+    ],
+    "pr_auc": [
+     0.980147,
+     0.98145
+    ]
+   }
+  },
+  "mlp|no_ttl39": {
+   "f1": 0.881387,
+   "precision": 0.810709,
+   "recall": 0.965565,
+   "fpr": 0.276216,
+   "accuracy": 0.856909,
+   "balanced_accuracy": 0.844674,
+   "roc_auc": 0.970117,
+   "pr_auc": 0.97743,
+   "confusion": {
+    "tp": 43771,
+    "fp": 10220,
+    "fn": 1561,
+    "tn": 26780
+   },
+   "recall_wilson95": [
+    0.963847,
+    0.967205
+   ],
+   "precision_wilson95": [
+    0.807383,
+    0.813991
+   ],
+   "fpr_wilson95": [
+    0.271684,
+    0.280795
+   ],
+   "accuracy_wilson95": [
+    0.8545,
+    0.859284
+   ],
+   "recall_by_category": {
+    "Analysis": {
+     "n": 677,
+     "detected": 676,
+     "recall": 0.998523,
+     "wilson95": [
+      0.991681,
+      0.999739
+     ]
+    },
+    "Backdoor": {
+     "n": 583,
+     "detected": 583,
+     "recall": 1.0,
+     "wilson95": [
+      0.993454,
+      1.0
+     ]
+    },
+    "DoS": {
+     "n": 4089,
+     "detected": 4070,
+     "recall": 0.995353,
+     "wilson95": [
+      0.992754,
+      0.997023
+     ]
+    },
+    "Exploits": {
+     "n": 11132,
+     "detected": 11005,
+     "recall": 0.988591,
+     "wilson95": [
+      0.986443,
+      0.990403
+     ]
+    },
+    "Fuzzers": {
+     "n": 6062,
+     "detected": 4702,
+     "recall": 0.775652,
+     "wilson95": [
+      0.764978,
+      0.785976
+     ]
+    },
+    "Generic": {
+     "n": 18871,
+     "detected": 18851,
+     "recall": 0.99894,
+     "wilson95": [
+      0.998363,
+      0.999314
+     ]
+    },
+    "Reconnaissance": {
+     "n": 3496,
+     "detected": 3467,
+     "recall": 0.991705,
+     "wilson95": [
+      0.988112,
+      0.994218
+     ]
+    },
+    "Shellcode": {
+     "n": 378,
+     "detected": 373,
+     "recall": 0.986772,
+     "wilson95": [
+      0.969414,
+      0.994337
+     ]
+    },
+    "Worms": {
+     "n": 44,
+     "detected": 44,
+     "recall": 1.0,
+     "wilson95": [
+      0.919704,
+      1.0
+     ]
+    }
+   },
+   "by_duplicate_status": {
+    "seen": {
+     "rows": 6803,
+     "f1": 0.983473,
+     "precision": 0.968776,
+     "recall": 0.998623,
+     "fpr": 0.188318,
+     "accuracy": 0.971336,
+     "balanced_accuracy": 0.905152,
+     "confusion": {
+      "tp": 5802,
+      "fp": 187,
+      "fn": 8,
+      "tn": 806
+     },
+     "recall_wilson95": [
+      0.997285,
+      0.999302
+     ],
+     "fpr_wilson95": [
+      0.165219,
+      0.213819
+     ]
+    },
+    "unseen": {
+     "rows": 75529,
+     "f1": 0.867625,
+     "precision": 0.790988,
+     "recall": 0.960705,
+     "fpr": 0.27864,
+     "accuracy": 0.846602,
+     "balanced_accuracy": 0.841033,
+     "confusion": {
+      "tp": 37969,
+      "fp": 10033,
+      "fn": 1553,
+      "tn": 25974
+     },
+     "recall_wilson95": [
+      0.958745,
+      0.962577
+     ],
+     "fpr_wilson95": [
+      0.274033,
+      0.283294
+     ]
+    }
+   },
+   "bootstrap95": {
+    "f1": [
+     0.879276,
+     0.883504
+    ],
+    "roc_auc": [
+     0.96917,
+     0.97104
+    ],
+    "pr_auc": [
+     0.976652,
+     0.978209
+    ]
+   }
+  },
+  "logistic_regression|full42": {
+   "f1": 0.850186,
+   "precision": 0.754782,
+   "recall": 0.973198,
+   "fpr": 0.387378,
+   "accuracy": 0.811155,
+   "balanced_accuracy": 0.79291,
+   "roc_auc": 0.955453,
+   "pr_auc": 0.965725,
+   "confusion": {
+    "tp": 44117,
+    "fp": 14333,
+    "fn": 1215,
+    "tn": 22667
+   },
+   "recall_wilson95": [
+    0.97167,
+    0.974645
+   ],
+   "precision_wilson95": [
+    0.751277,
+    0.758253
+   ],
+   "fpr_wilson95": [
+    0.382427,
+    0.392354
+   ],
+   "accuracy_wilson95": [
+    0.808467,
+    0.813814
+   ],
+   "recall_by_category": {
+    "Analysis": {
+     "n": 677,
+     "detected": 619,
+     "recall": 0.914328,
+     "wilson95": [
+      0.890838,
+      0.933143
+     ]
+    },
+    "Backdoor": {
+     "n": 583,
+     "detected": 577,
+     "recall": 0.989708,
+     "wilson95": [
+      0.977731,
+      0.995275
+     ]
+    },
+    "DoS": {
+     "n": 4089,
+     "detected": 4008,
+     "recall": 0.980191,
+     "wilson95": [
+      0.975447,
+      0.984033
+     ]
+    },
+    "Exploits": {
+     "n": 11132,
+     "detected": 10556,
+     "recall": 0.948257,
+     "wilson95": [
+      0.943986,
+      0.95222
+     ]
+    },
+    "Fuzzers": {
+     "n": 6062,
+     "detected": 5603,
+     "recall": 0.924282,
+     "wilson95": [
+      0.917351,
+      0.930677
+     ]
+    },
+    "Generic": {
+     "n": 18871,
+     "detected": 18855,
+     "recall": 0.999152,
+     "wilson95": [
+      0.998623,
+      0.999478
+     ]
+    },
+    "Reconnaissance": {
+     "n": 3496,
+     "detected": 3482,
+     "recall": 0.995995,
+     "wilson95": [
+      0.993289,
+      0.997613
+     ]
+    },
+    "Shellcode": {
+     "n": 378,
+     "detected": 373,
+     "recall": 0.986772,
+     "wilson95": [
+      0.969414,
+      0.994337
+     ]
+    },
+    "Worms": {
+     "n": 44,
+     "detected": 44,
+     "recall": 1.0,
+     "wilson95": [
+      0.919704,
+      1.0
+     ]
+    }
+   },
+   "by_duplicate_status": {
+    "seen": {
+     "rows": 6803,
+     "f1": 0.980319,
+     "precision": 0.962515,
+     "recall": 0.998795,
+     "fpr": 0.227593,
+     "accuracy": 0.96575,
+     "balanced_accuracy": 0.885601,
+     "confusion": {
+      "tp": 5803,
+      "fp": 226,
+      "fn": 7,
+      "tn": 767
+     },
+     "recall_wilson95": [
+      0.997515,
+      0.999416
+     ],
+     "fpr_wilson95": [
+      0.202594,
+      0.254692
+     ]
+    },
+    "unseen": {
+     "rows": 75529,
+     "f1": 0.833429,
+     "precision": 0.73089,
+     "recall": 0.969435,
+     "fpr": 0.391785,
+     "accuracy": 0.79723,
+     "balanced_accuracy": 0.788825,
+     "confusion": {
+      "tp": 38314,
+      "fp": 14107,
+      "fn": 1208,
+      "tn": 21900
+     },
+     "recall_wilson95": [
+      0.967692,
+      0.971087
+     ],
+     "fpr_wilson95": [
+      0.386755,
+      0.396838
+     ]
+    }
+   },
+   "bootstrap95": {
+    "f1": [
+     0.847854,
+     0.852464
+    ],
+    "roc_auc": [
+     0.954296,
+     0.95665
+    ],
+    "pr_auc": [
+     0.964368,
+     0.967066
+    ]
+   }
+  },
+  "logistic_regression|no_ttl39": {
+   "f1": 0.841423,
+   "precision": 0.750073,
+   "recall": 0.958109,
+   "fpr": 0.391135,
+   "accuracy": 0.801159,
+   "balanced_accuracy": 0.783487,
+   "roc_auc": 0.917032,
+   "pr_auc": 0.935485,
+   "confusion": {
+    "tp": 43433,
+    "fp": 14472,
+    "fn": 1899,
+    "tn": 22528
+   },
+   "recall_wilson95": [
+    0.956226,
+    0.959915
+   ],
+   "precision_wilson95": [
+    0.74653,
+    0.753583
+   ],
+   "fpr_wilson95": [
+    0.386174,
+    0.396119
+   ],
+   "accuracy_wilson95": [
+    0.798418,
+    0.803871
+   ],
+   "recall_by_category": {
+    "Analysis": {
+     "n": 677,
+     "detected": 667,
+     "recall": 0.985229,
+     "wilson95": [
+      0.973025,
+      0.991957
+     ]
+    },
+    "Backdoor": {
+     "n": 583,
+     "detected": 577,
+     "recall": 0.989708,
+     "wilson95": [
+      0.977731,
+      0.995275
+     ]
+    },
+    "DoS": {
+     "n": 4089,
+     "detected": 4003,
+     "recall": 0.978968,
+     "wilson95": [
+      0.974099,
+      0.982937
+     ]
+    },
+    "Exploits": {
+     "n": 11132,
+     "detected": 10631,
+     "recall": 0.954995,
+     "wilson95": [
+      0.950984,
+      0.958691
+     ]
+    },
+    "Fuzzers": {
+     "n": 6062,
+     "detected": 4893,
+     "recall": 0.807159,
+     "wilson95": [
+      0.797034,
+      0.816895
+     ]
+    },
+    "Generic": {
+     "n": 18871,
+     "detected": 18799,
+     "recall": 0.996185,
+     "wilson95": [
+      0.995198,
+      0.996969
+     ]
+    },
+    "Reconnaissance": {
+     "n": 3496,
+     "detected": 3447,
+     "recall": 0.985984,
+     "wilson95": [
+      0.98152,
+      0.989382
+     ]
+    },
+    "Shellcode": {
+     "n": 378,
+     "detected": 373,
+     "recall": 0.986772,
+     "wilson95": [
+      0.969414,
+      0.994337
+     ]
+    },
+    "Worms": {
+     "n": 44,
+     "detected": 43,
+     "recall": 0.977273,
+     "wilson95": [
+      0.881923,
+      0.995977
+     ]
+    }
+   },
+   "by_duplicate_status": {
+    "seen": {
+     "rows": 6803,
+     "f1": 0.980395,
+     "precision": 0.962981,
+     "recall": 0.998451,
+     "fpr": 0.224572,
+     "accuracy": 0.965897,
+     "balanced_accuracy": 0.886939,
+     "confusion": {
+      "tp": 5801,
+      "fp": 223,
+      "fn": 9,
+      "tn": 770
+     },
+     "recall_wilson95": [
+      0.997058,
+      0.999185
+     ],
+     "fpr_wilson95": [
+      0.199707,
+      0.25156
+     ]
+    },
+    "unseen": {
+     "rows": 75529,
+     "f1": 0.82343,
+     "precision": 0.725352,
+     "recall": 0.952179,
+     "fpr": 0.395729,
+     "accuracy": 0.78632,
+     "balanced_accuracy": 0.778225,
+     "confusion": {
+      "tp": 37632,
+      "fp": 14249,
+      "fn": 1890,
+      "tn": 21758
+     },
+     "recall_wilson95": [
+      0.95003,
+      0.954239
+     ],
+     "fpr_wilson95": [
+      0.390689,
+      0.40079
+     ]
+    }
+   },
+   "bootstrap95": {
+    "f1": [
+     0.839023,
+     0.843899
+    ],
+    "roc_auc": [
+     0.915324,
+     0.918714
+    ],
+    "pr_auc": [
+     0.933728,
+     0.937175
+    ]
+   }
+  }
+ },
+ "ttl_comparison_full42_minus_no_ttl39": {
+  "random_forest": {
+   "f1": {
+    "point": 0.001431,
+    "ci95": [
+     0.000842,
+     0.002061
+    ]
+   },
+   "recall": {
+    "point": 0.001809,
+    "ci95": [
+     0.001175,
+     0.002511
+    ]
+   },
+   "fpr": {
+    "point": -0.001595,
+    "ci95": [
+     -0.003155,
+     -5.4e-05
+    ]
+   }
+  },
+  "xgboost": {
+   "f1": {
+    "point": 0.000142,
+    "ci95": [
+     -0.000772,
+     0.001049
+    ]
+   },
+   "recall": {
+    "point": 0.002338,
+    "ci95": [
+     0.001282,
+     0.003379
+    ]
+   },
+   "fpr": {
+    "point": 0.003135,
+    "ci95": [
+     0.000784,
+     0.005525
+    ]
+   }
+  },
+  "mlp": {
+   "f1": {
+    "point": 0.003385,
+    "ci95": [
+     0.002446,
+     0.004346
+    ]
+   },
+   "recall": {
+    "point": 0.003728,
+    "ci95": [
+     0.00259,
+     0.00495
+    ]
+   },
+   "fpr": {
+    "point": -0.004513,
+    "ci95": [
+     -0.006898,
+     -0.002118
+    ]
+   }
+  },
+  "logistic_regression": {
+   "f1": {
+    "point": 0.008763,
+    "ci95": [
+     0.007633,
+     0.009858
+    ]
+   },
+   "recall": {
+    "point": 0.015089,
+    "ci95": [
+     0.013087,
+     0.017063
+    ]
+   },
+   "fpr": {
+    "point": -0.003757,
+    "ci95": [
+     -0.005617,
+     -0.001861
+    ]
+   }
+  }
+ },
+ "bootstrap": {
+  "n_boot": 2000,
+  "seed": 8101,
+  "method": "row resampling with replacement (weights), percentile 2.5/97.5"
+ },
+ "threshold": 0.5,
+ "input_sha256": "734fe6642edf758f7c94d7d9149426b49d202fe8e7bf0bef47392489c3c0a559",
+ "input_checks": {
+  "rows": 82332,
+  "dtype_casts": {},
+  "unseen_categories": {
+   "proto": {
+    "rows": 0,
+    "values": []
+   },
+   "service": {
+    "rows": 0,
+    "values": []
+   },
+   "state": {
+    "rows": 5,
+    "values": [
+     "ACC",
+     "CLO"
+    ]
+   }
+  }
+ },
+ "official": true,
+ "statement": "Single predeclared evaluation; no model, threshold or analysis was changed after the file was read."
+}

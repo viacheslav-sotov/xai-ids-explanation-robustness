@@ -1,0 +1,62 @@
+{
+ "label": "POST-HOC EXPLORATORY DIAGNOSTIC; not part of the frozen DEF-2-U analysis",
+ "evaluations": 53460,
+ "substitute_flagged": 2094,
+ "substitute_flag_rate": 0.0392,
+ "flagged_improvements_rejected": 246,
+ "by_method": {
+  "random_control": {
+   "evaluated": 26730,
+   "substitute_flagged": 1797,
+   "flagged_improvements_rejected": 0,
+   "stopped": {
+    "explanation_budget_exhausted": 270
+   }
+  },
+  "shuffled_greedy": {
+   "evaluated": 26730,
+   "substitute_flagged": 297,
+   "flagged_improvements_rejected": 246,
+   "stopped": {
+    "explanation_budget_exhausted": 270
+   }
+  }
+ },
+ "substitute_tau": 1.0,
+ "g4_confirmed": {
+  "candidates": 132,
+  "flows": 12,
+  "evaluated_in_def2u_search": 100,
+  "substitute_flagged_when_evaluated": 100,
+  "substitute_T_quartiles": [
+   1.0213675213675213,
+   1.0466200466200468,
+   1.067987567987568,
+   1.0893550893550894,
+   1.1329226329226332
+  ],
+  "found_flagged_254_to_255": 100,
+  "found_flagged_other": 0
+ },
+ "g4_d8": {
+  "candidates": 304,
+  "flows": 17,
+  "evaluated_in_def2u_search": 238,
+  "substitute_flagged_when_evaluated": 238,
+  "substitute_T_quartiles": [
+   1.0213675213675213,
+   1.0466200466200468,
+   1.067987567987568,
+   1.071872571872572,
+   1.1329226329226332
+  ],
+  "found_flagged_254_to_255": 238,
+  "found_flagged_other": 0
+ },
+ "checkpoint_best_objective": {
+  "def2u_at_500_median": 0.13273014563428626,
+  "def2u_at_500_mean": 0.11307580866854829,
+  "g4_at_100_median": 0.139184241736709,
+  "g4_at_100_mean": 0.17294825210782852
+ }
+}

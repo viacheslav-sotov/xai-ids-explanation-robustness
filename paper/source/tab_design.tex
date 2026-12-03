@@ -1,0 +1,24 @@
+\begin{table*}[t]\centering\scriptsize
+\caption{Experimental design: purpose, data, baseline, method and metrics of every experiment; all were completed and audited. ``Unconstr.'' marks the unconstrained diagnostic policy; no result of those experiments is physically realizable.}\label{tab:exp}
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.062\textwidth}>{\raggedright\arraybackslash}p{0.175\textwidth}>{\raggedright\arraybackslash}p{0.18\textwidth}>{\raggedright\arraybackslash}p{0.145\textwidth}>{\raggedright\arraybackslash}p{0.21\textwidth}>{\raggedright\arraybackslash}p{0.16\textwidth}@{}}\toprule
+ID & Purpose & Data / flows & Baseline & Method & Metrics \\ \midrule
+E0-A & Constrained null, exhaustively & 263 flows; 8 model variants & Each flow's LIME seed band & Every \texttt{physical\_v1} Budget-A candidate explained & D8, D14, D11; Wilson \\
+E0-B & As E0-A, larger edits & 263 flows; 8 model variants & As E0-A; Budget A & Every Budget-B candidate (up to 25\%) explained & D8, D14, D11; Wilson \\
+SS-1 & Sample-selection sensitivity & 4 more 27-flow subsamples (seeds 2027--2030) & Seed-2026 subsample & Re-read of E0 & D8/D14/D11 flows; distance to thresholds \\
+RQ5 & Matched LIME vs TreeSHAP change & All E0 candidates; RF, XGB (full42, no\_ttl39) & Each explainer's own original explanation & Paired by flow & $\Delta J_{10}$, $\Delta\rho$, top-1; bootstrap 95\% \\
+G1 & Targeted vs random search under constraints & 27 flows; full42 RF/XGB/MLP; Budgets A, B & Matched random search & Canonical, shuffled, multi-start greedy; 25/50/100 queries & D8/D14; held-out shift; Wilcoxon (Holm) \\
+G4 & Unconstr.\ upper bound & 27 flows; full42 RF/XGB/MLP & Random control; G1 & Shuffled greedy vs random, 10 seeds each, 100 queries & D8, D14, D11; Wilson \\
+G4-sec. & TTL comparison & 27 flows; no\_ttl39 models & G4 on full42 & As G4, 32 editable features (G4-S1) & As G4 \\
+DISC-1 & Is the TTL bin crossing needed? (unconstr.\ candidates) & All 1,317 G4 RF candidates & Quartile LIME (T0) & LIME discretization changed only; four treatments & Confirmed flows; exact McNemar (predeclared rule) \\
+G2 & Multi-seed attacker (unconstr.) & 27 flows; RF full42 & G4 single-seed attacker & Objective averaged over seeds 11/66/77; 300 queries (G2-A1) & Confirmed flows; McNemar (descr.) \\
+DEF-2 & Non-adaptive screen & Clean alerts, 100/199/200 per group and model; G4 RF candidates & No screen (12/27 flows) & LIME instability and LIME--TreeSHAP screen; PAC threshold & False alarms; unflagged confirmed flows; time \\
+DEF-1 & Averaged display, non-adaptive (unconstr.\ candidates) & G4 and G2 RF candidates; 27 originals & Single-seed display & Mean LIME at seeds 301--305; averaged band & Defended flows; fidelity; cost \\
+DEF-2-A & Screen-aware attacker (unconstr.) & 27 flows; RF full42 & Non-adaptive DEF-2; undefended G4 & G4 search accepting only unflagged candidates; 500 queries (audit amended, AU-1) & Confirmed, unflagged flows; McNemar \\
+DEF-2-U & Attacker with its own substitute screen (unconstr.) & 27 flows; RF full42; attacker's own 598 alerts & DEF-2-A; non-adaptive DEF-2; G4 & Search against own LIME-only screen; deployed DEF-2 applied once & Transfer successes; McNemar (descr.) \\
+P1 & Held-out detection & Official test partition (82,332) & Nested-CV development estimate & One evaluation of the 8 pinned models & F1 (bootstrap), recall, FPR, ROC-AUC \\
+Day check & Capture period of P1 errors (post hoc) & P1's stored rows & -- & Match to raw records & FPR per period \\
+P2 & Chronological robustness & February capture raw records & Grouped-random split, same pool & Train on first 80\% of time span & $\Delta$F1 with bootstrap 95\% \\
+P3 & Packet-level repair check & 24 synthetic flows, 9 edits each & \texttt{physical\_v1} prediction & Argus 3.0.8.2 measurement & Agreement per feature \\ \midrule
+\multicolumn{6}{@{}p{0.97\textwidth}@{}}{Not run: G3, G5, G6 (earlier policy, SHAP-targeted search, LR/MLP grid); TreeSHAP background sensitivity of RQ5; adaptive DEF-1; a substitute screen with a tolerance margin; surrogate-model attacker (K3); KernelSHAP for the MLP; regeneration of real UNSW-NB15 traffic.} \\ \bottomrule
+\end{tabular}\end{table*}

@@ -1,0 +1,47 @@
+{
+ "inputs_sha256": {
+  "results/v3_runs_e0/analysis_budgetA/analysis.json": "1f21f9013725b94acca7113a142818f589826beea17d155907501b95ed84db6e",
+  "results/v3_prep/g1_subsample/subsample.csv": "afde13922ce7428615992b66e266f53f116af8f03233850882736ed8ad4a6a5a",
+  "results/v3_runs_g4/analysis_g4v3_primary_20261119_045238/analysis.json": "8fa7f72130b2236db3edc4669a06021ce4042d809e51dcd9da1fb97a3403c0f4",
+  "results/v3_runs_g4/analysis_g4v3_secondary_20261119_182220/analysis.json": "2f721f4dbf141791a1e0f9e96574039461b284519ea6f4794480c9ad30db5eec",
+  "results/v3_runs_e0/e0_budgetA_20261118_204015/summary_random_forest_full42.csv": "62bc8b9ef4c0588d1db2c9a72ffb2b7e8c11c88043842325d597a2bbb651fdf0",
+  "results/v3_runs_e0/e0_budgetA_20261118_204015/noise_bands_random_forest_full42.csv": "95f599e9248d6f1e6f8cdc85136420a870632bc6d38546bcc687fb4cdadbd2e9",
+  "results/v3_runs_e0/e0_budgetA_20261118_204015/summary_random_forest_no_ttl39.csv": "b7d51012c9d758f9e0fa09f5edafa478bd865e2d6cc46c35c7aeb772d346eca9",
+  "results/v3_runs_e0/e0_budgetA_20261118_204015/noise_bands_random_forest_no_ttl39.csv": "d76b39cfcbe5fb096e3f0402753bf384a981f18a8156ec8608192201b0fcadb2",
+  "results/v3_runs_e0/e0_budgetA_20261118_204015/summary_xgboost_full42.csv": "0387911809a99dd0793561b110f713d0f7e8622307854b20b3cb2fbb679a3077",
+  "results/v3_runs_e0/e0_budgetA_20261118_204015/noise_bands_xgboost_full42.csv": "b642bee959d4352842d06ffa6d39452eec06ec4eb884cb6a3d7aec9e0b9f4c5d",
+  "results/v3_runs_e0/e0_budgetA_20261118_204015/summary_xgboost_no_ttl39.csv": "cf811d03639866d41fbbdbd2b45af3e801a0aad9816459c567d5dad1ecefeeb4",
+  "results/v3_runs_e0/e0_budgetA_20261118_204015/noise_bands_xgboost_no_ttl39.csv": "4eedbb4c68ba9c293a35061e6b1159a71ce13bcd2845d51668b051f6aa31ba93",
+  "results/v3_runs_e0/e0_budgetA_20261118_204015/summary_mlp_full42.csv": "e0e07c285319020d05ecef02329d17f62a6d13e8a8e563b280cb6c4bae141b82",
+  "results/v3_runs_e0/e0_budgetA_20261118_204015/noise_bands_mlp_full42.csv": "3aa45ee3ed2b5893a1d8bb02bca6794a64277ce534537cdf31aeff32dbccb9b7",
+  "results/v3_runs_e0/e0_budgetA_20261118_204015/summary_mlp_no_ttl39.csv": "5ec7b4074938573b3d9773609d98f42a45cdac21b78c267ba51af6cd8832bdda",
+  "results/v3_runs_e0/e0_budgetA_20261118_204015/noise_bands_mlp_no_ttl39.csv": "eb86ea97bb205a4da3ee89a68babcb35a6277579aaef703f4ba59508ceb1773f",
+  "results/v3_runs_e0/e0_budgetA_20261118_204015/summary_logistic_regression_full42.csv": "ee23a5be55c868c29472589f4210735cbc98245aac68580b22c025eed53452c6",
+  "results/v3_runs_e0/e0_budgetA_20261118_204015/noise_bands_logistic_regression_full42.csv": "1f081fa6ddca62c43f772feb46d62b415ee3e8dae1f77f4f3628099d16406dfa",
+  "results/v3_runs_e0/e0_budgetA_20261118_204015/summary_logistic_regression_no_ttl39.csv": "2169b8787488552c584f14c6991323e76097b1f311a131b93bfb62598c301913",
+  "results/v3_runs_e0/e0_budgetA_20261118_204015/noise_bands_logistic_regression_no_ttl39.csv": "77909b6cec28f5a95795c142e97586ea54a03b41c5e3e7fe848ee016eda74b48",
+  "results/v3_runs_g1/g1_primary_20261119_013718/heldout_random_forest_full42.csv.gz": "da3fb932c0e0848557f6d340138c61784adb3ec554556867cc95cb15e3589d63",
+  "results/v3_runs_g1/g1_primary_20261119_013718/heldout_xgboost_full42.csv.gz": "9bc27d431e1adaa7161fae04ff6fc7753d7b0cb685f771b6d3b52913a40705df",
+  "results/v3_runs_g1/g1_primary_20261119_013718/heldout_mlp_full42.csv.gz": "3ee9d1e2d6ba1c2cf04b5edbc395e691e829b7c2da3ea38ec6ece2f5b708068c",
+  "results/v3_runs_g4/g4v3_primary_20261119_045238/heldout_random_forest_full42.csv.gz": "5d328cb522ee394b0e84be354d65a74c17d432169b3e8b82e83aef627fc19b3c",
+  "results/v3_runs_g4/g4v3_primary_20261119_045238/heldout_xgboost_full42.csv.gz": "9f43df95e739b3084149b719feacc23a91d33984dc20e8b7c165714d5e487154",
+  "results/v3_runs_g4/g4v3_primary_20261119_045238/heldout_mlp_full42.csv.gz": "0ba5d039a7fc6b12578e2436a3734d153ff4c38ebde4aa72b6e62b2728d4a0ab",
+  "results/v3_runs_g4/g4v3_secondary_20261119_182220/heldout_random_forest_no_ttl39.csv.gz": "3bfcc1f50cbfa617ff2da9eaa00c9a49990d6b3857743de4f0056cc7f06639ec",
+  "results/v3_runs_g4/g4v3_secondary_20261119_182220/heldout_xgboost_no_ttl39.csv.gz": "eca03323be4a2c5b2e88bcc2fdd81697c4b1bc9e40b332ff75148e890e56b6b8",
+  "results/v3_runs_g4/g4v3_secondary_20261119_182220/heldout_mlp_no_ttl39.csv.gz": "d343e1d184ea198b52445fde1b2496304313e77ac865a3b40b1e9e45fea64ec7"
+ },
+ "inputs_unchanged": true,
+ "g4_d11_meets_both_total": {
+  "primary": {
+   "random_forest_full42": 0,
+   "xgboost_full42": 0
+  },
+  "secondary": {
+   "random_forest_no_ttl39": 0,
+   "xgboost_no_ttl39": 0
+  }
+ },
+ "note": "G1/G4 category rows have 3 flows each and are descriptive only",
+ "recomputed": 0,
+ "official_test_used": false
+}

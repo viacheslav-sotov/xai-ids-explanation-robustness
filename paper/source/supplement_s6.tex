@@ -1,0 +1,74 @@
+\subsection*{S6. Feature Constraint Taxonomy}\label{app:constraints}
+
+Table~\ref{tab:rules} lists the checked rules and Table~\ref{tab:taxonomy} all 42 features with their role in each policy. Both were generated from the implementation (the constraint taxonomy, the \texttt{physical\_v1} repair module and the checked-rule module of the project repository) and from the teammate constraint table. \emph{Code group} is the broad taxonomy in the code, with its attacker-controllability label (H/M/L); \emph{Teammate} is the earlier, stricter team assessment. The code group ``Direct'' (24 features) describes plausible attacker influence in general and does \emph{not} authorize edits: where the two assessments differ, \texttt{physical\_v1} follows the stricter one. It edits only sbytes and spkts (increase only), recomputes derived features with the formulas of Table~\ref{tab:rules}, and excludes every other feature for the recorded reason. The G4 column describes the diagnostic policy, which ignores physical rules. All rules are feature-level relations observed on training data, not packet-level or protocol proofs. Timing dependencies after packet-count changes remain unverified, no modified flow has been regenerated from packets, and no candidate is called physically valid.
+
+\begin{table}[htbp]\centering\footnotesize
+\caption{Checked rules. A rule counts as violated only if it held on the original flow and fails on the candidate; support is the share of training rows that satisfy it.}\label{tab:rules}\vspace{2pt}
+\begin{tabularx}{\columnwidth}{@{}l>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}p{0.25\columnwidth}@{}}\toprule
+ID & Rule & Support \\ \midrule
+R1 & tcprtt $=$ synack $+$ ackdat & 100\% \\
+R2 & TCP-only fields (swin, dwin, stcpb, dtcpb, synack, ackdat, tcprtt) are 0 for non-TCP flows & 100\% \\
+R3 & smean $=$ round(sbytes$/$spkts) & 100\% \\
+R4 & dmean $=$ round(dbytes$/$dpkts); 0 if dpkts $=0$ & 100\% \\
+R5 & rate $=$ (spkts$+$dpkts$-1$)$/$dur, within 1\% & 100\% \mbox{(dur $>0$)} \\
+R6 & sload $=$ (sbytes$-$smean)$\cdot 8/$dur, within 1\% & 99.98\% \mbox{(dur $>0$)} \\
+R7 & dload $=$ (dbytes$-$dmean)$\cdot 8/$dur, within 1\% & 99.98\% \mbox{(dur $>0$)} \\
+R8 & sloss $\le$ spkts & 99.99\% \\
+R9 & dloss $\le$ dpkts & 100\% \\
+R10 & spkts $\ge 1$ & 100\% \\
+R11 & sbytes $\ge 28\cdot$spkts (observed bound, not a protocol rule) & observed minimum \\
+Z & if dpkts $=0$: dbytes, dmean, dload, dinpkt, djit, dloss $=0$ & 100\% \\ \bottomrule
+\end{tabularx}
+\end{table}
+
+\begin{table*}[p]\centering\footnotesize
+\caption{The 42 features: data type, code group (controllability), teammate assessment, role in \texttt{physical\_v1} and in \texttt{unconstrained\_g4\_v1} (G4), and the rules of Table~\ref{tab:rules} that involve the feature. Every changed numeric feature must also stay within its observed range. $^{\dagger}$A change leaves an unverified dependency (packet timing, TTL state or service), so the candidate is labelled \emph{unverified dependencies}. $^{\ddagger}$Not a \texttt{no\_ttl39} input; amendment G4-S1 leaves 32 editable features.}\label{tab:taxonomy}\vspace{3pt}
+\setlength{\tabcolsep}{3.6pt}
+\begin{tabular}{@{}lllll@{\hspace{6pt}}ll@{}}\toprule
+Feature & Type & Code group & Teammate & \texttt{physical\_v1} & G4 & Rules \\ \midrule
+dur$^{\dagger}$ & num & Direct (H) & Yes & excl.: timing not repairable & edit & R5, R6, R7 \\
+proto & cat & Direct (M) & No & fixed & frozen & R2 \\
+service & cat & Direct (M) & No & fixed & frozen & -- \\
+state & cat & Direct (M) & Review & fixed & frozen & -- \\
+spkts$^{\dagger}$ & int & Direct (H) & Yes, incr.; review & \textbf{edit, increase} & edit & R3, R5, R8, R10, R11 \\
+dpkts$^{\dagger}$ & int & Direct (H) & Limited & excl.: teammate: Limited & edit & R4, R5, R9, Z \\
+sbytes & int & Direct (H) & Yes, incr.; review & \textbf{edit, increase} & edit & R3, R6, R11 \\
+dbytes & int & Direct (H) & Limited & excl.: teammate: Limited & edit & R4, R7, Z \\
+rate & num & Derived (L) & Derived & repaired & edit & R5 \\
+sttl$^{\dagger}$ & int & Direct (M) & Review & excl.: too few (state,sttl,dttl) combinations & edit$^{\ddagger}$ & -- \\
+dttl$^{\dagger}$ & int & Direct (M) & No & excl.: affects ct\_state\_ttl & edit$^{\ddagger}$ & -- \\
+sload & num & Derived (L) & Derived & repaired & edit & R6 \\
+dload & num & Derived (L) & Derived & repaired & edit & R7, Z \\
+sloss & int & Direct (M) & Review & excl.: dependencies unverified & edit & R8 \\
+dloss & int & Direct (M) & No & excl.: teammate: No & edit & R9, Z \\
+sinpkt$^{\dagger}$ & num & Direct (H) & Yes, timing & excl.: no verified formula & edit & -- \\
+dinpkt$^{\dagger}$ & num & Direct (H) & Limited & excl.: no verified formula & edit & Z \\
+sjit$^{\dagger}$ & num & Direct (H) & Yes, timing & excl.: no verified formula & edit & -- \\
+djit$^{\dagger}$ & num & Direct (H) & Limited & excl.: no verified formula & edit & Z \\
+swin & int & Direct (M) & Review & excl.: dependencies unverified & edit & R2 \\
+stcpb & int & Direct (M) & Review & excl.: dependencies unverified & edit & R2 \\
+dtcpb & int & Direct (M) & No & excl.: teammate: No & edit & R2 \\
+dwin & int & Direct (M) & No & excl.: teammate: No & edit & R2 \\
+tcprtt & num & Derived (L) & Derived & repaired & edit & R1, R2 \\
+synack & num & Direct (M) & No & excl.: teammate: No & edit & R1, R2 \\
+ackdat & num & Direct (M) & Review & excl.: dependencies unverified & edit & R1, R2 \\
+smean & int & Derived (L) & Derived & repaired & edit & R3, R6 \\
+dmean & int & Derived (L) & Derived & repaired & edit & R4, R7, Z \\
+trans\_depth$^{\dagger}$ & int & Direct (M) & Review & excl.: service-conditioned & edit & -- \\
+response\_body\_len$^{\dagger}$ & int & Direct (M) & Limited & excl.: service-conditioned & edit & -- \\
+ct\_srv\_src & int & Derived (L) & Other flows & fixed & edit & -- \\
+ct\_state\_ttl & int & Derived (L) & Derived & fixed & edit$^{\ddagger}$ & -- \\
+ct\_dst\_ltm & int & Derived (L) & Other flows & fixed & edit & -- \\
+ct\_src\_dport\_ltm & int & Derived (L) & Other flows & fixed & edit & -- \\
+ct\_dst\_sport\_ltm & int & Derived (L) & Other flows & fixed & edit & -- \\
+ct\_dst\_src\_ltm & int & Derived (L) & Other flows & fixed & edit & -- \\
+is\_ftp\_login & bin & Attack-pres. (L) & Review & fixed & frozen & -- \\
+ct\_ftp\_cmd & int & Attack-pres. (L) & Review & fixed & frozen & -- \\
+ct\_flw\_http\_mthd & int & Attack-pres. (L) & Review & fixed & frozen & -- \\
+ct\_src\_ltm & int & Derived (L) & Other flows & fixed & edit & -- \\
+ct\_srv\_dst & int & Derived (L) & Other flows & fixed & edit & -- \\
+is\_sm\_ips\_ports & bin & Non-contr. (--) & No & fixed & frozen & -- \\
+\bottomrule\end{tabular}
+\end{table*}
+
+

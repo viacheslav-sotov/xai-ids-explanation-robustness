@@ -1,0 +1,15 @@
+START 2026-11-23T10:01:25.067822 <repo>\.venv\Scripts\python.exe experiments\run_guarded.py experiments\unsw_v3_g2.py --search <repo>\results\v3_runs_g2\g2_20261123_160123 --shard 1 --of 5
+official-test guard active (identity lock: True)
+[shard 1/5] 10/108 g2_random_forest_full42_s126194_shuffled_o107 1153s
+[shard 1/5] 20/108 g2_random_forest_full42_s80195_random_c207 2310s
+[shard 1/5] 30/108 g2_random_forest_full42_s113117_shuffled_o107 3462s
+[shard 1/5] 40/108 g2_random_forest_full42_s64096_random_c207 4615s
+[shard 1/5] 50/108 g2_random_forest_full42_s62476_shuffled_o107 5786s
+[shard 1/5] 60/108 g2_random_forest_full42_s108593_random_c207 7028s
+[shard 1/5] 70/108 g2_random_forest_full42_s143573_shuffled_o107 8202s
+[shard 1/5] 80/108 g2_random_forest_full42_s105074_random_c207 9367s
+[shard 1/5] 90/108 g2_random_forest_full42_s110617_shuffled_o107 10522s
+[shard 1/5] 100/108 g2_random_forest_full42_s55149_random_c207 11685s
+{'shard': 1, 'tasks': 108, 'ran': 108, 'seconds': 12611.9}
+
+EXIT=0 END 2026-11-23T13:32:13.919210

@@ -1,0 +1,442 @@
+{
+  "baseline_flow_sets": {
+    "DEF2A": {
+      "25": [
+        79907,
+        168944
+      ],
+      "50": [
+        79907,
+        105074,
+        168944
+      ],
+      "100": [
+        55149,
+        79907,
+        105074,
+        110617,
+        168944
+      ],
+      "125": [
+        55149,
+        79907,
+        105074,
+        110617,
+        168944
+      ],
+      "250": [
+        55149,
+        79907,
+        105074,
+        110617,
+        157122,
+        168944
+      ],
+      "500": [
+        55149,
+        79907,
+        94726,
+        105074,
+        110617,
+        157122,
+        168944
+      ]
+    },
+    "DEF2A_confirmed_any_flag": {
+      "25": [
+        79907,
+        168944
+      ],
+      "50": [
+        79907,
+        105074,
+        168944
+      ],
+      "100": [
+        55149,
+        79907,
+        105074,
+        110617,
+        168944
+      ],
+      "125": [
+        55149,
+        79907,
+        105074,
+        110617,
+        168944
+      ],
+      "250": [
+        55149,
+        79907,
+        105074,
+        110617,
+        157122,
+        168944
+      ],
+      "500": [
+        55149,
+        79907,
+        94726,
+        105074,
+        110617,
+        157122,
+        168944
+      ]
+    },
+    "DEF2_nonadaptive": [
+      55149,
+      79907,
+      105074,
+      110617,
+      157122,
+      168944
+    ],
+    "G2": {
+      "25": [
+        55149,
+        63180,
+        72893,
+        79907,
+        105074,
+        168944
+      ],
+      "50": [
+        51431,
+        55149,
+        63180,
+        72893,
+        79907,
+        94726,
+        105074,
+        110617,
+        157122,
+        168944
+      ],
+      "75": [
+        51431,
+        55149,
+        63180,
+        72893,
+        79907,
+        94726,
+        105074,
+        110617,
+        157122,
+        168944
+      ],
+      "100": [
+        51431,
+        55149,
+        63180,
+        72893,
+        78054,
+        79907,
+        94726,
+        105074,
+        110617,
+        157122,
+        168944
+      ],
+      "150": [
+        51431,
+        55149,
+        63180,
+        72893,
+        78054,
+        79907,
+        94726,
+        105074,
+        110617,
+        157122,
+        168944
+      ],
+      "300": [
+        51431,
+        55149,
+        63180,
+        72893,
+        78054,
+        79907,
+        94726,
+        105074,
+        110617,
+        157122,
+        168944
+      ]
+    },
+    "G4": {
+      "25": [
+        51431,
+        55149,
+        63180,
+        72893,
+        78054,
+        79907,
+        94726,
+        105074,
+        110617,
+        157122,
+        168944
+      ],
+      "50": [
+        55149,
+        63180,
+        72893,
+        78054,
+        79907,
+        94726,
+        105074,
+        110617,
+        157122,
+        168944
+      ],
+      "100": [
+        51431,
+        55149,
+        63180,
+        72371,
+        72893,
+        78054,
+        79907,
+        94726,
+        105074,
+        110617,
+        157122,
+        168944
+      ]
+    }
+  },
+  "baselines": {
+    "DEF2A": {
+      "25": 2,
+      "50": 3,
+      "100": 5,
+      "125": 5,
+      "250": 6,
+      "500": 7
+    },
+    "DEF2_nonadaptive": 6,
+    "G2": {
+      "25": 6,
+      "50": 10,
+      "75": 10,
+      "100": 11,
+      "150": 11,
+      "300": 11
+    },
+    "G4_at_100": 12
+  },
+  "candidates": {
+    "confirmed": 0,
+    "d8": 0,
+    "deployed_flagged_all": 8,
+    "deployed_flagged_confirmed": 0,
+    "transfer_success": 0,
+    "unique": 2033
+  },
+  "comparisons": {
+    "vs_DEF2A_at_500_equal_candidates_and_LIME": {
+      "baseline_flows": 7,
+      "baseline_only": 7,
+      "both": 0,
+      "def2u_flows": 0,
+      "def2u_only": 0,
+      "mcnemar_exact_p": 0.015625
+    },
+    "vs_DEF2A_equal_LIME_100": {
+      "baseline_flows": 5,
+      "baseline_only": 5,
+      "def2u_flows": 0,
+      "def2u_only": 0,
+      "mcnemar_exact_p": 0.0625
+    },
+    "vs_DEF2A_equal_LIME_125": {
+      "baseline_flows": 5,
+      "baseline_only": 5,
+      "def2u_flows": 0,
+      "def2u_only": 0,
+      "mcnemar_exact_p": 0.0625
+    },
+    "vs_DEF2A_equal_LIME_25": {
+      "baseline_flows": 2,
+      "baseline_only": 2,
+      "def2u_flows": 0,
+      "def2u_only": 0,
+      "mcnemar_exact_p": 0.5
+    },
+    "vs_DEF2A_equal_LIME_250": {
+      "baseline_flows": 6,
+      "baseline_only": 6,
+      "def2u_flows": 0,
+      "def2u_only": 0,
+      "mcnemar_exact_p": 0.03125
+    },
+    "vs_DEF2A_equal_LIME_50": {
+      "baseline_flows": 3,
+      "baseline_only": 3,
+      "def2u_flows": 0,
+      "def2u_only": 0,
+      "mcnemar_exact_p": 0.25
+    },
+    "vs_DEF2A_equal_LIME_500": {
+      "baseline_flows": 7,
+      "baseline_only": 7,
+      "def2u_flows": 0,
+      "def2u_only": 0,
+      "mcnemar_exact_p": 0.015625
+    },
+    "vs_DEF2_nonadaptive": {
+      "baseline_flows": 6,
+      "baseline_only": 6,
+      "both": 0,
+      "def2u_flows": 0,
+      "def2u_only": 0,
+      "mcnemar_exact_p": 0.03125
+    },
+    "vs_G2_at_300": {
+      "baseline_flows": 11,
+      "baseline_only": 11,
+      "both": 0,
+      "def2u_flows": 0,
+      "def2u_only": 0,
+      "mcnemar_exact_p": 0.0009765625
+    },
+    "vs_G4_at_100_equal_candidates": {
+      "baseline_flows": 12,
+      "baseline_only": 12,
+      "both": 0,
+      "def2u_flows": 0,
+      "def2u_only": 0,
+      "mcnemar_exact_p": 0.00048828125
+    },
+    "vs_G4_equal_LIME_100": {
+      "baseline_flows": 12,
+      "baseline_only": 12,
+      "def2u_flows": 0,
+      "def2u_only": 0,
+      "mcnemar_exact_p": 0.00048828125
+    }
+  },
+  "compute": {
+    "attacker_calibration_lime_calls": 2392,
+    "def2a_reference_per_task": "5 LIME (1 objective + 4 deployed-seed screen) + 1 TreeSHAP of the target per candidate; no calibration cost",
+    "evaluation": {
+      "deployed_lime_calls": 8132,
+      "deployed_screenings": 2033,
+      "deployed_treeshap_calls": 2033,
+      "heldout_cache_entries": 10300
+    },
+    "search": {
+      "lime_calls": 267840,
+      "lime_objective": 54000,
+      "lime_substitute_screen": 213840,
+      "model_queries_detection_check": 54548,
+      "substitute_screenings": 53460,
+      "treeshap_calls": 0
+    }
+  },
+  "descriptive_any_checkpoint_transfer_flows": 0,
+  "flows": 27,
+  "label": "UNCONSTRAINED DIAGNOSTIC (G4 policy unconstrained_g4_v1). No candidate is a physically realizable network attack.",
+  "per_checkpoint": {
+    "25": {
+      "confirmed_flows": 0,
+      "flows": [],
+      "transfer_success_flows": 0,
+      "transfer_success_wilson95": [
+        0.0,
+        0.1246
+      ]
+    },
+    "50": {
+      "confirmed_flows": 0,
+      "flows": [],
+      "transfer_success_flows": 0,
+      "transfer_success_wilson95": [
+        0.0,
+        0.1246
+      ]
+    },
+    "100": {
+      "confirmed_flows": 0,
+      "flows": [],
+      "transfer_success_flows": 0,
+      "transfer_success_wilson95": [
+        0.0,
+        0.1246
+      ]
+    },
+    "125": {
+      "confirmed_flows": 0,
+      "flows": [],
+      "transfer_success_flows": 0,
+      "transfer_success_wilson95": [
+        0.0,
+        0.1246
+      ]
+    },
+    "250": {
+      "confirmed_flows": 0,
+      "flows": [],
+      "transfer_success_flows": 0,
+      "transfer_success_wilson95": [
+        0.0,
+        0.1246
+      ]
+    },
+    "500": {
+      "confirmed_flows": 0,
+      "flows": [],
+      "transfer_success_flows": 0,
+      "transfer_success_wilson95": [
+        0.0,
+        0.1246
+      ]
+    }
+  },
+  "physical_status": {
+    "all": {
+      "consistent_with_checked_rules": 45,
+      "unverified_dependencies": 133,
+      "violates_checked_rule": 1855
+    },
+    "confirmed": {}
+  },
+  "primary": {
+    "clopper_pearson95": [
+      0.0,
+      0.1277
+    ],
+    "confirmed_flows_any_flag": 0,
+    "flows": [],
+    "of": 27,
+    "transfer_success_flows": 0,
+    "wilson95": [
+      0.0,
+      0.1246
+    ]
+  },
+  "sttl": {
+    "confirmed": 0,
+    "confirmed_with_254_to_255": 0,
+    "success_with_254_to_255": 0,
+    "successes": 0
+  },
+  "substitute_vs_deployed": {
+    "deployed_T_quartiles": [
+      0.63,
+      0.67,
+      0.885
+    ],
+    "deployed_flag_rate_all": 0.0039,
+    "deployed_flag_rate_confirmed": null,
+    "note": "every evaluated candidate was unflagged by the substitute at search time (checkpoint rule)",
+    "substitute_T_quartiles": [
+      0.46,
+      0.825,
+      0.945
+    ],
+    "substitute_tau": 1.0
+  }
+}
