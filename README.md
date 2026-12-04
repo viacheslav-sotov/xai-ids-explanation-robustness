@@ -35,7 +35,7 @@ Every number in this README is taken from the research paper and the result repo
 14. [Reproducing the results](#14-reproducing-the-results)
 15. [Manifests, audits and files kept outside GitHub](#15-manifests-audits-and-files-kept-outside-github)
 16. [Building the paper](#16-building-the-paper)
-17. [Authors and contributions](#17-authors-and-contributions)
+17. [Authors](#17-authors)
 18. [About this release](#18-about-this-release)
 
 ---
@@ -418,28 +418,21 @@ python paper/source/verify_claims.py         # checks the paper's numbers agains
 
 The claim checker reads only committed files, so it runs in a fresh clone without the data or models.
 
-## 17. Authors and contributions
+## 17. Authors
 
-**Feven Ghiday and Viacheslav Sotov** are the authors of the paper. Both are corresponding authors.
+**Feven Ghiday** and **Viacheslav Sotov**
+Department of Computer Science
+Minnesota State University, Mankato
 
-**Contributions recorded in the development history** (commit authorship; manuscript writing is not broken down here):
-- **Feven Ghiday:**
-  - CIC-IDS2018 leakage and artifact analysis ([`src/cic/README.md`](src/cic/README.md));
-  - UNSW-NB15 network-feature constraint table (`results/unsw_nb15/network_feature_constraints.csv`);
-  - LIME explanations and a SHAP–LIME comparison script for the early Random Forest and XGBoost models;
-  - random-perturbation explanation-sensitivity pilot (Part B);
-  - Step 6 analysis and visualizations.
-- **Viacheslav Sotov:**
-  - CIC-IDS2018 baseline pipeline;
-  - early UNSW-NB15 model benchmarking, SHAP explanations, the SHAP–LIME comparison and the first feature-constraint code and threat model;
-  - v3 data and model pipeline (duplicate-disjoint split, nested cross-validation, pinned models);
-  - explanation and constraint library;
-  - implementation, runs and independent audits of E0, G1, G4, G2, RQ5, DISC-1, DEF-1, DEF-2, DEF-2-A, DEF-2-U and P1–P3;
-  - paper build and claim checks.
+Both authors contributed to this research project, which investigates the robustness of SHAP and LIME explanations in machine learning-based intrusion detection systems.
+
+The research includes machine learning model development, explainability analysis, adversarial robustness experiments, statistical evaluation, and the study of network-feature constraints.
+
+Both authors are listed as corresponding authors in the research paper.
 
 ## 18. About this release
 
-**Source:** this repository is a release snapshot of the authors' development repository at commit `a38f48a` (December 3, 2026), published with a new Git history of one commit. Nothing in the snapshot was changed except the following.
+**Source:** this repository is a release snapshot of the authors' development repository at commit `a38f48a` (December 3, 2026), published with a new Git history that starts from that snapshot. Nothing in the snapshot was changed except the following.
 
 **Left out:**
 - **Temporary smoke-test runs and one model file (813 files, 15.6 MB):** listed with size, SHA-256 and reason in `results/public_release_excluded_manifest.json`.
