@@ -1,0 +1,422 @@
+\documentclass[10pt,twocolumn,letterpaper]{article}
+\usepackage{fontspec}
+\setmainfont{Latin Modern Roman}[Ligatures=TeXOff,SmallCapsFont={Latin Modern Roman Caps}]
+\AtBeginDocument{\hyphenpenalty=600}
+
+\usepackage[paperwidth=612pt,paperheight=792pt,left=48.3pt,textwidth=514.8pt,top=48.6pt,textheight=670pt,columnsep=12pt]{geometry}
+\usepackage{graphicx}
+\graphicspath{{figures/}}
+\usepackage{microtype}
+\setlength{\emergencystretch}{3em}
+\usepackage{titlesec}
+\usepackage[labelsep=period,font=normalsize,justification=justified,singlelinecheck=false,skip=8pt]{caption}
+\captionsetup[figure]{name=Fig.}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{6pt plus 2pt minus 1pt}
+\pagestyle{empty}
+\renewcommand{\thesection}{\Roman{section}}
+\renewcommand{\thesubsection}{\Alph{subsection}}
+\titleformat{\section}{\normalfont\normalsize\scshape\centering}{\thesection.}{0.4em}{\MakeUppercase}
+\titleformat{\subsection}{\normalfont\normalsize\itshape}{\thesubsection.}{0.4em}{}
+\titlespacing*{\section}{0pt}{12pt plus 2pt minus 1pt}{2pt}
+\titlespacing*{\subsection}{0pt}{11pt plus 2pt minus 1pt}{3pt}
+\setlength{\textfloatsep}{12pt plus 2pt minus 2pt}
+\setlength{\intextsep}{10pt plus 2pt minus 2pt}
+\hyphenation{XGBoost TreeSHAP}
+
+
+\begin{document}
+
+\twocolumn[{\centering{\fontsize{23.9}{27.5}\selectfont Evaluating Explanation-Spoofing Robustness in Machine-Learning Intrusion Detection: A Constraint-Aware Study of SHAP and LIME on UNSW-NB15\par}\vspace{17pt}{\fontsize{10.95}{13}\selectfont Feven Ghiday and Viacheslav Sotov\par}\vspace{20pt}}]
+
+\begin{center}\vspace{-4pt}\textsc{Abstract}\end{center}\vspace{-8pt}
+
+Machine learning-based intrusion detection systems (IDSs) increasingly show a feature explanation from LIME or SHAP next to each alert. These explanations help analysts only if an attacker cannot easily change them. This study asks whether a malicious network flow can be modified so that the IDS still classifies it as an attack while its explanation changes more than the explainer's own random variation. Using UNSW-NB15 with a duplicate-disjoint split, we trained Random Forest, XGBoost and MLP detectors, with and without TTL features, and explained them with LIME and TreeSHAP. A change counted as a success only if it exceeded the flow's own seed-to-seed noise on held-out seeds and was confirmed on fresh seeds. Under realistic constraints (increase-only edits to source bytes and packets, with dependent features recomputed), we evaluated every candidate edit for 263 attack flows across eight model variants, more than 1.1 million explanations in total, and found no confirmed explanation change. Without constraints, the Random Forest's LIME explanation changed on 12 of 27 flows, every time by raising the source TTL from 254 to 255. Merging that single LIME bin boundary removed every success. XGBoost, MLP and TreeSHAP explanations were never successfully manipulated. Averaging five LIME runs did not reduce success. A screen that flags unstable explanations cut manipulated flows to 6 of 27, with 0.5– 2.0\% false alarms on clean alerts, but an attacker who knew about the screen still succeeded on 7. On the official test set, F1 fell from 0.948–0.970 to 0.841–0.894. All results are feature-space results; none shows an attack that would work on real network traffic.
+
+Keywords: Explainable AI; intrusion detection; explanation spoofing; adversarial robustness; LIME; SHAP
+
+\section{BACKGROUND}
+
+\subsection{Machine learning-based intrusion detection}
+
+An IDS monitors network traffic and labels activity as normal or malicious. In flow-based detection, each connection is summarized as a flow record. In UNSW-NB15 a record has 42 features, such as byte and packet counts, durations, time-to-live (TTL) values and connection statistics. A classifier then labels each record. This study uses binary classification (Normal or Attack) with Random Forest, XGBoost and a multilayer perceptron (MLP), plus logistic regression as a reference model.
+
+\subsection{SHAP and TreeSHAP}
+
+SHAP (SHapley Additive exPlanations) attributes a model's prediction to its input features using Shapley values from cooperative game theory [1]. Each feature receives a contribution score, and the scores sum to the difference between the prediction and a baseline expectation. TreeSHAP computes these values exactly and efficiently for tree ensembles such as Random Forest and XGBoost [2]. TreeSHAP is deterministic: for a fixed model, input and background dataset, it always gives the same explanation. It cannot be applied directly to an MLP.
+
+\subsection{LIME and its randomness}
+
+LIME (Local Interpretable Model-agnostic Explanations) explains one prediction at a time [3]. It creates many perturbed copies of the input, asks the model to predict each one, and fits a simple weighted linear model around the instance. The coefficients of that linear model form the explanation. For tabular data, LIME usually discretizes each numeric feature into bins, such as quartiles, so a feature's contribution depends on which bin the instance falls in [4].
+
+LIME's sampling is random, so explaining the same input twice with different random seeds can give different feature rankings [5]. This affects any attack evaluation. A change between the explanation of an original flow and that of a modified flow may come only from LIME's own randomness. In this study, each flow therefore has its own noise band, which is the range of explanation differences produced by changing only the seed. A modification counts as a success only if it moves the explanation beyond that band.
+
+\subsection{Measuring explanation change}
+
+Explanations are compared as feature rankings using two metrics [6]:
+
+- Top-k Jaccard similarity measures the overlap between the sets of the k most important features (here k = 10).
+
+- Spearman's rank correlation ((\hspace{2.8pt})) measures how similarly all features are ordered.
+
+Low values on both metrics mean the analyst would see different important features, in a different order.
+
+\subsection{Explanation spoofing}
+
+Explanation attacks can target the model (for example, a classifier built to hide biased behavior from LIME and SHAP [7]) or the input (small perturbations that change the explanation but not the prediction [6]). Noppel and Wressnegger [8] classify these attacks by where the manipulation happens and what it aims to achieve. Our attack is an input-manipulation, prediction-preserving attack. The model and the explainer stay fixed, and the attacker changes only the flow, through black-box queries, so that the alert still fires while the explanation changes.
+
+\subsection{Feature-space versus problem-space attacks}
+
+An attack on a feature vector is not necessarily an attack that can be carried out on real traffic. Pierazzi et al. [9] distinguish feature-space attacks, which edit numbers in the record, from problem-space attacks, which require real, valid inputs. Network features are linked by protocol and measurement rules. Changing the bytes sent, for example, also changes the mean packet size. Constraint-aware methods therefore update dependent features together [10], [11]. This study follows that principle. Under the constrained policy, the attacker may only increase source bytes and packets, and all derived features are recomputed. An unconstrained policy is used only as a diagnostic upper bound. All results remain feature-space results, and we do not claim that any successful edit can be realized on a real network.
+
+\subsection{Dataset quality}
+
+Benchmark IDS datasets can contain duplicates, artefacts and labelling errors that models learn to exploit [12], [13]. This project first used a subset of CSE-CIC-IDS2018. That subset was almost perfectly separable (logistic regression reached F1 0.9995), which made it unsuitable for studying subtle explanation changes, so the study moved to UNSW-NB15. On UNSW-NB15, 46.6\% of rows in an earlier random validation split had an identical copy in the training data. We therefore use a duplicate-disjoint split, in which no feature vector appears in both training and validation.
+
+\section{LITERATURE REVIEW}
+
+\subsection{Machine Learning and Explainability in Intrusion Detection}
+
+Machine learning has become an important approach to detecting malicious network activity. Boateng et al. [14] review the application of artificial intelligence in cybersecurity and highlight challenges related to reliability, interpretability, and evaluation. Their findings show that achieving high detection accuracy alone is not sufficient to establish that a security system is dependable.
+
+Several researchers have introduced explainable artificial intelligence (XAI) to make intrusion detection models easier to understand. Hu et al. [15] develop an XGBoost-based intrusion detection framework that uses SHAP to explain feature contributions. Similarly, Hosain and Çakmak [16] incorporate both SHAP and LIME into an explainable intrusion detection approach for Internet of Medical Things environments. Saykat et al. [17] extend this direction by combining SHAP, LIME, and sensitivity analysis in software-defined network intrusion detection.
+
+Although these studies use different models and environments, they share a common objective: improving the interpretability of machine-learning predictions. We find their contributions valuable because they demonstrate how explanations can help analysts understand which features influence detection decisions. However, producing an explanation does not necessarily establish that it will remain reliable when network traffic is deliberately modified.
+
+Other studies extend explainability to different architectures. Nasir et al. [18] incorporate SHAP into an edge-oriented intrusion detection framework, while Hu et al. [19] use interpretable analysis in their hybrid HARMONI framework. Together, these studies demonstrate the flexibility of XAI methods while also showing that explanation results depend on the models and feature representations being evaluated.
+
+In our research, we build on these contributions by examining explanation reliability rather than focusing only on the ability to generate interpretable predictions.
+
+\subsection{Feature Importance and Explanation Reliability}
+
+Feature selection plays an important role in both intrusion detection performance and explainability. Alzughaibi et al. [20] combine optimization-based feature selection with SHAP to interpret model behavior. Hu et al. [15] also investigate feature contributions within their XGBoost-based framework.
+
+These studies suggest that explanations depend on the features available to the trained model. A feature may receive a high importance score because it is useful for prediction, but this does not necessarily establish that it is a causal indicator of malicious activity.
+
+This distinction is relevant to our investigation of the UNSW-NB15 TTL-related features, including sttl, dttl, and ct\_state\_ttl. We compare models using the original feature representation with models that exclude these attributes to examine how feature availability relates to classification and explanation behavior. Because removing features also changes the model's input representation, we interpret these comparisons carefully rather than attributing every observed difference to a single feature.
+
+Guizani et al. [21] provide another perspective by integrating Random Forest, SHAP, LIME, counterfactual explanations, and graph-based reasoning into a forensic-oriented intrusion detection framework. Their study connects explainability with security investigation, demonstrating why feature interpretations can matter beyond model development.
+
+We see a connection between their work and the feature-selection studies: explanations can support investigation, but their meaning depends on the underlying model, data representation, and evaluation procedure. This motivates our examination of how explanations behave when inputs are intentionally changed.
+
+\subsection{Adversarial Robustness and Explanation Spoofing}
+
+Adversarial machine learning examines how deliberately modified inputs affect model behavior. Sinha et al. [22] evaluate a hybrid LSTM-CNN intrusion detection architecture and examine its performance under adversarial conditions. Their work shows the importance of testing detection systems beyond normal operating inputs.
+
+Fenza et al. [23] investigate adversarial modifications in information-disorder classification and use LIME-guided changes to influence predictions. Chaddad et al. [24] examine adversarial examples and model interpretation in medical-image classification.
+
+Although these studies differ in application, they establish a useful connection between adversarial behavior and explainability. However, their objectives are not identical to ours. Their adversarial evaluations primarily examine changes in classification behavior or interpretation under attacks, whereas we investigate whether an explanation can be deliberately changed while the original malicious prediction is preserved.
+
+This distinction is important. An attacker may not need to evade an intrusion detection system to influence how an analyst understands an alert. If the model continues identifying malicious traffic but provides a substantially different explanation, the interpretation of the alert may be affected even though detection remains successful.
+
+Our study therefore evaluates two separate conditions: whether the malicious classification remains unchanged and whether the explanation changes beyond the predefined success threshold.
+
+\subsection{Network Constraints and Comparing SHAP and LIME}
+
+An important limitation of adversarial experiments is that a modified feature vector may not represent physically plausible network traffic. Network-flow attributes such as packet counts, byte counts, and traffic rates are related, meaning that changing one value may require corresponding changes to others.
+
+The adversarial methods examined by Fenza et al. [23] and Chaddad et al. [24] provide useful methodological perspectives, but their application domains have different input constraints. Similarly, explainable intrusion detection frameworks such as Guizani et al. [21] do not automatically establish that arbitrary modifications to extracted flow features can be reproduced at the packet level.
+
+To address this concern, our research evaluates constrained modifications to selected UNSW-NB15 features and checks the corresponding derived-feature relationships. We also investigate unconstrained modifications to identify explanation sensitivities, while distinguishing those numerical results from physically realizable attacks.
+
+Another consideration is the behavior of the explanation methods themselves. Hosain and Çakmak [16], Saykat et al. [17], and Guizani et al. [21] use SHAP and LIME to interpret intrusion detection models, but using both methods does not guarantee that they produce identical or equally stable feature rankings.
+
+LIME's random sampling can introduce differences between explanations generated with different seeds. We account for this variation when evaluating explanation changes and compare SHAP and LIME using feature-ranking measures. Because our attack-success definitions differ between explainers, we do not interpret their success counts as direct evidence that one method is inherently more secure than the other.
+
+\subsection{Research Gap and Connection to Our Study}
+
+The studies we reviewed demonstrate progress in machine-learning intrusion detection, feature selection, explainability, and adversarial robustness. Research by Hu et al. [15], Hosain and Çakmak [16], and Saykat et al. [17] shows how SHAP and LIME can support model interpretation. Guizani et al. [21] extends this perspective toward forensic investigation, while Sinha et al. [22], Fenza et al. [23], and Chaddad et al. [24] demonstrate the importance of evaluating machine-learning behavior under adversarial modifications.
+
+When we consider these contributions together, we identify a narrower question that remains insufficiently addressed by the articles reviewed: \textbf{How reliably do SHAP and LIME explanations resist deliberate, prediction-preserving modifications when network-flow constraints are enforced?}
+
+Our research investigates this question using UNSW-NB15 and multiple machine-learning classifiers. We examine constrained and unconstrained explanation changes, compare feature-ranking behavior, investigate TTL-related attributes, and evaluate the tested explanation-consistency defenses.
+
+Our goal is to contribute evidence about an important distinction: \textbf{an intrusion detection system can preserve its classification decision without necessarily preserving the explanation associated with that decision.}
+
+\section{RESEARCH METHODOLOGY}
+
+\subsection{Research Design and Data Preparation}
+
+We used a quantitative experimental approach to investigate whether attackers could manipulate SHAP and LIME explanations without changing an intrusion detection system's prediction. Our experiments were conducted using UNSW-NB15, which contains 42 network-flow features, binary Normal and Attack labels, and nine attack categories.
+
+To reduce data leakage, we used a duplicate-disjoint split containing 139,520 training and 34,881 validation records. This was necessary because our initial random split showed that 46.6\% of validation records had identical feature vectors in the training data. The revised split prevented exact feature-vector overlap between the two partitions. We also reserved the official UNSW-NB15 test set for final evaluation.
+
+\subsection{Model Training and Explanation Methods}
+
+We trained Random Forest, XGBoost, and multilayer perceptron (MLP) classifiers, using Logistic Regression as a reference model. Each algorithm was evaluated with two feature configurations: \textbf{full42}, containing all 42 features, and \textbf{no\_ttl39}, excluding sttl, dttl, and ct\_state\_ttl. This produced eight model configurations.
+
+We used nested cross-validation with five outer folds and three inner folds, optimizing F1-score. After training, we saved the final models and recorded SHA-256 hashes to preserve their identities throughout the experiments.
+
+For interpretability, we applied LIME to all models using 5,000 samples and quartile-based discretization. We separated random seeds for attack search (11), held-out testing (22, 33, 44, and 55), and independent confirmation (401– 404). We also used TreeSHAP for Random Forest and XGBoost.
+
+\subsection{Threat Model and Attack Strategies}
+
+We assumed an attacker could modify network-flow inputs and query the model and LIME but could not change the trained models, training data, or explanation algorithms. The attacker's objective was to change the explanation's feature ranking while preserving the \textbf{Attack} classification. We considered query budgets of 25, 50, and 100 and evaluated attackers with different levels of knowledge, including single-seed, multi-seed, defense-aware, and defense-replicating attackers.
+
+We tested two types of modifications. Under the \textbf{constrained setting}, attackers could increase sbytes and spkts by up to 10\% or 25\%, with related features recomputed to maintain the checked flow relationships. Under the \textbf{unconstrained setting}, attackers could modify up to ten features by ±50\% without enforcing these rules. We used the unconstrained experiments to investigate explanation sensitivity, not to claim that the modified records represented physically realizable traffic.
+
+\subsection{Experimental Evaluation and Success Criteria}
+
+We measured explanation changes using top-ten Jaccard similarity and Spearman rank correlation. Because LIME explanations can vary across random seeds, we first measured the normal variation for each flow. We considered an attack successful only when the explanation change exceeded this variation during held-out testing and was confirmed using new random seeds. We evaluated TreeSHAP using a separate success criterion.
+
+We tested constrained modifications on 263 attack flows and compared greedy and random searches on a smaller sample of 27 flows. We also investigated unconstrained attacks, multi-seed search strategies, and the influence of LIME's feature discretization.
+
+To assess possible defenses, we tested averaging multiple LIME explanations and screening unstable explanations. We also compared SHAP and LIME on matched inputs and evaluated model performance using the official test set, a time-based split, and packet-level consistency checks.
+
+\subsection{Statistical Analysis and Reproducibility}
+
+We reported attack outcomes at the flow level and calculated Wilson 95\% confidence intervals to account for uncertainty. We used McNemar and Wilcoxon tests for applicable paired comparisons.
+
+To support reproducibility, we fixed our experimental protocols before running them, maintained independent audit records, and used SHA-256 hashes to identify model and experiment files. Our regression test suite recorded 505 passing tests.
+
+These procedures helped us distinguish explanation changes caused by deliberate modifications from normal explainer variation, while also examining whether the modified network-flow records satisfied our tested consistency rules.
+
+\section{EXPERIMENTAL RESULTS AND EVALUATION}
+
+We evaluated the intrusion detection models and their explanations in several stages. We first examined classification performance, then tested whether permitted network-flow edits could change LIME or TreeSHAP explanations without changing the Attack prediction. We also investigated less restricted edits, the role of LIME discretization, and two approaches to screening explanation changes. Unless stated otherwise, the results below describe the specific models, flows, and evaluation criteria used in our experiments.
+
+\subsection{Model Performance and Generalization}
+
+All eight model configurations performed strongly during development, with nested cross-validation F1-scores between 0.948 and 0.970. The official UNSW-NB15 test partition presented a different picture: F1 decreased to between 0.841 and 0.894 for every configuration. As Fig. 1 shows, Random Forest with all 42 features decreased from 0.969 to 0.894, while XGBoost with the same features decreased from 0.970 to 0.891.
+
+Attack recall on the official test partition remained high at 95.8\%–98.8\%. The deterioration in F1 was associated with increased false positives: the false-positive rate rose from 7.9\%–18.1\% during development to 26.5\%–39.1\% on the official test set. ROC-AUC for the three principal model families remained between 0.970 and 0.981. Excluding the three TTL features changed official-test F1 by less than 0.01. A separate chronological split within one capture period did not show a comparable F1 decline (absolute change at most 0.0006), although that narrower test cannot substitute for the official test partition. These results show why we report predictive generalization separately from explanation robustness.
+
+\begin{figure}[!htbp]
+\includegraphics[width=234pt]{fig1.png}
+\caption{Development nested-CV F1 versus official-test F1 for eight configurations; the plotted F1 axis begins at 0.80.}
+\end{figure}
+
+\subsection{Constrained Explanation-Spoofing Attacks}
+
+We next tested increases to source bytes and source packets, recomputing the selected dependent flow features and applying budgets of 10\% and 25\%. The exhaustive search covered a pool of 263 selected malicious flows, with the eligible flow count varying slightly across the eight model configurations. The recorded experiments evaluated 271,146 explanations for the 10\% budget; the 25\% budget included 26,597 candidate edits and 1,169,195 explanations.
+
+We did not confirm a single constrained LIME or TreeSHAP explanation-spoofing success under the relevant criteria. As Fig. 2 shows, the 25\% evaluation yielded zero successful flows in every model configuration, including 0/263 for each of the full-feature Random Forest, XGBoost, and MLP models. The Wilson 95\% upper confidence bounds were approximately 1.44\%–1.47\%, depending on the eligible number of flows. Greedy and random search on a 27-flow subsample also yielded no successes across 72 evaluated settings; four additional 27-flow subsamples produced the same negative outcome.
+
+These results support a limited conclusion: within our tested modification lattice, budgets, models, and success rules, no successful constrained spoofing was found. They do not establish that arbitrary network-feasible explanation manipulation is impossible.
+
+\begin{figure}[!htbp]
+\includegraphics[width=234pt]{fig2.png}
+\caption{Observed constrained-attack successes and Wilson 95\% upper bounds by model variant; annotation includes eligible flows and candidate edits.}
+\end{figure}
+
+\subsection{Matched Comparison of LIME and TreeSHAP}
+
+Using the same constrained candidates for the four tree-based variants, we compared changes in the set of ten highest-ranked explanation features. LIME had a median top-ten Jaccard similarity of 1.000 in all four variants when the same seed was used for each comparison. TreeSHAP medians ranged from 0.858 to 0.952, with the largest difference appearing for full-feature XGBoost (Fig. 3).
+
+This indicates that TreeSHAP top-ten sets responded more often to these permitted edits, even though no case met its separate attack-success criterion. Because LIME and TreeSHAP use different success definitions—and their outputs have different properties—we do not interpret these Jaccard comparisons as a security ranking of the two explainers.
+
+\begin{figure}[!htbp]
+\includegraphics[width=234pt]{fig3.png}
+\caption{Median top-ten feature-set Jaccard similarity on matched constrained edits; 1.0 indicates an unchanged top-ten set.}
+\end{figure}
+
+\subsection{Unconstrained Diagnostic Attacks}
+
+We then removed the flow-consistency restrictions and allowed changes of up to ±50\% in as many as ten features. Under this diagnostic search, LIME explanations for the full-feature Random Forest showed confirmed displacement on 12 of 27 flows. XGBoost, MLP, and the corresponding no-TTL model configurations showed no confirmed successes (Fig. 4). A multi-seed attacker reached 11 flows, all of which belonged to the original set of 12.
+
+Every one of the 304 Random Forest candidates meeting the held-out LIME condition changed source TTL (sttl) from 254 to 255. Of 132 independently confirmed successful candidate edits, 128 violated a checked network-flow rule and four had unresolved dependencies. None was established as a physically realizable attack. The results therefore identify a sensitivity in the numerical explanation procedure, not a demonstrated ability to spoof explanations using valid network traffic.
+
+\begin{figure}[!htbp]
+\includegraphics[width=234pt]{fig4.png}
+\caption{Confirmed unconstrained LIME explanation changes for the principal model families on 27 flows, with Wilson 95\% intervals.}
+\end{figure}
+
+\subsection{TTL Discretization and a Worked Example}
+
+The repeated 254-to-255 TTL modification prompted us to examine LIME discretization. In the original configuration, the relevant sttl bins were at or below 62, between 62 and 254, and above 254; only 11 of 139,520 development-training rows occupied the highest bin. Crossing that boundary could therefore change how LIME represents the feature in its local surrogate model.
+
+We kept the Random Forest model, the candidate inputs, and random seeds fixed while modifying the discretization scheme. When we merged the 254/255 boundary, the count of affected flows fell from 12/27 to 0/27 (exact McNemar p = 0.00049). Decile bins also yielded zero. Continuous handling and an alternative equal-frequency TTL binning yielded 3/27 and 5/27, respectively, on different flows from the original set (Fig. 5). These comparisons strongly implicate the LIME bin boundary in the original effect, but they also show that different discretization choices can have other sensitivities.
+
+\begin{figure}[!htbp]
+\includegraphics[width=234pt]{fig5.png}
+\caption{Confirmed Random Forest–LIME changes across discretization settings; model, candidate inputs, and seeds were held fixed.}
+\end{figure}
+
+A worked example helps illustrate the effect. In Worms flow 55149, the unconstrained candidate changed sttl from 254 to 255 and synack from 0.0245 seconds to zero. Random Forest continued to predict Attack, with estimated probability changing from 0.999 to 0.984. The held-out mean top-ten Jaccard similarity was 0.750 against a flow-specific seed-noise minimum of 0.818; mean Spearman correlation was 0.804 against a corresponding minimum of 0.869. Independent seeds confirmed the shift. The top three features remained unchanged, and TreeSHAP top-ten Jaccard stayed at 1.0 (Fig. 6). The candidate violated a checked flow rule and should not be presented as a realizable network attack.
+
+\begin{figure}[!htbp]
+\includegraphics[width=234pt]{fig6.png}
+\caption{Held-out and confirmation-seed comparisons for Worms flow 55149; dashed lines mark the measured seed-noise minima.}
+\end{figure}
+
+\subsection{Defense Evaluation}
+
+We evaluated two approaches against the unconstrained Random Forest–LIME setting. Averaging five LIME runs did not reduce confirmed unflagged changes: the observed count was 14 of 27 flows, compared with 12 of 27 without the defense, with approximately five times the explanation-generation cost. In contrast, an instability screen reduced the observed count to 6 of 27 flows and flagged 100 of 132 confirmed successful candidate edits (Fig. 7).
+
+An attacker informed of the screen settings reached seven flows, although all of those successful candidates were flagged when different screening seeds were applied. An attacker attempting to reproduce the screen locally reached zero flows, because its own version rejected the relevant TTL modifications; this outcome should not be confused with the deployed screen successfully flagging every candidate. These attacker scenarios are descriptive comparisons from a limited 27-flow sample, rather than definitive estimates of defense performance.
+
+\begin{figure}[!htbp]
+\includegraphics[width=234pt]{fig7.png}
+\caption{Confirmed, unflagged explanation changes on 27 flows across attack and defense configurations; error bars show Wilson 95\% intervals.}
+\end{figure}
+
+We also measured unnecessary instability flags on unmodified alerts. Among groups of 200 clean normal alerts and 200 clean attack alerts for each model, the false-flag rates ranged from 0.5\% to 2.0\%, below the prespecified 5\% design bound (Fig. 8). Runtime was 0.28–1.39 seconds per alert in the recorded tests. These findings make the screen a promising approach for further study, while leaving open its performance under larger attack populations and operational conditions.
+
+\begin{figure}[!htbp]
+\includegraphics[width=234pt]{fig8.png}
+\caption{Instability-screen flags on unmodified normal and attack alerts, evaluated in groups of 200 per model; dashed line shows the 5\% design bound.}
+\end{figure}
+
+\subsection{Overall Evaluation}
+
+Our strongest result is the contrast between constrained and unconstrained edits. No tested constraint-checked candidate satisfied the relevant explanation-spoofing success conditions, while unconstrained Random Forest– LIME modifications produced confirmed changes focused on a narrow TTL discretization boundary. Changing that boundary removed the original 12 affected flows. The instability screen reduced unflagged changes in the tested setting, whereas averaging five LIME runs did not. At the same time, official-test classification performance was materially weaker than grouped development performance. Taken together, the experiments show why the reliability of the classifier, the stability of an explanation, and the feasibility of a modified network flow must be reported as distinct properties.
+
+\section{DISCUSSION}
+
+\subsection{Interpretation of Our Findings}
+
+One of the most important findings of our study is that network-flow constraints significantly influenced the outcome of explanation-spoofing attacks. When we limited attackers to increasing source bytes and packets while maintaining the checked relationships between dependent features, we found no confirmed explanation changes across the evaluated models. However, when we removed these constraints, we observed successful manipulation of LIME explanations in the Random Forest model.
+
+This difference highlights why realistic input constraints matter when evaluating adversarial attacks against intrusion detection systems. An attacker may be able to modify numerical features in a dataset, but those changes do not necessarily represent traffic that could exist in a real network. Our results therefore suggest that explanation vulnerabilities identified through unconstrained testing may not remain exploitable when network-flow relationships are enforced.
+
+At the same time, we cannot conclude that SHAP and LIME are completely resistant to manipulation. Our constrained experiments covered specific features, perturbation budgets, and attack strategies. The absence of confirmed successes demonstrates robustness within those conditions rather than against every possible attack.
+
+\subsection{The Role of TTL Features and LIME Discretization}
+
+Another important finding was the relationship between explanation changes and the source time-to-live feature, sttl. In our unconstrained experiments, all 12 confirmed Random Forest–LIME successes involved increasing this feature from 254 to 255.
+
+We investigated this pattern further and found that LIME's original discretization placed these two values in different intervals. When we modified the discretization so that both values belonged to the same interval, all 12 previously confirmed successes disappeared. This difference was statistically significant, with an exact McNemar p-value of 0.00049.
+
+These findings suggest that the observed explanation changes were strongly influenced by how LIME represented the feature, rather than by a substantial change in the classifier's prediction. The model continued identifying the modified traffic as malicious, while LIME sometimes produced a different feature ranking.
+
+However, alternative discretization methods also produced explanation changes on other flows. This indicates that adjusting feature intervals may address a particular sensitivity without eliminating every possible source of instability.
+
+For our research, this is an important observation because it demonstrates that explanation reliability depends not only on the trained model but also on the configuration of the explanation method.
+
+\subsection{Comparing SHAP and LIME}
+
+Our comparison of SHAP and LIME revealed another interesting result. When we evaluated both methods on the same constrained modifications, TreeSHAP showed greater changes in its top-ten feature sets than same-seed LIME. However, neither method met its respective attack-success criterion.
+
+This finding shows that an explanation can respond to changes in the input without necessarily being considered successfully manipulated. It also emphasizes the difference between measuring feature-ranking stability and establishing adversarial success.
+
+We believe it would be misleading to conclude that LIME is more secure simply because its rankings changed less in this comparison. LIME and TreeSHAP explain model behavior differently, and our experiments used different success criteria for each method.
+
+Our results instead support the importance of evaluating explanation methods according to clearly defined conditions and considering normal explanation variation when interpreting changes.
+
+\subsection{Effectiveness of the Evaluated Defenses}
+
+We also investigated whether simple defensive approaches could improve explanation reliability.
+
+Averaging five LIME explanations did not reduce confirmed attack success in our unconstrained experiments. In fact, the number of affected flows increased from 12 to 14 out of 27. This suggests that averaging alone may not address explanation changes associated with particular feature representations.
+
+Our second approach, which screened explanations for instability, produced more encouraging results. It reduced the number of flows with confirmed, unflagged explanation changes from 12 to 6. The screen also maintained relatively low false-alarm rates on the evaluated unmodified alerts.
+
+However, these findings should be interpreted carefully. The defense was evaluated on a relatively small group of flows, and attackers with knowledge of the screen could still produce some unflagged explanation changes under the diagnostic conditions.
+
+We therefore see instability screening as a potentially useful safeguard rather than a complete solution. Its effectiveness under broader attack strategies and operational conditions requires further evaluation.
+
+\subsection{Implications for Intrusion Detection Systems}
+
+Beyond explanation robustness, our results raised an important concern about the reliability of the underlying intrusion detection models. Although the classifiers achieved strong F1-scores during development, their performance declined on the official UNSW-NB15 test partition.
+
+The models continued detecting most malicious traffic, but the number of false alarms increased. This matters because an explanation may appear stable even when the classifier itself performs less reliably on different data.
+
+Our findings suggest that explanation robustness and detection performance should be evaluated together, but they should not be treated as the same property. A reliable intrusion detection system needs accurate predictions, meaningful explanations, and careful consideration of whether adversarial modifications are feasible.
+
+Overall, our study shows that the security of explainable intrusion detection systems cannot be assessed solely through classification accuracy or explanation stability. We must also consider the attacker's capabilities, the relationships between network-flow features, and the explanation method's configuration.
+
+By examining these factors together, we provide a more specific understanding of when explanation changes were observed in our experiments and why those changes did not necessarily translate into realistic explanation-spoofing attacks.
+
+% ===== New sections (revision): Threats to Validity, Ethical Considerations, Conclusion =====
+
+\section{Threats to Validity}
+
+\subsection{Internal Validity}
+
+Our results depend on the quality of the UNSW-NB15 records. Benchmark datasets can contain artefacts, and the 46.6\% feature-vector overlap that we found in our initial random split shows that data preparation can strongly affect measured performance. We used a duplicate-disjoint split to reduce this risk, but other dataset artefacts may still influence both the classifiers and their explanations.
+
+Our constrained edits changed source bytes and source packets and recomputed selected dependent features. These checked rules do not describe every relationship between network-flow features. In the unconstrained experiments, four confirmed candidate edits had unresolved dependencies, which shows that our rule set was not complete.
+
+LIME explanations vary with the random seed. We measured each flow's own seed noise, separated search, held-out and confirmation seeds, and required confirmation on new seeds. These steps reduce, but do not remove, the possibility that some measured changes partly reflect explanation randomness.
+
+\subsection{External Validity}
+
+UNSW-NB15 was generated in a controlled testbed, not captured from operational networks. Traffic patterns, feature distributions and value ranges, including the TTL values that were central to our unconstrained results, may differ in real environments. The decline in F1 that we observed on the official test partition also shows that results obtained on one part of the data do not automatically transfer to another.
+
+\subsection{Construct Validity}
+
+We measured explanation change with top-ten Jaccard similarity and Spearman rank correlation, compared with each flow's seed noise. A change in feature ranking does not by itself establish that a security analyst would be misled. In the worked example, the three highest-ranked features remained unchanged even though the confirmed change exceeded the measured noise. Our success criteria therefore measure ranking displacement, not the effect on an analyst's decisions.
+
+\subsection{Statistical Limitations}
+
+The unconstrained attacks, the multi-seed attacker and the defense experiments were evaluated on 27 flows. With so few flows, the Wilson 95\% intervals for these results are wide, and the differences between attack and defense configurations should be read as descriptive comparisons rather than precise estimates. The constrained experiments used 263 flows, but their zero-success result still bounds the success rate only within the tested lattice, budgets and success rules.
+
+\subsection{Physical Realism}
+
+All of our results are feature-space results. No successful candidate was shown to be realizable on real network traffic. The confirmed unconstrained candidates either violated a checked network-flow rule or had unresolved dependencies, and the constrained candidates, which satisfied the checked rules, produced no confirmed explanation change. None of our results shows an attack that would work on real network traffic.
+
+\subsection{Generalization}
+
+We tested Random Forest, XGBoost, MLP and Logistic Regression models with two feature configurations, LIME with quartile-based discretization and 5,000 samples, TreeSHAP for the tree-based models, and specific constrained and unconstrained perturbation policies. Other models, explanation methods, explainer settings, perturbation policies and attacker strategies may behave differently. Our results therefore do not cover all possible attacks on explainable intrusion detection systems.
+
+\section{Ethical Considerations}
+
+This research aims to improve the security and reliability of intrusion detection systems by examining when their explanations can and cannot be trusted. All experiments used the UNSW-NB15 benchmark dataset and models trained and evaluated offline. We did not conduct attacks on operational networks or real systems.
+
+The explanation changes that we report were produced in feature space. They are not proof of a practically executable network attack: no successful candidate was shown to be realizable on real traffic. We report both attack findings and defense evaluations, so that the observed weaknesses are presented together with the measures that reduced or failed to reduce them.
+
+Reproducibility materials, such as code, experiment configurations and trained models, should be shared responsibly, with documentation that states the constraints and limitations described in this paper, so that the results are not presented as ready-made attacks against deployed systems.
+
+\section{Conclusion}
+
+This study evaluated whether SHAP and LIME explanations in machine learning-based intrusion detection can be changed while the classifier still predicts an attack. Under constrained edits to source bytes and packets, we found no confirmed explanation-spoofing success for the 263 tested attack flows, including under the larger exhaustive 25\% perturbation budget.
+
+Without these constraints, the Random Forest's LIME explanation changed on 12 of 27 flows, every time through a TTL change from 254 to 255. Merging that single LIME discretization boundary removed all 12 affected flows, which shows that explanation reliability depends on the explainer's configuration as well as on the trained model.
+
+Neither evaluated defense fully solved the problem. Averaging five LIME runs did not reduce confirmed changes, and the instability screen reduced them to 6 of 27 flows, but an attacker informed of the screen settings still reached seven flows. Separately, F1 declined from 0.948--0.970 during development to 0.841--0.894 on the official held-out test, so detection performance and explanation robustness must be reported as distinct properties.
+
+Future work should validate modified flows at the packet level and evaluate a broader range of attacks and defenses, including additional models, explanation settings and attacker strategies.
+
+% ===== End of new sections =====
+
+\section*{References}
+
+[1] S. M. Lundberg and S.-I. Lee, “A Unified Approach to Interpreting Model Predictions,” in Advances in Neural Information Processing Systems 30 (NeurIPS), 2017.
+
+[2] S. M. Lundberg et al., “From Local Explanations to Global Understanding with Explainable AI for Trees,” Nature Machine Intelligence, vol. 2, no. 1, pp. 56–67, 2020, doi: 10.1038/s42256-019-0138-9.
+
+[3] M. T. Ribeiro, S. Singh, and C. Guestrin, “‘Why Should I Trust You?’: Explaining the Predictions of Any Classifier,” in Proc. 22nd ACM SIGKDD International Conference on Knowledge Discovery and Data Mining (KDD), 2016, pp. 1135–1144, doi: 10.1145/2939672.2939778.
+
+[4] D. Garreau and U. von Luxburg, “Explaining the Explainer: A First Theoretical Analysis of LIME,” in Proc. 23rd International Conference on Artificial Intelligence and Statistics (AISTATS), PMLR vol. 108, 2020, pp. 1287–1296.
+
+[5] G. Visani, E. Bagli, F. Chesani, A. Poluzzi, and D. Capuzzo, “Statistical Stability Indices for LIME: Obtaining Reliable Explanations for Machine Learning Models,” Journal of the Operational Research Society, vol. 73, no. 1, pp. 91–101, 2022, doi: 10.1080/01605682.2020.1865846.
+
+[6] A. Ghorbani, A. Abid, and J. Zou, “Interpretation of Neural Networks Is Fragile,” in Proc. AAAI Conference on Artificial Intelligence, vol. 33, no. 1, 2019, pp. 3681–3688, doi: 10.1609/aaai.v33i01.33013681.
+
+[7] D. Slack, S. Hilgard, E. Jia, S. Singh, and H. Lakkaraju, “Fooling LIME and SHAP: Adversarial Attacks on Post Hoc Explanation Methods,” in Proc. AAAI/ACM Conference on AI, Ethics, and Society (AIES), 2020, pp. 180–186, doi: 10.1145/3375627.3375830.
+
+[8] M. Noppel and C. Wressnegger, “SoK: Explainable Machine Learning in Adversarial Environments,” in Proc. IEEE Symposium on Security and Privacy (SP), 2024, pp. 2441–2459, doi: 10.1109/SP54263.2024.00021.
+
+[9] F. Pierazzi, F. Pendlebury, J. Cortellazzi, and L. Cavallaro, “Intriguing Properties of Adversarial ML Attacks in the Problem Space,” in Proc. IEEE Symposium on Security and Privacy (SP), 2020, pp. 1332–1349, doi: 10.1109/SP40000.2020.00073.
+
+[10] A. Chernikova and A. Oprea, “FENCE: Feasible Evasion Attacks on Neural Networks in Constrained Environments,” ACM Transactions on Privacy and Security, vol. 25, no. 4, pp. 1–34, 2022, doi: 10.1145/3544746.
+
+[11] T. Simonetto, S. Dyrmishi, S. Ghamizi, M. Cordy, and Y. Le Traon, “A Unified Framework for Adversarial Attack and Defense in Constrained Feature Space,” in Proc. 31st International Joint Conference on Artificial Intelligence (IJCAI), 2022, pp. 1313–1319, doi: 10.24963/ijcai.2022/183.
+
+[12] G. Engelen, V. Rimmer, and W. Joosen, “Troubleshooting an Intrusion Detection Dataset: The CICIDS2017 Case Study,” in Proc. IEEE Security and Privacy Workshops (SPW), 2021, pp. 7–12, doi: 10.1109/SPW53761.2021.00009.
+
+[13] L. Liu, G. Engelen, T. Lynar, D. Essam, and W. Joosen, “Error Prevalence in NIDS Datasets: A Case Study on CIC-IDS-2017 and CSE-CIC-IDS-2018,” in Proc. IEEE Conference on Communications and Network Security (CNS), 2022, pp. 254–262, doi: 10.1109/CNS56114.2022.9947235.
+
+[14] Y. J. Boateng, N. J. Mim, N. Akhter, R. Naha, A. Mahanti, and A. Barros, “Application of AI in Cyberattack Detection: A Review,” Sensors, vol. 26, no. 5, Art. no. 1518, 2026, doi: 10.3390/s26051518.
+
+[15] Y. Hu, K. Xiao, L. Luo, and L. Chen, “An XGBoost-Based Intrusion Detection Framework with Interpretability Analysis for IoT Networks,” Applied Sciences, vol. 16, no. 2, Art. no. 980, 2026, doi: 10.3390/app16020980.
+
+[16] Y. Hosain and M. Çakmak, “XAI-XGBoost: An Innovative Explainable Intrusion Detection Approach for Securing Internet of Medical Things Systems,” Scientific Reports, vol. 15, Art. no. 22278, 2025, doi: 10.1038/s41598-025-07790-0.
+
+[17] M. T. H. Saykat et al., “An Efficient and Interpretable Intrusion Detection Framework for Software-Defined Networks with Multi-Class Imbalanced Data Using Genetic and GAN-Based Optimization,” Scientific Reports, vol. 16, Art. no. 21406, 2026, doi: 10.1038/s41598-026-58514-x.
+
+[18] K. Nasir et al., “HED-ID: An Edge-Deployable and Explainable Intrusion Detection System Optimized via Metaheuristic Learning,” Scientific Reports, vol. 16, Art. no. 2313, 2026, doi: 10.1038/s41598-025-32183-8.
+
+[19] R. Hu, Z. Zhang, M. Li, Y. Wen, and L. Wang, “HARMONI: A Two-Stage Hybrid Learning Framework with Dynamic Metric Learning for Interpretable NIDS,” Applied Sciences, vol. 16, no. 13, Art. no. 6538, 2026, doi: 10.3390/app16136538.
+
+[20] S. A. Alzughaibi, I. Ahmad, and M. Alassafi, “AHGA-SA: A Novel Adaptive Hybrid Framework for Feature Selection in IoT-Oriented Intrusion Detection with Explainable AI,” Sensors, vol. 26, no. 13, Art. no. 4247, 2026, doi: 10.3390/s26134247.
+
+[21] S. Guizani, S. Xavier, A. Ajayan, A. I. Alalwan, and H. Hamam, “A Method for Forensic-Ready Intrusion Detection Using Explainable Learning, Prediction-Aware Graph Modeling, and Counterfactual Analysis,” MethodsX, vol. 16, Art. no. 103992, 2026, doi: 10.1016/j.mex.2026.103992.
+
+[22] P. Sinha et al., “A High Performance Hybrid LSTM CNN Secure Architecture for IoT Environments Using Deep Learning,” Scientific Reports, vol. 15, Art. no. 9684, 2025, doi: 10.1038/s41598-025-94500-5.
+
+[23] G. Fenza, V. Loia, C. Stanzione, and M. Di Gisi, “Robustness of Models Addressing Information Disorder: A Comprehensive Review and Benchmarking Study,” Neurocomputing, vol. 596, Art. no. 127951, 2024, doi: 10.1016/j.neucom.2024.127951.
+
+[24] A. Chaddad, Y. Jiang, T. S. Daqqaq, and R. Kateb, “EAMAPG: Explainable Adversarial Model Analysis via Projected Gradient Descent,” Computers in Biology and Medicine, vol. 188, Art. no. 109788, 2025, doi: 10.1016/j.compbiomed.2025.109788.
+
+\end{document}

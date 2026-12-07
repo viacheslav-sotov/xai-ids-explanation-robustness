@@ -412,8 +412,8 @@ python experiments/unsw_p3_argus.py generate --out <dir>
 ## 16. Building the paper
 
 ```bash
-sh paper/source/build_paper.sh [out_dir]      # paper and supplement (pdfLaTeX); default output paper/source/build/
-python paper/source/verify_claims.py         # checks the paper's numbers against the committed results (78 checks)
+sh paper/source/build_paper.sh [out_dir]      # paper (XeLaTeX) and supplement (pdfLaTeX); default output paper/source/build/
+python paper/source/verify_claims.py         # checks the paper's numbers against the committed results (108 checks)
 ```
 
 The claim checker reads only committed files, so it runs in a fresh clone without the data or models.
@@ -442,8 +442,8 @@ Both authors are listed as corresponding authors in the research paper.
 
 **Relocated and renamed:**
 - **Paper:** the PDFs and LaTeX sources moved to `paper/` and `paper/source/` under plain names. The PDFs are byte-identical to the verified originals.
-- **LaTeX sources:** changed only in the file names of their `\input` lines.
-- **Claim checker:** its tables-unchanged check (C4) now reads reference copies of the eight tables (`paper/source/checks/carried_over_tables.tex`) instead of the whole earlier paper text.
+- **LaTeX sources:** the supplement's sources changed only in the file names of their `\input` lines. The paper's source is the source of the current paper (see [`paper/source/README.md`](paper/source/README.md)).
+- **Claim checker:** it checks the current paper (`paper/source/XAI_IDS_Research_Paper.tex`), its eight figures and its citations against the committed results and reports.
 - **Protocol proposals:** moved to `docs/protocols/proposals/`.
 
 **Personal paths redacted:** in 49 text files (mostly run logs and training records), absolute paths into the authors' Windows user folder were replaced by `<repo>`, `<local-helpers>` or `<user-home>`. Nothing else in these files changed. `results/public_release_redactions.json` gives each file's original and published SHA-256, and `tools/verify_local_results.py` accepts either.
@@ -455,5 +455,3 @@ Both authors are listed as corresponding authors in the research paper.
 **Development history:**
 - **Kept here:** dated protocols, amendments (Supplement S1), readiness reviews and audit outputs. They document how the study developed, including the failed first DEF-2-A audit, the failed DEF-2 calibration attempt and the crashed P2 build.
 - **Not public:** the full commit history remains in the authors' development repository.
-
-**Paper Section 8** names files as they are laid out in the development repository. Here, the paper sources and the claim checker are in `paper/source/`; `experiments/`, `src/`, `tests/`, `results/` and `docs/` are where Section 8 says.
