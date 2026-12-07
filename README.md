@@ -413,7 +413,7 @@ python experiments/unsw_p3_argus.py generate --out <dir>
 
 ```bash
 sh paper/source/build_paper.sh [out_dir]      # paper (XeLaTeX) and supplement (pdfLaTeX); default output paper/source/build/
-python paper/source/verify_claims.py         # checks the paper's numbers against the committed results (108 checks)
+python paper/source/verify_claims.py         # checks the paper's numbers against the committed results (110 checks)
 ```
 
 The claim checker reads only committed files, so it runs in a fresh clone without the data or models.

@@ -17,7 +17,8 @@ Checks:
       DEF-1 analysis; DEF-2-U outputs and audit (results-side checks retained from the previous manuscript's checker);
   C4  the eight figures: each PNG is present with the SHA-256 recorded here and is included in the paper, in order;
   C5  citations and references: every [n] resolves, every entry is cited, numbering in order of first citation, 24 entries,
-      no self-authored references; supplement citations resolve in bibliography.tex;
+      no self-authored references; supplement citations resolve in bibliography.tex, which repeats the
+      paper's 24 references, and the supplement uses the paper's section numbering;
   C6  selected sentences carry the required numbers;
   C7  for each result the paper reports, the supporting report is present and the run's independent audit passed;
   C8  further numbers in the paper against results/ (official test, chronological split, RQ5, G4, TTL bins, DEF-2) and
@@ -172,6 +173,17 @@ keys = re.findall(r"\\bibitem\{([^}]+)\}", bib)
 supp = "".join((C / f).read_text(encoding="utf-8") for f in ("supplement_body.tex", "supplement_s6.tex", "supplement_s7.tex", "supplement_s8.tex"))
 cited_supp = {k.strip() for grp in re.findall(r"\\cite\{([^}]+)\}", supp) for k in grp.split(",")}
 check("C5 every supplement citation exists in bibliography.tex", cited_supp <= set(keys), str(sorted(cited_supp - set(keys))))
+def detex(t):
+    for x, y in (("``", "“"), ("''", "”"), ("`", "‘"), ("'", "’"), ("--", "–"), (r"\c{C}", "Ç"), (r"\&", "&"), (r"\%", "%"), (r"\_", "_")):
+        t = t.replace(x, y)
+    return re.sub(r"\s+", " ", t).strip()
+supp_refs = [detex(e) for e in re.findall(r"\\bibitem\{[^}]+\} (.*?)(?=\n\\bibitem|\n\\end\{thebibliography\})", bib, re.S)]
+paper_refs = [re.sub(r"\s+", " ", entries[str(n)]).strip() for n in nums]
+check("C5 supplement repeats the paper's 24 references in the same order", supp_refs == paper_refs,
+      str([i + 1 for i, (x, y) in enumerate(zip(supp_refs, paper_refs)) if x != y][:5]) + f" {len(supp_refs)} entries")
+supp_all = supp + (C / "supplement_header.tex").read_text(encoding="utf-8")
+check("C5 supplement has no references to the earlier manuscript (v5 section or table numbers)",
+      not re.search(r"revision v5|class-submission|main Table|Sections?~\d|Section \d|Table~\d", supp_all))
 check("C5 no self-authored references in bibliography.tex", not re.search(r"Sotov|Ghiday", bib))
 check("C5 no empty citations", r"\cite{}" not in supp and "[]" not in body)
 check("C5 sections VI-VIII present after the Discussion",

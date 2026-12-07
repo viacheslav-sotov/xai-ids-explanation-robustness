@@ -8,7 +8,7 @@ These are the LaTeX sources of the research paper ([`../XAI_IDS_Research_Paper.p
 | `figures/fig1.png` … `figures/fig8.png` | Figures 1–8 |
 | `preamble.tex` | Document class, packages and layout of the supplementary material |
 | `supplement_header.tex`, `supplement_body.tex`, `supplement_s6.tex`, `supplement_s7.tex`, `supplement_s8.tex` | Supplementary Material S1–S8 |
-| `bibliography.tex` | References of the supplementary material |
+| `bibliography.tex` | The main paper's 24 references, repeated at the end of the supplementary material |
 | `build_paper.sh` | Builds the paper (XeLaTeX) and the supplementary material (pdfLaTeX) |
 | `verify_claims.py` | Read-only check of the paper's numbers, figures and citations against `results/` and `docs/` |
 
